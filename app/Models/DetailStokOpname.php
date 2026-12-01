@@ -8,6 +8,8 @@ class DetailStokOpname extends Model
 {
     protected $table = 'detail_stok_opname';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = [
         'stok_opname_id', 'produk_id', 'stok_sistem', 'stok_fisik', 'selisih',
     ];

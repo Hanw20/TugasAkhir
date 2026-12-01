@@ -68,6 +68,7 @@ class PenjualanController extends Controller
             'ongkos_kirim' => 'nullable|numeric|min:0',
             'produk_id' => 'required|array|min:1',
             'qty' => 'required|array|min:1',
+            'qty.*' => 'required|numeric|min:0.001',
             'harga_satuan' => 'required|array|min:1',
         ], [
             'customer_id.required' => 'Customer wajib dipilih jika barang dikirim atau transaksi piutang!',
@@ -105,8 +106,9 @@ class PenjualanController extends Controller
                 $produk = Produk::findOrFail($prodId);
 
                 if ($request->status_pengiriman === 'seluruh') {
-                    if ($produk->stok < $qty) {
-                        throw new \Exception("Stok fisik '{$produk->nama_produk}' di gudang tidak mencukupi untuk dibawa langsung! (Tersedia: {$produk->stok})");
+                    $stokTersedia = max(0, (float)$produk->stok - (float)$produk->stok_onorder_customer);
+                    if ($stokTersedia < $qty) {
+                        throw new \Exception("Stok fisik bebas '{$produk->nama_produk}' tidak mencukupi untuk dibawa langsung! (Tersedia: {$stokTersedia})");
                     }
                 } else {
                     $kapasitas = ((float)$produk->stok + (float)$produk->stok_onorder_supplier) - (float)$produk->stok_onorder_customer;
@@ -122,7 +124,7 @@ class PenjualanController extends Controller
                     'qty' => $qty,
                     'harga_satuan' => $harga,
                     'diskon' => 0,
-                    'nominal_bayar' => $subtotal,
+                    'nominal_bayar' => (isset($request->nominal_bayar[$index]) && (float)$request->nominal_bayar[$index] > 0) ? (float)$request->nominal_bayar[$index] : $subtotal,
                     'subtotal' => $subtotal,
                 ]);
 

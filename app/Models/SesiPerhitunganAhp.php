@@ -8,6 +8,8 @@ class SesiPerhitunganAhp extends Model
 {
     protected $table = 'sesi_perhitungan_ahp';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = [
         'nama_sesi',
         'tanggal_hitung',

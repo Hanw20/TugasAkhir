@@ -8,6 +8,8 @@ class Penjualan extends Model
 {
     protected $table = 'penjualan';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = [
         'no_nota', 'user_id', 'customer_id', 'tanggal',
         'ongkos_kirim', 'diskon', 'total',

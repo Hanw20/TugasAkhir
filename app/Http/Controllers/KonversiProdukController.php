@@ -37,9 +37,9 @@ class KonversiProdukController extends Controller
             'tanggal' => 'required|date',
             'master_konversi_id' => 'required|exists:master_konversi,id',
             'produk_asal_id' => 'required|exists:produk,id',
-            'qty_asal_dipakai' => 'required|numeric|min:0.01',
+            'qty_asal_dipakai' => 'required|numeric|min:0.001',
             'produk_tujuan_id' => 'required|exists:produk,id|different:produk_asal_id',
-            'qty_hasil_aktual' => 'required|numeric|min:0.01',
+            'qty_hasil_aktual' => 'required|numeric|min:0.001',
             'catatan' => 'nullable|string|max:255',
         ], [
             'produk_tujuan_id.different' => 'Produk tujuan hasil konversi harus berbeda dengan produk asal!'
@@ -75,7 +75,7 @@ class KonversiProdukController extends Controller
             $qtyHasil = (float) $request->qty_hasil_aktual;
 
             if ($hargaAsal > 0 && $qtyHasil > 0) {
-                $modalPerUnitTujuan = round(($qtyAsal * $hargaAsal) / $qtyHasil, 2);
+                $modalPerUnitTujuan = round(($qtyAsal * $hargaAsal) / $qtyHasil, 3);
                 $stokLamaTujuan = (float) $prodTujuan->stok;
                 $hargaLamaTujuan = (float) $prodTujuan->harga_beli;
 
@@ -87,7 +87,7 @@ class KonversiProdukController extends Controller
                 }
 
                 $prodTujuan->update([
-                    'harga_beli' => round($hargaRataBaru, 2),
+                    'harga_beli' => round($hargaRataBaru, 3),
                     'harga_beli_terakhir' => $modalPerUnitTujuan,
                 ]);
             }

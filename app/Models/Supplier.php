@@ -8,6 +8,8 @@ class Supplier extends Model
 {
     protected $table = 'suppliers';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = [
         'kode_supplier', 'nama_supplier', 'alamat',
         'nomor_telepon', 'email',

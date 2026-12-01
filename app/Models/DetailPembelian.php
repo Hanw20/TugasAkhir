@@ -8,6 +8,8 @@ class DetailPembelian extends Model
 {
     protected $table = 'detail_pembelian';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = [
         'pembelian_id', 'produk_id', 'qty', 'harga_satuan', 'subtotal',
     ];

@@ -8,6 +8,8 @@ class Produk extends Model
 {
     protected $table = 'produk';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = [
         'kode_produk',
         'nama_produk',

@@ -8,6 +8,8 @@ class PengirimanPenjualan extends Model
 {
     protected $table = 'pengiriman_penjualan';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = [
         'penjualan_id', 'tanggal_kirim', 'user_id', 'catatan',
     ];

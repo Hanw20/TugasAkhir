@@ -8,6 +8,8 @@ class SatuanProduk extends Model
 {
     protected $table = 'satuan_produk';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = ['nama_satuan'];
 
     public function produk()

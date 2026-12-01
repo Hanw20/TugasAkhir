@@ -8,6 +8,8 @@ class MerekProduk extends Model
 {
     protected $table = 'merek_produk';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = ['nama_merek'];
 
     public function produk()

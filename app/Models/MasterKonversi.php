@@ -8,6 +8,8 @@ class MasterKonversi extends Model
 {
     protected $table = 'master_konversi';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = ['satuan_asal_id', 'satuan_tujuan_id', 'nilai_konversi'];
 
     public function satuanAsal()

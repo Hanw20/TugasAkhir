@@ -8,6 +8,8 @@ class StokOpname extends Model
 {
     protected $table = 'stok_opname';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = ['tanggal', 'user_id', 'catatan', 'status'];
 
     protected $casts = ['tanggal' => 'datetime'];

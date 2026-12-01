@@ -8,6 +8,8 @@ class KategoriProduk extends Model
 {
     protected $table = 'kategori_produk';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = ['nama_kategori'];
 
     public function produk()

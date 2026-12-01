@@ -10,6 +10,10 @@ class User extends Authenticatable
 {
     use HasApiTokens, Notifiable;
 
+    protected $table = 'users';
+
+    protected $primaryKey = 'id';
+
     protected $fillable = ['nama', 'name', 'email', 'password', 'role'];
 
     protected $hidden = ['password'];

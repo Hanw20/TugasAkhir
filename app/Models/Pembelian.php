@@ -8,6 +8,8 @@ class Pembelian extends Model
 {
     protected $table = 'pembelian';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = [
         'no_faktur', 'supplier_id', 'user_id', 'tanggal',
         'total', 'tanggal_jatuh_tempo',

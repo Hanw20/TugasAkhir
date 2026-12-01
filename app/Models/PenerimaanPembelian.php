@@ -8,6 +8,8 @@ class PenerimaanPembelian extends Model
 {
     protected $table = 'penerimaan_pembelian';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = [
         'pembelian_id', 'tanggal_terima', 'user_id', 'catatan',
     ];

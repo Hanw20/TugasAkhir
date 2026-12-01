@@ -8,6 +8,8 @@ class SawNormalisasi extends Model
 {
     protected $table = 'saw_normalisasi';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = [
         'produk_supplier_id',
         'kriteria_supplier_id',

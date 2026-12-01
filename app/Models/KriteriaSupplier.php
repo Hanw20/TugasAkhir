@@ -8,6 +8,8 @@ class KriteriaSupplier extends Model
 {
     protected $table = 'kriteria_supplier';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = ['kode_kriteria', 'nama_kriteria', 'jenis_kriteria'];
 
     public function perbandinganSebagaiA()

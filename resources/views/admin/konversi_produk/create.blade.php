@@ -57,7 +57,7 @@
                                 </div>
                                 <div>
                                     <label class="form-label small fw-bold">Jumlah yang Dipakai</label>
-                                    <input type="number" step="any" min="0.01" name="qty_asal_dipakai" id="qty_asal"
+                                    <input type="number" step="any" min="0.001" name="qty_asal_dipakai" id="qty_asal"
                                         class="form-control fw-bold" placeholder="Misal: 1" required
                                         oninput="hitungOtomatis()">
                                 </div>
@@ -88,7 +88,7 @@
                                 </div>
                                 <div>
                                     <label class="form-label small fw-bold">Hasil Aktual</label>
-                                    <input type="number" step="any" min="0.01" name="qty_hasil_aktual" id="qty_hasil"
+                                    <input type="number" step="any" min="0.001" name="qty_hasil_aktual" id="qty_hasil"
                                         class="form-control fw-bold" placeholder="Hasil dihitung otomatis" required>
                                 </div>
                             </div>

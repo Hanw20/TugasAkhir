@@ -8,6 +8,8 @@ class PembayaranHutang extends Model
 {
     protected $table = 'pembayaran_hutang';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = [
         'pembelian_id', 'tanggal_bayar', 'jumlah_bayar', 'user_id', 'catatan',
     ];

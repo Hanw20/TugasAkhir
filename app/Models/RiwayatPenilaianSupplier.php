@@ -8,6 +8,8 @@ class RiwayatPenilaianSupplier extends Model
 {
     protected $table = 'riwayat_penilaian_supplier';
 
+    protected $primaryKey = 'id';
+
     protected $fillable = [
         'supplier_id', 'detail_penerimaan_pembelian_id',
         'kriteria_supplier_id', 'nilai', 'tanggal_penilaian', 'keterangan',

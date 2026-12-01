@@ -89,8 +89,10 @@
                                                 <option value="{{ $p->id }}" data-harga="{{ (int) $p->harga_jual }}"
                                                     data-satuan="{{ $p->satuanDasar->nama_satuan ?? '-' }}"
                                                     data-stok="{{ (float) $p->stok }}"
-                                                    data-po="{{ (float) $p->stok_onorder_supplier }}">
-                                                    {{ $p->kode_produk }} - {{ $p->nama_produk }} (Stok: {{ (float) $p->stok }}@if($p->stok_onorder_supplier > 0), +{{ (float) $p->stok_onorder_supplier }} PO @endif)
+                                                    data-stok-bebas="{{ max(0, (float) $p->stok - (float) $p->stok_onorder_customer) }}"
+                                                    data-po="{{ (float) $p->stok_onorder_supplier }}"
+                                                    data-metode="{{ $p->metode_jual }}">
+                                                    {{ $p->kode_produk }} - {{ $p->nama_produk }} (Stok Bebas: {{ max(0, (float) $p->stok - (float) $p->stok_onorder_customer) }}@if($p->stok_onorder_supplier > 0), +{{ (float) $p->stok_onorder_supplier }} PO @endif)
                                                 </option>
                                             @endforeach
                                         </select>
@@ -103,8 +105,14 @@
                                             min="0" oninput="hitungSubtotal(this)">
                                     </td>
                                     <td>
-                                        <input type="number" name="qty[]" class="form-control input-qty" required min="1"
+                                        <input type="number" step="any" min="0.001" name="qty[]" class="form-control input-qty" required
                                             value="1" oninput="hitungSubtotal(this)">
+                                        <div class="wrap-nominal mt-1 d-none">
+                                            <div class="input-group input-group-sm">
+                                                <span class="input-group-text py-0 px-1 bg-light text-muted" style="font-size: 0.75rem;">Rp</span>
+                                                <input type="number" step="any" min="0" name="nominal_bayar[]" class="form-control form-control-sm input-nominal py-0 px-2" placeholder="Nominal Rp" oninput="hitungDariNominal(this)">
+                                            </div>
+                                        </div>
                                     </td>
                                     <td>
                                         <input type="text" class="form-control text-end input-subtotal" readonly value="0">
@@ -159,8 +167,8 @@
         const optionsProduk = `
      <option value="">-- Pilih Produk --</option>
      @foreach($produks as $p)
-         <option value="{{ $p->id }}" data-harga="{{ (int) $p->harga_jual }}" data-satuan="{{ $p->satuanDasar->nama_satuan ?? '-' }}" data-stok="{{ (float) $p->stok }}" data-po="{{ (float) $p->stok_onorder_supplier }}">
-         {{ $p->kode_produk }} - {{ $p->nama_produk }} (Stok: {{ (float) $p->stok }}@if($p->stok_onorder_supplier > 0), +{{ (float) $p->stok_onorder_supplier }} PO @endif)
+         <option value="{{ $p->id }}" data-harga="{{ (int) $p->harga_jual }}" data-satuan="{{ $p->satuanDasar->nama_satuan ?? '-' }}" data-stok="{{ (float) $p->stok }}" data-stok-bebas="{{ max(0, (float) $p->stok - (float) $p->stok_onorder_customer) }}" data-po="{{ (float) $p->stok_onorder_supplier }}" data-metode="{{ $p->metode_jual }}">
+         {{ $p->kode_produk }} - {{ $p->nama_produk }} (Stok Bebas: {{ max(0, (float) $p->stok - (float) $p->stok_onorder_customer) }}@if($p->stok_onorder_supplier > 0), +{{ (float) $p->stok_onorder_supplier }} PO @endif)
          </option>
      @endforeach
      `;
@@ -202,7 +210,15 @@
      </td>
      <td><input type="text" class="form-control label-satuan" readonly placeholder="-"></td>
      <td><input type="number" name="harga_satuan[]" class="form-control input-harga" required min="0" oninput="hitungSubtotal(this)"></td>
-     <td><input type="number" name="qty[]" class="form-control input-qty" required min="1" value="1" oninput="hitungSubtotal(this)"></td>
+     <td>
+     <input type="number" step="any" min="0.001" name="qty[]" class="form-control input-qty" required value="1" oninput="hitungSubtotal(this)">
+     <div class="wrap-nominal mt-1 d-none">
+     <div class="input-group input-group-sm">
+     <span class="input-group-text py-0 px-1 bg-light text-muted" style="font-size: 0.75rem;">Rp</span>
+     <input type="number" step="any" min="0" name="nominal_bayar[]" class="form-control form-control-sm input-nominal py-0 px-2" placeholder="Nominal Rp" oninput="hitungDariNominal(this)">
+     </div>
+     </div>
+     </td>
      <td><input type="text" class="form-control text-end input-subtotal" readonly value="0"></td>
      <td class="text-center">
      <button type="button" class="btn btn-sm btn-danger" onclick="hapusBaris(this)">
@@ -233,13 +249,24 @@
             const selected = selectEl.options[selectEl.selectedIndex];
             const harga = selected.getAttribute('data-harga') || 0;
             const satuan = selected.getAttribute('data-satuan') || '-';
-            const stok = parseFloat(selected.getAttribute('data-stok')) || 0;
+            const stokBebas = parseFloat(selected.getAttribute('data-stok-bebas')) || 0;
+            const metode = selected.getAttribute('data-metode') || 'satuan';
             const statusKirim = document.getElementById('select-status-pengiriman').value;
 
             row.querySelector('.input-harga').value = harga;
             row.querySelector('.label-satuan').value = satuan;
+
+            const wrapNominal = row.querySelector('.wrap-nominal');
+            const inputNominal = row.querySelector('.input-nominal');
+            if (metode === 'nominal_timbang') {
+                wrapNominal.classList.remove('d-none');
+            } else {
+                wrapNominal.classList.add('d-none');
+                if (inputNominal) inputNominal.value = '';
+            }
+
             if (statusKirim === 'seluruh') {
-                row.querySelector('.input-qty').max = stok;
+                row.querySelector('.input-qty').max = stokBebas;
             } else {
                 row.querySelector('.input-qty').removeAttribute('max');
             }
@@ -252,9 +279,9 @@
                 const selectEl = row.querySelector('.select-produk');
                 if (selectEl && selectEl.selectedIndex > 0) {
                     const selected = selectEl.options[selectEl.selectedIndex];
-                    const stok = parseFloat(selected.getAttribute('data-stok')) || 0;
+                    const stokBebas = parseFloat(selected.getAttribute('data-stok-bebas')) || 0;
                     if (statusKirim === 'seluruh') {
-                        row.querySelector('.input-qty').max = stok;
+                        row.querySelector('.input-qty').max = stokBebas;
                     } else {
                         row.querySelector('.input-qty').removeAttribute('max');
                     }
@@ -262,11 +289,33 @@
             });
         });
 
-        function hitungSubtotal(inputEl) {
+        function hitungDariNominal(inputNominal) {
+            const row = inputNominal.closest('tr');
+            const harga = parseFloat(row.querySelector('.input-harga').value) || 0;
+            const nominal = parseFloat(inputNominal.value) || 0;
+            const inputQty = row.querySelector('.input-qty');
+
+            if (harga > 0 && nominal > 0) {
+                const qtyHitung = +(nominal / harga).toFixed(3);
+                inputQty.value = qtyHitung;
+            } else if (nominal === 0) {
+                inputQty.value = 0;
+            }
+            hitungSubtotal(inputNominal, false);
+        }
+
+        function hitungSubtotal(inputEl, syncNominal = true) {
             const row = inputEl.closest('tr');
             const harga = parseFloat(row.querySelector('.input-harga').value) || 0;
             const qty = parseFloat(row.querySelector('.input-qty').value) || 0;
             const subtotal = harga * qty;
+
+            if (syncNominal) {
+                const inputNominal = row.querySelector('.input-nominal');
+                if (inputNominal && qty > 0 && harga > 0) {
+                    inputNominal.value = Math.round(subtotal);
+                }
+            }
 
             row.querySelector('.input-subtotal').value = new Intl.NumberFormat('id-ID').format(subtotal);
             hitungTotalSemua();
