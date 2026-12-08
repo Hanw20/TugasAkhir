@@ -9,7 +9,8 @@
             <div class="card">
                 <div class="card-header text-white" style="background-color: #264653;">
                     <h5 class="card-title mb-0 fw-bold">Daftar Produk dalam Kategori:
-                        <strong>{{ $kategori->nama_kategori }}</strong></h5>
+                        <strong>{{ $kategori->nama_kategori }}</strong>
+                    </h5>
                 </div>
                 <div class="card-body table-responsive">
                     <table class="table table-bordered table-striped">

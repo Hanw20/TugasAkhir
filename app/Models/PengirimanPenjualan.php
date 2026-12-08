@@ -11,7 +11,10 @@ class PengirimanPenjualan extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
-        'penjualan_id', 'tanggal_kirim', 'user_id', 'catatan',
+        'penjualan_id',
+        'tanggal_kirim',
+        'user_id',
+        'catatan',
     ];
 
     protected $casts = ['tanggal_kirim' => 'datetime'];

@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\DB;
 
 class SesiPerhitunganAhpController extends Controller
 {
-    
+
     public function index(Request $request)
     {
         $kriteria = KriteriaSupplier::orderBy('id', 'asc')->get();
@@ -40,7 +40,7 @@ class SesiPerhitunganAhpController extends Controller
         return view('admin.sesi_perhitungan_ahp.index', compact('kriteria', 'daftarSesi', 'sesiAktif', 'matrixValues', 'hasilAhp'));
     }
 
-    
+
     public function store(Request $request)
     {
         $kriteria = KriteriaSupplier::orderBy('id', 'asc')->get();
@@ -104,9 +104,9 @@ class SesiPerhitunganAhpController extends Controller
             try {
                 $namaSesi = $request->input('nama_sesi') ?: ('Sesi AHP ' . date('d/m/Y H:i'));
                 $sesi = SesiPerhitunganAhp::create([
-                    'nama_sesi'      => $namaSesi,
+                    'nama_sesi' => $namaSesi,
                     'tanggal_hitung' => now(),
-                    'user_id'        => Auth::id() ?? 1,
+                    'user_id' => Auth::id() ?? 1,
                 ]);
 
                 for ($i = 0; $i < $n; $i++) {
@@ -115,9 +115,9 @@ class SesiPerhitunganAhpController extends Controller
                         $idB = $kriteriaIds[$j];
                         PerbandinganKriteriaAhp::create([
                             'sesi_perhitungan_ahp_id' => $sesi->id,
-                            'kriteria_a_id'           => $idA,
-                            'kriteria_b_id'           => $idB,
-                            'nilai_perbandingan'      => $matrix[$i][$j],
+                            'kriteria_a_id' => $idA,
+                            'kriteria_b_id' => $idB,
+                            'nilai_perbandingan' => $matrix[$i][$j],
                         ]);
                     }
                 }
@@ -153,7 +153,7 @@ class SesiPerhitunganAhpController extends Controller
         }
     }
 
-    
+
     public function destroy(string $id)
     {
         $sesi = SesiPerhitunganAhp::findOrFail($id);
@@ -216,7 +216,7 @@ class SesiPerhitunganAhpController extends Controller
         ];
     }
 
-    
+
     private function getRandomIndex(int $n): float
     {
         $riTable = [

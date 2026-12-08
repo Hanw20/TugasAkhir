@@ -28,10 +28,10 @@ class PembayaranHutangController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'pembelian_id'  => 'required|exists:pembelian,id',
+            'pembelian_id' => 'required|exists:pembelian,id',
             'tanggal_bayar' => 'required|date',
-            'jumlah_bayar'  => 'required|numeric|min:1',
-            'catatan'       => 'nullable|string|max:255',
+            'jumlah_bayar' => 'required|numeric|min:1',
+            'catatan' => 'nullable|string|max:255',
         ]);
 
         $pembelian = Pembelian::with('pembayaranHutang')->findOrFail($request->pembelian_id);
@@ -43,11 +43,11 @@ class PembayaranHutangController extends Controller
         DB::beginTransaction();
         try {
             PembayaranHutang::create([
-                'pembelian_id'  => $pembelian->id,
+                'pembelian_id' => $pembelian->id,
                 'tanggal_bayar' => $request->tanggal_bayar,
-                'jumlah_bayar'  => $request->jumlah_bayar,
-                'user_id'       => Auth::id() ?? 1,
-                'catatan'       => $request->catatan,
+                'jumlah_bayar' => $request->jumlah_bayar,
+                'user_id' => Auth::id() ?? 1,
+                'catatan' => $request->catatan,
             ]);
 
             $totalTerbayarBaru = $pembelian->total_dibayar + $request->jumlah_bayar;

@@ -19,8 +19,8 @@
                         #{{ $penjualan->no_nota }}
                     </h5>
                     @if($penjualan->status === 'batal')
-                        <span class="badge bg-danger text-white"
-                            style="font-weight: 600; padding: 6px 12px;"><i class="bi bi-x-circle me-1"></i> Dibatalkan</span>
+                        <span class="badge bg-danger text-white" style="font-weight: 600; padding: 6px 12px;"><i
+                                class="bi bi-x-circle me-1"></i> Dibatalkan</span>
                     @else
                         <span class="badge"
                             style="background-color: #D1FAE5; color: #065F46; font-weight: 600; padding: 6px 12px;">{{ ucfirst($penjualan->status_pembayaran) }}</span>
@@ -96,19 +96,22 @@
                                 @if(($penjualan->diskon > 0) || ($penjualan->ongkos_kirim > 0))
                                     <tr>
                                         <th colspan="4" class="text-end">Subtotal:</th>
-                                        <th class="text-end">Rp {{ number_format($penjualan->detailPenjualan->sum('subtotal'), 0, ',', '.') }}</th>
+                                        <th class="text-end">Rp
+                                            {{ number_format($penjualan->detailPenjualan->sum('subtotal'), 0, ',', '.') }}</th>
                                     </tr>
                                 @endif
                                 @if($penjualan->diskon > 0)
                                     <tr>
                                         <th colspan="4" class="text-end text-danger">Potongan / Diskon:</th>
-                                        <th class="text-end text-danger">- Rp {{ number_format($penjualan->diskon, 0, ',', '.') }}</th>
+                                        <th class="text-end text-danger">- Rp
+                                            {{ number_format($penjualan->diskon, 0, ',', '.') }}</th>
                                     </tr>
                                 @endif
                                 @if($penjualan->ongkos_kirim > 0)
                                     <tr>
                                         <th colspan="4" class="text-end text-primary">Ongkos Kirim:</th>
-                                        <th class="text-end text-primary">+ Rp {{ number_format($penjualan->ongkos_kirim, 0, ',', '.') }}</th>
+                                        <th class="text-end text-primary">+ Rp
+                                            {{ number_format($penjualan->ongkos_kirim, 0, ',', '.') }}</th>
                                     </tr>
                                 @endif
                                 <tr>
@@ -147,12 +150,15 @@
     </div>
 
     @if($penjualan->status !== 'batal' && ($penjualan->status_pengiriman === 'belum_dikirim' || ($penjualan->pengirimanPenjualan->count() === 1 && $penjualan->pengirimanPenjualan->first()->catatan === 'Barang langsung diserahkan di toko (Bawa Langsung)')))
-        <div class="modal fade" id="modalBatalPenjualan" tabindex="-1" aria-labelledby="modalBatalPenjualanLabel" aria-hidden="true">
+        <div class="modal fade" id="modalBatalPenjualan" tabindex="-1" aria-labelledby="modalBatalPenjualanLabel"
+            aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content border-0 shadow">
                     <div class="modal-header text-white" style="background-color: #E76F51;">
-                        <h5 class="modal-title fw-bold" id="modalBatalPenjualanLabel"><i class="bi bi-exclamation-triangle-fill me-2"></i> Konfirmasi Pembatalan Penjualan</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <h5 class="modal-title fw-bold" id="modalBatalPenjualanLabel"><i
+                                class="bi bi-exclamation-triangle-fill me-2"></i> Konfirmasi Pembatalan Penjualan</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
                     </div>
                     <form action="{{ route('admin.penjualan.destroy', $penjualan->id) }}" method="POST">
                         @csrf
@@ -160,7 +166,8 @@
                         <div class="modal-body p-4 text-center">
                             <i class="bi bi-x-circle text-danger" style="font-size: 3rem;"></i>
                             <h5 class="fw-bold mt-3 mb-2">Batalkan Nota Penjualan #{{ $penjualan->no_nota }}?</h5>
-                            <p class="text-muted mb-0">Apakah Anda yakin ingin membatalkan transaksi penjualan ini? Stok barang akan dikembalikan ke gudang dan status nota akan diubah menjadi <strong>Batal</strong>.</p>
+                            <p class="text-muted mb-0">Apakah Anda yakin ingin membatalkan transaksi penjualan ini? Stok barang
+                                akan dikembalikan ke gudang dan status nota akan diubah menjadi <strong>Batal</strong>.</p>
                         </div>
                         <div class="modal-footer bg-light border-0 d-flex justify-content-between">
                             <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Tutup</button>

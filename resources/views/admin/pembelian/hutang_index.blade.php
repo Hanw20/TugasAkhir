@@ -8,7 +8,8 @@
         <div class="col-12 mb-4">
             <div class="card">
                 <div class="card-header text-white" style="background-color: #264653;">
-                    <h5 class="card-title mb-0 fw-bold"><i class="bi bi-exclamation-octagon me-2"></i> Daftar Tagihan Faktur Belum Lunas (Tempo)</h5>
+                    <h5 class="card-title mb-0 fw-bold"><i class="bi bi-exclamation-octagon me-2"></i> Daftar Tagihan Faktur
+                        Belum Lunas (Tempo)</h5>
                 </div>
                 <div class="card-body table-responsive">
                     <table class="table table-bordered table-striped align-middle">
@@ -44,7 +45,8 @@
                                     <td>Rp {{ number_format($f->total, 0, ',', '.') }}</td>
                                     <td class="text-success">Rp {{ number_format($f->total_dibayar, 0, ',', '.') }}</td>
                                     <td class="fw-bold" style="color: #E76F51;">Rp
-                                        {{ number_format($f->sisa_hutang, 0, ',', '.') }}</td>
+                                        {{ number_format($f->sisa_hutang, 0, ',', '.') }}
+                                    </td>
                                     <td class="text-center">
                                         <button type="button" class="btn btn-sm fw-bold"
                                             style="background-color: #2A9D8F; color: #ffffff;" data-bs-toggle="modal"

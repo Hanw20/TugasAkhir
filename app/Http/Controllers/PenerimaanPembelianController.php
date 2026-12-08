@@ -7,7 +7,6 @@ use App\Models\Pembelian;
 use App\Models\PenerimaanPembelian;
 use App\Models\DetailPenerimaanPembelian;
 use App\Models\DetailPembelian;
-use App\Models\Produk;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 
@@ -112,13 +111,13 @@ class PenerimaanPembelianController extends Controller
                         $hargaBeliFaktur = (float) $detailPembelian->harga_satuan;
 
                         $totalStokBaru = $stokLama + $qtyBaru;
-                        $hargaRataBaru = ($totalStokBaru > 0) 
-                            ? (($stokLama * $hargaRataLama) + ($qtyBaru * $hargaBeliFaktur)) / $totalStokBaru 
+                        $hargaRataBaru = ($totalStokBaru > 0)
+                            ? (($stokLama * $hargaRataLama) + ($qtyBaru * $hargaBeliFaktur)) / $totalStokBaru
                             : $hargaBeliFaktur;
 
                         $produk->update([
                             'stok' => $totalStokBaru,
-                            'stok_onorder_supplier' => max(0, (float)$produk->stok_onorder_supplier - $qtyBaru),
+                            'stok_onorder_supplier' => max(0, (float) $produk->stok_onorder_supplier - $qtyBaru),
                             'harga_beli' => round($hargaRataBaru, 2),
                             'harga_beli_terakhir' => $hargaBeliFaktur,
                         ]);

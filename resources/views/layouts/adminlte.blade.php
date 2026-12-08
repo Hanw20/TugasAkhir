@@ -17,7 +17,6 @@
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 
     <style>
-
         .dataTables_wrapper .dataTables_filter input {
             border-radius: 6px;
             border: 1px solid #CBD5E1;
@@ -359,29 +358,20 @@
             <div class="container-fluid">
                 <ul class="navbar-nav">
                 </ul>
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link" data-bs-toggle="dropdown" href="#">
-                            <i class="bi bi-person-circle fs-5"></i>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li class="dropdown-header">
-                                <strong>{{ Auth::user()->nama ?? Auth::user()->name }}</strong><br>
-                                <small class="text-muted text-capitalize">{{ Auth::user()->role }}</small>
-                            </li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <li>
-                                <a class="dropdown-item" href="{{ route('logout') }}"
-                                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                    <i class="bi bi-box-arrow-right me-2"></i> Logout
-                                </a>
-                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                    @csrf
-                                </form>
-                            </li>
-                        </ul>
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item d-none d-sm-flex align-items-center text-dark small me-2">
+                        <i class="bi bi-person-circle fs-5 me-1 text-secondary"></i>
+                        <span class="fw-semibold">{{ Auth::user()->nama ?? Auth::user()->name }}</span>
+                        <span class="badge ms-2 text-capitalize"
+                            style="background-color: #EBF5F3; color: #264653;">{{ Auth::user()->role }}</span>
+                    </li>
+                    <li class="nav-item">
+                        <form action="{{ route('logout') }}" method="POST" class="d-inline m-0">
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-outline-danger fw-semibold">
+                                <i class="bi bi-box-arrow-right me-1"></i> Logout
+                            </button>
+                        </form>
                     </li>
                 </ul>
             </div>
@@ -627,21 +617,29 @@
                                 </a>
                             </li>
 
-                            <li class="nav-header">TRANSAKSI KASIR</li>
+                            <li class="nav-header">TRANSAKSI PENJUALAN</li>
 
                             <li class="nav-item">
-                                <a href="{{ route('admin.pos.index') }}"
-                                    class="nav-link {{ request()->routeIs('admin.pos*') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-calculator"></i>
-                                    <p>Mesin POS Kasir</p>
+                                <a href="{{ route('admin.penjualan.index') }}"
+                                    class="nav-link {{ request()->routeIs('admin.penjualan.index', 'admin.penjualan.create', 'admin.penjualan.show') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-receipt"></i>
+                                    <p>Order Penjualan (Nota/SO)</p>
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a href="{{ route('admin.penjualan.index') }}"
-                                    class="nav-link {{ request()->routeIs('admin.penjualan*') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-receipt"></i>
-                                    <p>Order Penjualan</p>
+                                <a href="{{ route('admin.penjualan.pengiriman.index') }}"
+                                    class="nav-link {{ request()->routeIs('admin.penjualan.pengiriman*') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-truck"></i>
+                                    <p>Pengiriman Barang</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="{{ route('admin.piutang-customer.index') }}"
+                                    class="nav-link {{ request()->routeIs('admin.piutang-customer*') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-wallet2"></i>
+                                    <p>Piutang Pelanggan</p>
                                 </a>
                             </li>
 
@@ -650,6 +648,24 @@
                                     class="nav-link {{ request()->routeIs('admin.customer*') ? 'active' : '' }}">
                                     <i class="nav-icon bi bi-people"></i>
                                     <p>Data Customer</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-header">INVENTORI & STOK</li>
+
+                            <li class="nav-item">
+                                <a href="{{ route('admin.stok-opname.index') }}"
+                                    class="nav-link {{ request()->routeIs('admin.stok-opname*') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-clipboard-check"></i>
+                                    <p>Stok Opname</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="{{ route('admin.konversi-produk.index') }}"
+                                    class="nav-link {{ request()->routeIs('admin.konversi-produk*') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-arrow-repeat"></i>
+                                    <p>Konversi Produk</p>
                                 </a>
                             </li>
 

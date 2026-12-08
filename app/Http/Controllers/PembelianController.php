@@ -130,7 +130,7 @@ class PembelianController extends Controller
                 }
             }
 
-           
+
 
             DB::commit();
             return redirect()->route('admin.pembelian.index')
@@ -151,9 +151,11 @@ class PembelianController extends Controller
     public function edit(string $id)
     {
     }
+
     public function update(Request $request, string $id)
     {
     }
+
     public function destroy(string $id)
     {
         $pembelian = Pembelian::with(['detailPembelian.produk', 'penerimaanPembelian', 'pembayaranHutang'])->findOrFail($id);
@@ -174,7 +176,7 @@ class PembelianController extends Controller
         try {
             foreach ($pembelian->detailPembelian as $dp) {
                 if ($dp->produk) {
-                    $sisaOnOrder = max(0, (float)$dp->produk->stok_onorder_supplier - (float)$dp->qty);
+                    $sisaOnOrder = max(0, (float) $dp->produk->stok_onorder_supplier - (float) $dp->qty);
                     $dp->produk->update(['stok_onorder_supplier' => $sisaOnOrder]);
                 }
             }
@@ -221,8 +223,16 @@ class PembelianController extends Controller
         $suppliers = Supplier::orderBy('nama_supplier')->get();
 
         return view('admin.laporan.pembelian', compact(
-            'pembelian', 'totalTransaksi', 'totalNominal', 'totalLunas', 'totalHutang',
-            'bulan', 'tahun', 'supplierId', 'statusBayar', 'suppliers'
+            'pembelian',
+            'totalTransaksi',
+            'totalNominal',
+            'totalLunas',
+            'totalHutang',
+            'bulan',
+            'tahun',
+            'supplierId',
+            'statusBayar',
+            'suppliers'
         ));
     }
 }

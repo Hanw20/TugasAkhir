@@ -18,8 +18,8 @@
                     <h5 class="card-title mb-0 fw-bold"><i class="bi bi-receipt me-2"></i> Faktur Pembelian
                         #{{ $pembelian->no_faktur }}</h5>
                     @if($pembelian->status === 'batal')
-                        <span class="badge bg-danger text-white"
-                            style="font-weight: 600; padding: 6px 12px;"><i class="bi bi-x-circle me-1"></i> Dibatalkan</span>
+                        <span class="badge bg-danger text-white" style="font-weight: 600; padding: 6px 12px;"><i
+                                class="bi bi-x-circle me-1"></i> Dibatalkan</span>
                     @else
                         <span class="badge"
                             style="background-color: #FEF3C7; color: #B45309; font-weight: 600; padding: 6px 12px;">{{ ucfirst($pembelian->status) }}</span>
@@ -128,12 +128,15 @@
     </div>
 
     @if($pembelian->status !== 'batal' && $pembelian->status_penerimaan === 'belum_diterima')
-        <div class="modal fade" id="modalBatalPembelian" tabindex="-1" aria-labelledby="modalBatalPembelianLabel" aria-hidden="true">
+        <div class="modal fade" id="modalBatalPembelian" tabindex="-1" aria-labelledby="modalBatalPembelianLabel"
+            aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content border-0 shadow">
                     <div class="modal-header text-white" style="background-color: #E76F51;">
-                        <h5 class="modal-title fw-bold" id="modalBatalPembelianLabel"><i class="bi bi-exclamation-triangle-fill me-2"></i> Konfirmasi Pembatalan Faktur</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <h5 class="modal-title fw-bold" id="modalBatalPembelianLabel"><i
+                                class="bi bi-exclamation-triangle-fill me-2"></i> Konfirmasi Pembatalan Faktur</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
                     </div>
                     <form action="{{ route('admin.pembelian.destroy', $pembelian->id) }}" method="POST">
                         @csrf
@@ -141,7 +144,9 @@
                         <div class="modal-body p-4 text-center">
                             <i class="bi bi-x-circle text-danger" style="font-size: 3rem;"></i>
                             <h5 class="fw-bold mt-3 mb-2">Batalkan Faktur PO #{{ $pembelian->no_faktur }}?</h5>
-                            <p class="text-muted mb-0">Apakah Anda yakin ingin membatalkan faktur pembelian ini? Kuota pesanan ke supplier pada stok produk akan dikembalikan dan status faktur akan diubah menjadi <strong>Batal</strong>.</p>
+                            <p class="text-muted mb-0">Apakah Anda yakin ingin membatalkan faktur pembelian ini? Kuota pesanan
+                                ke supplier pada stok produk akan dikembalikan dan status faktur akan diubah menjadi
+                                <strong>Batal</strong>.</p>
                         </div>
                         <div class="modal-footer bg-light border-0 d-flex justify-content-between">
                             <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Tutup</button>

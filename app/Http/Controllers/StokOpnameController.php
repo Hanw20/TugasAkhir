@@ -11,21 +11,21 @@ use Illuminate\Support\Facades\DB;
 
 class StokOpnameController extends Controller
 {
-    
+
     public function index()
     {
         $data = StokOpname::with(['user', 'detailStokOpname.produk.satuanDasar'])->orderBy('tanggal', 'desc')->get();
         return view('admin.stok_opname.index', compact('data'));
     }
 
-    
+
     public function create()
     {
         $produk = Produk::with('satuanDasar')->orderBy('nama_produk', 'asc')->get();
         return view('admin.stok_opname.create', compact('produk'));
     }
 
-    
+
     public function store(Request $request)
     {
         $request->validate([
@@ -71,14 +71,14 @@ class StokOpnameController extends Controller
         }
     }
 
-    
+
     public function show(string $id)
     {
         $opname = StokOpname::with(['user', 'detailStokOpname.produk.satuanDasar'])->findOrFail($id);
         return view('admin.stok_opname.show', compact('opname'));
     }
 
-    
+
     public function reconcile(string $id)
     {
         $opname = StokOpname::with('detailStokOpname')->findOrFail($id);

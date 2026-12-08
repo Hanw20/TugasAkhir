@@ -8,7 +8,8 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header text-white" style="background-color: #264653;">
-                    <h5 class="card-title mb-0 fw-bold"><i class="bi bi-truck me-2"></i> Daftar Surat Jalan Pengiriman Barang
+                    <h5 class="card-title mb-0 fw-bold"><i class="bi bi-truck me-2"></i> Daftar Surat Jalan Pengiriman
+                        Barang
                     </h5>
                 </div>
                 <div class="card-body table-responsive">
@@ -21,7 +22,7 @@
                                 <th>Customer</th>
                                 <th>Petugas</th>
                                 <th>Catatan</th>
-                                <th >Aksi</th>
+                                <th>Aksi</th>
                             </tr>
                         </thead>
                         <tbody>

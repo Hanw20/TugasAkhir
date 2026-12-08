@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\MasterKonversi; 
-use App\Models\SatuanProduk;   
+use App\Models\MasterKonversi;
+use App\Models\SatuanProduk;
 
 class KonversiController extends Controller
 {
@@ -14,13 +14,16 @@ class KonversiController extends Controller
             ->withCount('konversi')
             ->orderBy('id', 'desc')
             ->get();
-        
+
         $satuan = SatuanProduk::orderBy('nama_satuan')->get();
-        
+
         return view('admin.konversi.index', compact('data', 'satuan'));
     }
 
-    public function create() {}
+
+    public function create()
+    {
+    }
 
     public function store(Request $request)
     {
@@ -33,11 +36,14 @@ class KonversiController extends Controller
         ]);
 
         MasterKonversi::create($request->all());
-        
+
         return response()->json(['message' => 'Rumus konversi berhasil disimpan!']);
     }
 
-    public function show(string $id) {}
+
+    public function show(string $id)
+    {
+    }
 
     public function edit(string $id)
     {
@@ -69,7 +75,7 @@ class KonversiController extends Controller
         ]);
 
         $konversi->update($request->all());
-        
+
         return response()->json(['message' => 'Rumus konversi berhasil diubah!']);
     }
 
@@ -79,7 +85,7 @@ class KonversiController extends Controller
 
         if ($konversi->konversi()->exists()) {
             return response()->json([
-                'status'  => 'error',
+                'status' => 'error',
                 'message' => 'Rumus konversi ini tidak dapat dihapus karena sudah memiliki riwayat transaksi konversi produk!'
             ], 422);
         }

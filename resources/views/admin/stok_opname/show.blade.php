@@ -87,15 +87,21 @@
                 <div class="card-footer bg-light d-flex justify-content-between align-items-center">
                     <span class="text-muted">
                         <i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>
-                        Stok produk di master data belum disesuaikan. Klik tombol di samping untuk menyetujui penyesuaian fisik.
+                        @if(Auth::user()->role === 'admin')
+                            Stok produk di master data belum disesuaikan. Klik tombol di samping untuk menyetujui penyesuaian fisik.
+                        @else
+                            Menunggu persetujuan pemilik toko (Admin) untuk penyesuaian stok master produk.
+                        @endif
                     </span>
-                    <form action="{{ route('admin.stok-opname.reconcile', $opname->id) }}" method="POST"
-                        onsubmit="return confirm('Apakah Anda yakin ingin menyetujui dan menyesuaikan stok master produk di database sesuai hasil fisik nyata di gudang?')">
-                        @csrf
-                        <button type="submit" class="btn btn-success fw-bold">
-                            <i class="bi bi-check2-all me-1"></i> Setujui & Terapkan Penyesuaian Stok
-                        </button>
-                    </form>
+                    @if(Auth::user()->role === 'admin')
+                        <form action="{{ route('admin.stok-opname.reconcile', $opname->id) }}" method="POST"
+                            onsubmit="return confirm('Apakah Anda yakin ingin menyetujui dan menyesuaikan stok master produk di database sesuai hasil fisik nyata di gudang?')">
+                            @csrf
+                            <button type="submit" class="btn btn-success fw-bold">
+                                <i class="bi bi-check2-all me-1"></i> Setujui & Terapkan Penyesuaian Stok
+                            </button>
+                        </form>
+                    @endif
                 </div>
             @endif
         </div>

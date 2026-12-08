@@ -39,18 +39,21 @@
                                         </option>
                                     @endforeach
                                 </select>
-                                <small class="text-muted small" id="hint-customer">Bisa dikosongkan jika tunai & bawa sendiri.</small>
+                                <small class="text-muted small" id="hint-customer">Bisa dikosongkan jika tunai & bawa
+                                    sendiri.</small>
                             </div>
                             <div class="col-md-3">
                                 <label class="form-label fw-bold">Penyerahan Barang</label>
-                                <select name="status_pengiriman" id="select-status-pengiriman" class="form-select" required onchange="updateCustomerRequirement()">
+                                <select name="status_pengiriman" id="select-status-pengiriman" class="form-select" required
+                                    onchange="updateCustomerRequirement()">
                                     <option value="seluruh">Ambil Langsung di Toko</option>
                                     <option value="belum_dikirim">Dikirim / Ekspedisi Toko</option>
                                 </select>
                             </div>
                             <div class="col-md-3">
                                 <label class="form-label fw-bold">Status Pembayaran</label>
-                                <select name="status_pembayaran" id="select-status-pembayaran" class="form-select" required onchange="updateCustomerRequirement()">
+                                <select name="status_pembayaran" id="select-status-pembayaran" class="form-select" required
+                                    onchange="updateCustomerRequirement()">
                                     <option value="lunas">Tunai (Lunas)</option>
                                     <option value="belum_dibayar">Piutang / Tempo</option>
                                 </select>
@@ -92,7 +95,9 @@
                                                     data-stok-bebas="{{ max(0, (float) $p->stok - (float) $p->stok_onorder_customer) }}"
                                                     data-po="{{ (float) $p->stok_onorder_supplier }}"
                                                     data-metode="{{ $p->metode_jual }}">
-                                                    {{ $p->kode_produk }} - {{ $p->nama_produk }} (Stok Bebas: {{ max(0, (float) $p->stok - (float) $p->stok_onorder_customer) }}@if($p->stok_onorder_supplier > 0), +{{ (float) $p->stok_onorder_supplier }} PO @endif)
+                                                    {{ $p->kode_produk }} - {{ $p->nama_produk }} (Stok Bebas:
+                                                    {{ max(0, (float) $p->stok - (float) $p->stok_onorder_customer) }}@if($p->stok_onorder_supplier > 0),
+                                                    +{{ (float) $p->stok_onorder_supplier }} PO @endif)
                                                 </option>
                                             @endforeach
                                         </select>
@@ -105,12 +110,16 @@
                                             min="0" oninput="hitungSubtotal(this)">
                                     </td>
                                     <td>
-                                        <input type="number" step="any" min="0.001" name="qty[]" class="form-control input-qty" required
-                                            value="1" oninput="hitungSubtotal(this)">
+                                        <input type="number" step="any" min="0.001" name="qty[]"
+                                            class="form-control input-qty" required value="1"
+                                            oninput="hitungSubtotal(this)">
                                         <div class="wrap-nominal mt-1 d-none">
                                             <div class="input-group input-group-sm">
-                                                <span class="input-group-text py-0 px-1 bg-light text-muted" style="font-size: 0.75rem;">Rp</span>
-                                                <input type="number" step="any" min="0" name="nominal_bayar[]" class="form-control form-control-sm input-nominal py-0 px-2" placeholder="Nominal Rp" oninput="hitungDariNominal(this)">
+                                                <span class="input-group-text py-0 px-1 bg-light text-muted"
+                                                    style="font-size: 0.75rem;">Rp</span>
+                                                <input type="number" step="any" min="0" name="nominal_bayar[]"
+                                                    class="form-control form-control-sm input-nominal py-0 px-2"
+                                                    placeholder="Nominal Rp" oninput="hitungDariNominal(this)">
                                             </div>
                                         </div>
                                     </td>
@@ -129,20 +138,24 @@
                                 <tr>
                                     <th colspan="4" class="text-end align-middle">Potongan / Diskon (Rp):</th>
                                     <th>
-                                        <input type="number" name="diskon" id="input-diskon" class="form-control text-end" value="0" min="0" oninput="hitungTotalSemua()" placeholder="0">
+                                        <input type="number" name="diskon" id="input-diskon" class="form-control text-end"
+                                            value="0" min="0" oninput="hitungTotalSemua()" placeholder="0">
                                     </th>
                                     <th></th>
                                 </tr>
                                 <tr>
                                     <th colspan="4" class="text-end align-middle">Ongkos Kirim (Rp):</th>
                                     <th>
-                                        <input type="number" name="ongkos_kirim" id="input-ongkir" class="form-control text-end" value="0" min="0" oninput="hitungTotalSemua()" placeholder="0">
+                                        <input type="number" name="ongkos_kirim" id="input-ongkir"
+                                            class="form-control text-end" value="0" min="0" oninput="hitungTotalSemua()"
+                                            placeholder="0">
                                     </th>
                                     <th></th>
                                 </tr>
                                 <tr>
                                     <th colspan="4" class="text-end align-middle fs-5">TOTAL AKHIR PENJUALAN:</th>
-                                    <th class="text-end align-middle fs-5 text-success fw-bold" id="label-total-akhir">Rp 0</th>
+                                    <th class="text-end align-middle fs-5 text-success fw-bold" id="label-total-akhir">Rp 0
+                                    </th>
                                     <th></th>
                                 </tr>
                             </tfoot>
@@ -165,13 +178,13 @@
 @push('scripts')
     <script>
         const optionsProduk = `
-     <option value="">-- Pilih Produk --</option>
-     @foreach($produks as $p)
-         <option value="{{ $p->id }}" data-harga="{{ (int) $p->harga_jual }}" data-satuan="{{ $p->satuanDasar->nama_satuan ?? '-' }}" data-stok="{{ (float) $p->stok }}" data-stok-bebas="{{ max(0, (float) $p->stok - (float) $p->stok_onorder_customer) }}" data-po="{{ (float) $p->stok_onorder_supplier }}" data-metode="{{ $p->metode_jual }}">
-         {{ $p->kode_produk }} - {{ $p->nama_produk }} (Stok Bebas: {{ max(0, (float) $p->stok - (float) $p->stok_onorder_customer) }}@if($p->stok_onorder_supplier > 0), +{{ (float) $p->stok_onorder_supplier }} PO @endif)
-         </option>
-     @endforeach
-     `;
+         <option value="">-- Pilih Produk --</option>
+         @foreach($produks as $p)
+             <option value="{{ $p->id }}" data-harga="{{ (int) $p->harga_jual }}" data-satuan="{{ $p->satuanDasar->nama_satuan ?? '-' }}" data-stok="{{ (float) $p->stok }}" data-stok-bebas="{{ max(0, (float) $p->stok - (float) $p->stok_onorder_customer) }}" data-po="{{ (float) $p->stok_onorder_supplier }}" data-metode="{{ $p->metode_jual }}">
+             {{ $p->kode_produk }} - {{ $p->nama_produk }} (Stok Bebas: {{ max(0, (float) $p->stok - (float) $p->stok_onorder_customer) }}@if($p->stok_onorder_supplier > 0), +{{ (float) $p->stok_onorder_supplier }} PO @endif)
+             </option>
+         @endforeach
+         `;
 
         let subtotalBarang = 0;
 
@@ -203,29 +216,29 @@
             const tr = document.createElement('tr');
             tr.className = 'item-row';
             tr.innerHTML = `
-     <td>
-     <select name="produk_id[]" class="form-select select-produk" required onchange="pilihProduk(this)">
-     ${optionsProduk}
-     </select>
-     </td>
-     <td><input type="text" class="form-control label-satuan" readonly placeholder="-"></td>
-     <td><input type="number" name="harga_satuan[]" class="form-control input-harga" required min="0" oninput="hitungSubtotal(this)"></td>
-     <td>
-     <input type="number" step="any" min="0.001" name="qty[]" class="form-control input-qty" required value="1" oninput="hitungSubtotal(this)">
-     <div class="wrap-nominal mt-1 d-none">
-     <div class="input-group input-group-sm">
-     <span class="input-group-text py-0 px-1 bg-light text-muted" style="font-size: 0.75rem;">Rp</span>
-     <input type="number" step="any" min="0" name="nominal_bayar[]" class="form-control form-control-sm input-nominal py-0 px-2" placeholder="Nominal Rp" oninput="hitungDariNominal(this)">
-     </div>
-     </div>
-     </td>
-     <td><input type="text" class="form-control text-end input-subtotal" readonly value="0"></td>
-     <td class="text-center">
-     <button type="button" class="btn btn-sm btn-danger" onclick="hapusBaris(this)">
-     <i class="bi bi-trash"></i>
-     </button>
-     </td>
-     `;
+         <td>
+         <select name="produk_id[]" class="form-select select-produk" required onchange="pilihProduk(this)">
+         ${optionsProduk}
+         </select>
+         </td>
+         <td><input type="text" class="form-control label-satuan" readonly placeholder="-"></td>
+         <td><input type="number" name="harga_satuan[]" class="form-control input-harga" required min="0" oninput="hitungSubtotal(this)"></td>
+         <td>
+         <input type="number" step="any" min="0.001" name="qty[]" class="form-control input-qty" required value="1" oninput="hitungSubtotal(this)">
+         <div class="wrap-nominal mt-1 d-none">
+         <div class="input-group input-group-sm">
+         <span class="input-group-text py-0 px-1 bg-light text-muted" style="font-size: 0.75rem;">Rp</span>
+         <input type="number" step="any" min="0" name="nominal_bayar[]" class="form-control form-control-sm input-nominal py-0 px-2" placeholder="Nominal Rp" oninput="hitungDariNominal(this)">
+         </div>
+         </div>
+         </td>
+         <td><input type="text" class="form-control text-end input-subtotal" readonly value="0"></td>
+         <td class="text-center">
+         <button type="button" class="btn btn-sm btn-danger" onclick="hapusBaris(this)">
+         <i class="bi bi-trash"></i>
+         </button>
+         </td>
+         `;
             document.getElementById('baris-penjualan-container').appendChild(tr);
             updateTombolHapus();
         }
@@ -273,7 +286,7 @@
             hitungSubtotal(selectEl);
         }
 
-        document.getElementById('select-status-pengiriman').addEventListener('change', function() {
+        document.getElementById('select-status-pengiriman').addEventListener('change', function () {
             const statusKirim = this.value;
             document.querySelectorAll('.item-row').forEach(row => {
                 const selectEl = row.querySelector('.select-produk');

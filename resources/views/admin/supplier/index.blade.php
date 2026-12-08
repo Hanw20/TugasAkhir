@@ -13,7 +13,8 @@
 
     <div class="row">
         <div class="col-12">
-            <button class="btn mb-3 text-white" style="background-color: #2A9D8F; font-weight: 500; padding: 7px 16px;" onclick="tambahData()">
+            <button class="btn mb-3 text-white" style="background-color: #2A9D8F; font-weight: 500; padding: 7px 16px;"
+                onclick="tambahData()">
                 Tambah Supplier
             </button>
 
@@ -40,12 +41,17 @@
                                     <td>{{ $row->alamat }}</td>
                                     <td>
                                         <div class="d-flex gap-1">
-                                            <a href="/admin/supplier/{{ $row->id }}" class="btn btn-sm" style="background-color: #E0F2FE; color: #0369A1; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">Detail</a>
-                                            <button onclick="editData({{ $row->id }})" class="btn btn-sm" style="background-color: #FEF3C7; color: #B45309; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">Edit</button>
+                                            <a href="/admin/supplier/{{ $row->id }}" class="btn btn-sm"
+                                                style="background-color: #E0F2FE; color: #0369A1; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">Detail</a>
+                                            <button onclick="editData({{ $row->id }})" class="btn btn-sm"
+                                                style="background-color: #FEF3C7; color: #B45309; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">Edit</button>
                                             @if(($row->pembelian_count ?? 0) > 0 || ($row->riwayat_penilaian_supplier_count ?? 0) > 0)
-                                                <button type="button" class="btn btn-sm" disabled style="background-color: #E2E8F0; color: #94A3B8; font-weight: 500; font-size: 0.8rem; padding: 4px 10px; cursor: not-allowed;" title="Terkunci: Sudah memiliki riwayat transaksi / penilaian">Hapus</button>
+                                                <button type="button" class="btn btn-sm" disabled
+                                                    style="background-color: #E2E8F0; color: #94A3B8; font-weight: 500; font-size: 0.8rem; padding: 4px 10px; cursor: not-allowed;"
+                                                    title="Terkunci: Sudah memiliki riwayat transaksi / penilaian">Hapus</button>
                                             @else
-                                                <button onclick="deleteData({{ $row->id }})" class="btn btn-sm" style="background-color: #FEE2E2; color: #B91C1C; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">Hapus</button>
+                                                <button onclick="deleteData({{ $row->id }})" class="btn btn-sm"
+                                                    style="background-color: #FEE2E2; color: #B91C1C; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">Hapus</button>
                                             @endif
                                         </div>
                                     </td>
@@ -77,34 +83,47 @@
                     </div>
                     <div class="modal-body px-4 pt-1 pb-3">
                         <div id="edit-info-alert" class="alert alert-info py-2 px-3 small mb-3 d-none">
-                            <i class="bi bi-info-circle me-1"></i> Pada mode edit, identitas <strong>Kode Supplier</strong> dikunci untuk menjaga integritas transaksi. <strong>Nama Supplier</strong>, <strong>Nomor Telepon</strong>, dan <strong>Alamat</strong> dapat diubah.
+                            <i class="bi bi-info-circle me-1"></i> Pada mode edit, identitas <strong>Kode Supplier</strong>
+                            dikunci untuk menjaga integritas transaksi. <strong>Nama Supplier</strong>, <strong>Nomor
+                                Telepon</strong>, dan <strong>Alamat</strong> dapat diubah.
                         </div>
 
                         <div class="mb-3">
-                            <label for="kode_supplier" class="form-label fw-semibold">Kode Supplier <span class="text-danger">*</span></label>
-                            <input type="text" name="kode_supplier" id="kode_supplier" class="form-control" placeholder="Contoh: SUP-001" required>
+                            <label for="kode_supplier" class="form-label fw-semibold">Kode Supplier <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" name="kode_supplier" id="kode_supplier" class="form-control"
+                                placeholder="Contoh: SUP-001" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="nama_supplier" class="form-label fw-semibold">Nama Supplier <span class="text-danger">*</span></label>
-                            <input type="text" name="nama_supplier" id="nama_supplier" class="form-control" placeholder="Contoh: PT Semen Indonesia Distributor" required>
+                            <label for="nama_supplier" class="form-label fw-semibold">Nama Supplier <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" name="nama_supplier" id="nama_supplier" class="form-control"
+                                placeholder="Contoh: PT Semen Indonesia Distributor" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="nomor_telepon" class="form-label fw-semibold">Nomor Telepon / WhatsApp <span class="text-danger">*</span></label>
-                            <input type="text" name="nomor_telepon" id="nomor_telepon" class="form-control" placeholder="Contoh: 081234567890" required>
+                            <label for="nomor_telepon" class="form-label fw-semibold">Nomor Telepon / WhatsApp <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" name="nomor_telepon" id="nomor_telepon" class="form-control"
+                                placeholder="Contoh: 081234567890" required>
                         </div>
 
                         <div class="mb-0">
-                            <label for="alamat" class="form-label fw-semibold">Alamat Lengkap <span class="text-danger">*</span></label>
-                            <textarea name="alamat" id="alamat" class="form-control" rows="3" placeholder="Masukkan alamat kantor / gudang supplier..." required></textarea>
+                            <label for="alamat" class="form-label fw-semibold">Alamat Lengkap <span
+                                    class="text-danger">*</span></label>
+                            <textarea name="alamat" id="alamat" class="form-control" rows="3"
+                                placeholder="Masukkan alamat kantor / gudang supplier..." required></textarea>
                         </div>
                     </div>
                     <div class="modal-footer border-0 px-4 pb-4">
-                        <button type="button" class="btn btn-sm" style="background-color: #E2E8F0; color: #334155; font-weight: 500; padding: 6px 16px;" data-bs-dismiss="modal">
+                        <button type="button" class="btn btn-sm"
+                            style="background-color: #E2E8F0; color: #334155; font-weight: 500; padding: 6px 16px;"
+                            data-bs-dismiss="modal">
                             <i class="bi bi-x-circle me-1"></i> Batal
                         </button>
-                        <button type="submit" class="btn btn-sm text-white fw-bold" style="background-color: #2A9D8F; padding: 6px 18px;">
+                        <button type="submit" class="btn btn-sm text-white fw-bold"
+                            style="background-color: #2A9D8F; padding: 6px 18px;">
                             <i class="bi bi-download me-1"></i> Simpan
                         </button>
                     </div>

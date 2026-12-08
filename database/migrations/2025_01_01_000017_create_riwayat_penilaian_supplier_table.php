@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('riwayat_penilaian_supplier', function (Blueprint $table) {
             $table->id();
             $table->foreignId('supplier_id')->constrained('suppliers')->cascadeOnDelete();
-            // Custom constraint name agar tidak melebihi 64 karakter limit MySQL
+
             $table->unsignedBigInteger('detail_penerimaan_pembelian_id')->nullable();
             $table->foreign('detail_penerimaan_pembelian_id', 'fk_rps_detail_penerimaan')
                   ->references('id')->on('detail_penerimaan_pembelian')->cascadeOnDelete();

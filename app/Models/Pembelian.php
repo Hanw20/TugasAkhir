@@ -11,15 +11,21 @@ class Pembelian extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
-        'no_faktur', 'supplier_id', 'user_id', 'tanggal',
-        'total', 'tanggal_jatuh_tempo',
-        'status', 'status_penerimaan', 'status_pembayaran',
+        'no_faktur',
+        'supplier_id',
+        'user_id',
+        'tanggal',
+        'total',
+        'tanggal_jatuh_tempo',
+        'status',
+        'status_penerimaan',
+        'status_pembayaran',
     ];
 
     protected $casts = [
-        'tanggal'             => 'date',
+        'tanggal' => 'date',
         'tanggal_jatuh_tempo' => 'datetime',
-        'total'               => 'decimal:2',
+        'total' => 'decimal:2',
     ];
 
     public function getTotalDibayarAttribute()

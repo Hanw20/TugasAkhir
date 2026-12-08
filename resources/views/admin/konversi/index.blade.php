@@ -89,7 +89,8 @@
                     </div>
                     <div class="modal-body px-4 pt-1 pb-3">
                         <div id="konversi-edit-info" class="alert alert-info py-2 px-3 small mb-3 d-none">
-                            <i class="bi bi-info-circle me-1"></i> Rumus ini telah digunakan dalam transaksi. Hanya nilai konversi yang dapat disesuaikan.
+                            <i class="bi bi-info-circle me-1"></i> Rumus ini telah digunakan dalam transaksi. Hanya nilai
+                            konversi yang dapat disesuaikan.
                         </div>
                         <div class="mb-3">
                             <label for="satuan_asal_id" class="form-label fw-semibold">1 Satuan Asal (Kemasan Besar) <span

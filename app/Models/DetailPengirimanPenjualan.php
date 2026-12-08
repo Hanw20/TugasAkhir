@@ -11,7 +11,9 @@ class DetailPengirimanPenjualan extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
-        'pengiriman_penjualan_id', 'detail_penjualan_id', 'qty_dikirim',
+        'pengiriman_penjualan_id',
+        'detail_penjualan_id',
+        'qty_dikirim',
     ];
 
     protected $casts = ['qty_dikirim' => 'float'];

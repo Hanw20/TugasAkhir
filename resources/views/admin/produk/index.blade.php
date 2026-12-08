@@ -56,14 +56,16 @@
                                             <button onclick="editData({{ $row->id }})" class="btn btn-sm"
                                                 style="background-color: #FEF3C7; color: #B45309; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">Edit</button>
                                             @php
-                                                $adaTransaksi = ($row->detail_penjualan_count ?? 0) > 0 
-                                                    || ($row->detail_pembelian_count ?? 0) > 0 
-                                                    || ($row->konversi_asal_count ?? 0) > 0 
-                                                    || ($row->konversi_tujuan_count ?? 0) > 0 
+                                                $adaTransaksi = ($row->detail_penjualan_count ?? 0) > 0
+                                                    || ($row->detail_pembelian_count ?? 0) > 0
+                                                    || ($row->konversi_asal_count ?? 0) > 0
+                                                    || ($row->konversi_tujuan_count ?? 0) > 0
                                                     || ($row->detail_stok_opname_count ?? 0) > 0;
                                             @endphp
                                             @if($adaTransaksi)
-                                                <button type="button" class="btn btn-sm" disabled style="background-color: #E2E8F0; color: #94A3B8; font-weight: 500; font-size: 0.8rem; padding: 4px 10px; cursor: not-allowed;" title="Terkunci: Sudah memiliki riwayat transaksi">Hapus</button>
+                                                <button type="button" class="btn btn-sm" disabled
+                                                    style="background-color: #E2E8F0; color: #94A3B8; font-weight: 500; font-size: 0.8rem; padding: 4px 10px; cursor: not-allowed;"
+                                                    title="Terkunci: Sudah memiliki riwayat transaksi">Hapus</button>
                                             @else
                                                 <button onclick="deleteData({{ $row->id }})" class="btn btn-sm"
                                                     style="background-color: #FEE2E2; color: #B91C1C; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">Hapus</button>
@@ -105,7 +107,9 @@
                     </div>
                     <div class="modal-body px-4 pt-1 pb-3">
                         <div id="edit-info-alert" class="alert alert-info py-2 px-3 small mb-3 d-none">
-                            <i class="bi bi-info-circle me-1"></i> Pada mode edit, identitas <strong>Kode Produk</strong>, <strong>Harga Beli (Modal)</strong>, dan <strong>Stok Awal</strong> dikunci untuk menjaga integritas transaksi. Field lainnya dapat diubah.
+                            <i class="bi bi-info-circle me-1"></i> Pada mode edit, identitas <strong>Kode Produk</strong>,
+                            <strong>Harga Beli (Modal)</strong>, dan <strong>Stok Awal</strong> dikunci untuk menjaga
+                            integritas transaksi. Field lainnya dapat diubah.
                         </div>
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">

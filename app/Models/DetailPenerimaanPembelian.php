@@ -11,7 +11,9 @@ class DetailPenerimaanPembelian extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
-        'penerimaan_pembelian_id', 'detail_pembelian_id', 'qty_diterima',
+        'penerimaan_pembelian_id',
+        'detail_pembelian_id',
+        'qty_diterima',
     ];
 
     protected $casts = ['qty_diterima' => 'float'];

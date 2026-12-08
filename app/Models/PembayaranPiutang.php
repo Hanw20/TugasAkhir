@@ -11,12 +11,16 @@ class PembayaranPiutang extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
-        'penjualan_id', 'tanggal_bayar', 'jumlah_bayar', 'user_id', 'catatan',
+        'penjualan_id',
+        'tanggal_bayar',
+        'jumlah_bayar',
+        'user_id',
+        'catatan',
     ];
 
     protected $casts = [
         'tanggal_bayar' => 'datetime',
-        'jumlah_bayar'  => 'decimal:2',
+        'jumlah_bayar' => 'decimal:2',
     ];
 
     public function penjualan()

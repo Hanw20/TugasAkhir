@@ -16,7 +16,7 @@ class ProdukController extends Controller
             ->withCount(['detailPenjualan', 'detailPembelian', 'konversiAsal', 'konversiTujuan', 'detailStokOpname'])
             ->orderBy('id', 'desc')
             ->get();
-        
+
         $kategori = KategoriProduk::orderBy('nama_kategori')->get();
         $merek = MerekProduk::orderBy('nama_merek')->get();
         $satuan = SatuanProduk::orderBy('nama_satuan')->get();
@@ -24,7 +24,10 @@ class ProdukController extends Controller
         return view('admin.produk.index', compact('data', 'kategori', 'merek', 'satuan'));
     }
 
-    public function create() {}
+
+    public function create()
+    {
+    }
 
     public function store(Request $request)
     {
@@ -42,7 +45,7 @@ class ProdukController extends Controller
         ]);
 
         Produk::create($request->all());
-        
+
         return response()->json(['message' => 'Produk berhasil disimpan!']);
     }
 
@@ -80,7 +83,7 @@ class ProdukController extends Controller
             'harga_jual' => $request->harga_jual,
             'stok_minimum' => $request->stok_minimum,
         ]);
-        
+
         return response()->json(['message' => 'Produk berhasil diubah!']);
     }
 
@@ -96,7 +99,7 @@ class ProdukController extends Controller
 
         if ($adaTransaksi) {
             return response()->json([
-                'status'  => 'error',
+                'status' => 'error',
                 'message' => "Produk '{$produk->nama_produk}' tidak dapat dihapus karena sudah memiliki riwayat transaksi!"
             ], 422);
         }
@@ -105,7 +108,7 @@ class ProdukController extends Controller
         $produk->delete();
 
         return response()->json([
-            'status'  => 'success',
+            'status' => 'success',
             'message' => 'Produk berhasil dihapus!'
         ]);
     }

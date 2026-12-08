@@ -11,7 +11,10 @@ class PenerimaanPembelian extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
-        'pembelian_id', 'tanggal_terima', 'user_id', 'catatan',
+        'pembelian_id',
+        'tanggal_terima',
+        'user_id',
+        'catatan',
     ];
 
     protected $casts = ['tanggal_terima' => 'datetime'];

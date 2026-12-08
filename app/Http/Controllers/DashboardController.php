@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Produk;
 use App\Models\Penjualan;
 use App\Models\Pembelian;
@@ -77,8 +76,47 @@ class DashboardController extends Controller
                 'totalPiutangBelumLunas',
                 'piutangBelumLunas'
             ));
-        } 
-        
-        return view('kasir.dashboard');
+        }
+
+        $bulanIni = Carbon::now()->month;
+        $tahunIni = Carbon::now()->year;
+
+        $totalPenjualanBulanIni = Penjualan::where('status', '!=', 'batal')
+            ->whereMonth('tanggal', $bulanIni)
+            ->whereYear('tanggal', $tahunIni)
+            ->sum('total');
+        $jumlahPenjualanBulanIni = Penjualan::where('status', '!=', 'batal')
+            ->whereMonth('tanggal', $bulanIni)
+            ->whereYear('tanggal', $tahunIni)
+            ->count();
+
+        $daftarPiutang = Penjualan::with(['customer', 'pembayaranPiutang'])
+            ->where('status', '!=', 'batal')
+            ->where('status_pembayaran', '!=', 'lunas')
+            ->orderBy('tanggal', 'desc')
+            ->get();
+
+        $totalPiutangBelumLunas = $daftarPiutang->sum(function ($p) {
+            return $p->sisa_piutang;
+        });
+        $piutangBelumLunas = $daftarPiutang->take(5);
+
+        $daftarPengiriman = Penjualan::with('customer')
+            ->where('status', '!=', 'batal')
+            ->where('status_pengiriman', '!=', 'seluruh')
+            ->orderBy('tanggal', 'asc')
+            ->get();
+
+        $jumlahBelumDikirim = $daftarPengiriman->count();
+        $pengirimanPending = $daftarPengiriman->take(5);
+
+        return view('kasir.dashboard', compact(
+            'totalPenjualanBulanIni',
+            'jumlahPenjualanBulanIni',
+            'totalPiutangBelumLunas',
+            'piutangBelumLunas',
+            'jumlahBelumDikirim',
+            'pengirimanPending'
+        ));
     }
 }

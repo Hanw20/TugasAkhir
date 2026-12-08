@@ -11,13 +11,17 @@ class DetailStokOpname extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
-        'stok_opname_id', 'produk_id', 'stok_sistem', 'stok_fisik', 'selisih',
+        'stok_opname_id',
+        'produk_id',
+        'stok_sistem',
+        'stok_fisik',
+        'selisih',
     ];
 
     protected $casts = [
         'stok_sistem' => 'float',
-        'stok_fisik'  => 'float',
-        'selisih'     => 'float',
+        'stok_fisik' => 'float',
+        'selisih' => 'float',
     ];
 
     public function stokOpname()

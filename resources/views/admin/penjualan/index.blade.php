@@ -49,7 +49,7 @@
                                 <th>Tanggal</th>
                                 <th>Customer</th>
                                 <th> Petugas</th>
-                                <th >Total Belanja</th>
+                                <th>Total Belanja</th>
                                 <th>Status</th>
                                 <th>Aksi</th>
                             </tr>

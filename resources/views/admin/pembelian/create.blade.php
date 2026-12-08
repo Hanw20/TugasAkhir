@@ -16,9 +16,9 @@
         <div class="card mb-3">
           <div class="card-header text-white d-flex justify-content-between align-items-center"
             style="background-color: #264653;">
-            <h5 class="card-title mb-0 fw-bold"><i class="bi bi-file-earmark-text me-2"></i> Data Nota Faktur Pembelian</h5>
-            <a href="{{ route('admin.rekomendasi-supplier.index') }}"
-              class="btn btn-sm btn-light fw-semibold shadow-sm">
+            <h5 class="card-title mb-0 fw-bold"><i class="bi bi-file-earmark-text me-2"></i> Data Nota Faktur Pembelian
+            </h5>
+            <a href="{{ route('admin.rekomendasi-supplier.index') }}" class="btn btn-sm btn-light fw-semibold shadow-sm">
               <i class="nav-icon bi bi-trophy"></i> Lihat Rekomendasi Supplier (SPK)
             </a>
           </div>
@@ -58,7 +58,7 @@
             <h5 class="card-title mb-0"><i class="bi bi-cart-plus me-2"></i> Daftar Barang Pembelian (Purchase
               Order)</h5>
             <button type="button" class="btn btn-sm btn-light" onclick="tambahBarisItem()">
-              <i class="bi bi-plus-circle"></i>  Tambah Item Barang
+              <i class="bi bi-plus-circle"></i> Tambah Item Barang
             </button>
           </div>
           <div class="card-body table-responsive p-0">
@@ -133,41 +133,41 @@
 @push('scripts')
   <script>
     const optionsProduk = `
-   <option value="">-- Pilih Produk --</option>
-   @foreach($produks as $p)
-     <option value="{{ $p->id }}" data-harga="{{ (int) $p->harga_beli }}" data-satuan="{{ $p->satuanDasar->nama_satuan ?? '-' }}">
-     {{ $p->kode_produk }} - {{ $p->nama_produk }}
-     </option>
-   @endforeach
-   `;
+       <option value="">-- Pilih Produk --</option>
+       @foreach($produks as $p)
+         <option value="{{ $p->id }}" data-harga="{{ (int) $p->harga_beli }}" data-satuan="{{ $p->satuanDasar->nama_satuan ?? '-' }}">
+         {{ $p->kode_produk }} - {{ $p->nama_produk }}
+         </option>
+       @endforeach
+       `;
 
     function tambahBarisItem() {
       const tr = document.createElement('tr');
       tr.className = 'item-row';
       tr.innerHTML = `
-   <td>
-   <select name="produk_id[]" class="form-select select-produk" required onchange="pilihProduk(this)">
-   ${optionsProduk}
-   </select>
-   </td>
-   <td>
-   <input type="text" class="form-control label-satuan" readonly placeholder="-">
-   </td>
-   <td>
-   <input type="number" name="harga_satuan[]" class="form-control input-harga" required min="0" oninput="hitungSubtotal(this)">
-   </td>
-   <td>
-   <input type="number" name="qty[]" class="form-control input-qty" required min="1" value="1" oninput="hitungSubtotal(this)">
-   </td>
-   <td>
-   <input type="text" class="form-control text-end input-subtotal" readonly value="0">
-   </td>
-   <td class="text-center">
-   <button type="button" class="btn btn-sm btn-danger" onclick="hapusBaris(this)">
-   <i class="bi bi-trash"></i>
-   </button>
-   </td>
-   `;
+       <td>
+       <select name="produk_id[]" class="form-select select-produk" required onchange="pilihProduk(this)">
+       ${optionsProduk}
+       </select>
+       </td>
+       <td>
+       <input type="text" class="form-control label-satuan" readonly placeholder="-">
+       </td>
+       <td>
+       <input type="number" name="harga_satuan[]" class="form-control input-harga" required min="0" oninput="hitungSubtotal(this)">
+       </td>
+       <td>
+       <input type="number" name="qty[]" class="form-control input-qty" required min="1" value="1" oninput="hitungSubtotal(this)">
+       </td>
+       <td>
+       <input type="text" class="form-control text-end input-subtotal" readonly value="0">
+       </td>
+       <td class="text-center">
+       <button type="button" class="btn btn-sm btn-danger" onclick="hapusBaris(this)">
+       <i class="bi bi-trash"></i>
+       </button>
+       </td>
+       `;
       document.getElementById('baris-item-container').appendChild(tr);
       updateTombolHapus();
     }

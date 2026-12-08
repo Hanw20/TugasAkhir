@@ -11,8 +11,10 @@ class PerbandinganKriteriaAhp extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
-        'sesi_perhitungan_ahp_id', 'kriteria_a_id',
-        'kriteria_b_id', 'nilai_perbandingan',
+        'sesi_perhitungan_ahp_id',
+        'kriteria_a_id',
+        'kriteria_b_id',
+        'nilai_perbandingan',
     ];
 
     public function sesi()

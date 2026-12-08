@@ -11,8 +11,14 @@ class Konversi extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
-        'master_konversi_id', 'produk_asal_id', 'qty_asal_dipakai',
-        'produk_tujuan_id', 'qty_hasil_aktual', 'tanggal', 'user_id', 'catatan',
+        'master_konversi_id',
+        'produk_asal_id',
+        'qty_asal_dipakai',
+        'produk_tujuan_id',
+        'qty_hasil_aktual',
+        'tanggal',
+        'user_id',
+        'catatan',
     ];
 
     protected $casts = ['tanggal' => 'date'];

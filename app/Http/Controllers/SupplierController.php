@@ -103,12 +103,12 @@ class SupplierController extends Controller
     {
         $supplier = Supplier::findOrFail($id);
 
-        $adaTransaksi = $supplier->pembelian()->exists() 
+        $adaTransaksi = $supplier->pembelian()->exists()
             || $supplier->riwayatPenilaianSupplier()->exists();
 
         if ($adaTransaksi) {
             return response()->json([
-                'status'  => 'error',
+                'status' => 'error',
                 'message' => "Supplier '{$supplier->nama_supplier}' tidak dapat dihapus karena sudah memiliki riwayat transaksi pembelian atau penilaian!"
             ], 422);
         }
@@ -117,7 +117,7 @@ class SupplierController extends Controller
         $supplier->delete();
 
         return response()->json([
-            'status'  => 'success',
+            'status' => 'success',
             'message' => 'Supplier berhasil dihapus!'
         ]);
     }
@@ -219,8 +219,15 @@ class SupplierController extends Controller
         $kriteriaList = KriteriaSupplier::orderBy('kode_kriteria')->get();
 
         return view('admin.laporan.penilaian', compact(
-            'riwayat', 'suppliers', 'produks', 'kriteriaList',
-            'bulan', 'tahun', 'supplierId', 'kriteriaId', 'produkId'
+            'riwayat',
+            'suppliers',
+            'produks',
+            'kriteriaList',
+            'bulan',
+            'tahun',
+            'supplierId',
+            'kriteriaId',
+            'produkId'
         ));
     }
 }

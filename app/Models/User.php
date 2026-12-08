@@ -23,7 +23,7 @@ class User extends Authenticatable
         return $this->attributes['nama'] ?? $this->attributes['name'] ?? '';
     }
 
-    
+
 
     public function isAdmin(): bool
     {

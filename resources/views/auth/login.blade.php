@@ -1,5 +1,6 @@
 ﻿<!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +12,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
-
         input::-ms-reveal,
         input::-ms-clear {
             display: none !important;
@@ -110,6 +110,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <div class="login-box">
@@ -126,8 +127,8 @@
 
             <div class="mb-3">
                 <label for="email" class="form-label">Alamat Email</label>
-                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" 
-                       name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
+                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email"
+                    value="{{ old('email') }}" required autocomplete="email" autofocus>
                 @error('email')
                     <div class="invalid-feedback mt-1 small">
                         {{ $message }}
@@ -137,8 +138,8 @@
 
             <div class="mb-3">
                 <label for="password" class="form-label">Kata Sandi</label>
-                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" 
-                       name="password" required autocomplete="current-password">
+                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror"
+                    name="password" required autocomplete="current-password">
                 @error('password')
                     <div class="invalid-feedback mt-1 small">
                         {{ $message }}
@@ -153,4 +154,5 @@
     </div>
 
 </body>
+
 </html>

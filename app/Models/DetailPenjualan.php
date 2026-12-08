@@ -11,16 +11,21 @@ class DetailPenjualan extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
-        'penjualan_id', 'produk_id', 'qty', 'harga_satuan',
-        'diskon', 'nominal_bayar', 'subtotal',
+        'penjualan_id',
+        'produk_id',
+        'qty',
+        'harga_satuan',
+        'diskon',
+        'nominal_bayar',
+        'subtotal',
     ];
 
     protected $casts = [
-        'qty'          => 'float',
+        'qty' => 'float',
         'harga_satuan' => 'decimal:2',
-        'diskon'       => 'decimal:2',
-        'nominal_bayar'=> 'decimal:2',
-        'subtotal'     => 'decimal:2',
+        'diskon' => 'decimal:2',
+        'nominal_bayar' => 'decimal:2',
+        'subtotal' => 'decimal:2',
     ];
 
     public function getQtyDikirimAttribute()

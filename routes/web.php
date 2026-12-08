@@ -20,7 +20,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('supplier/{id}/nilai', [App\Http\Controllers\SupplierController::class, 'storePenilaian'])->name('supplier.nilai.store');
     Route::post('supplier/{id}/produk', [App\Http\Controllers\SupplierController::class, 'attachProduk'])->name('supplier.produk.attach');
     Route::delete('supplier/{id}/produk/{produk_id}', [App\Http\Controllers\SupplierController::class, 'detachProduk'])->name('supplier.produk.detach');
-    Route::resource('customer', App\Http\Controllers\CustomerController::class);
     Route::resource('produk', App\Http\Controllers\ProdukController::class);
     Route::resource('konversi', App\Http\Controllers\KonversiController::class);
 
@@ -33,6 +32,23 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('pembayaran-hutang', [App\Http\Controllers\PembayaranHutangController::class, 'index'])->name('pembayaran-hutang.index');
     Route::post('pembayaran-hutang', [App\Http\Controllers\PembayaranHutangController::class, 'store'])->name('pembayaran-hutang.store');
 
+    Route::prefix('laporan')->name('laporan.')->group(function () {
+        Route::get('pembelian', [App\Http\Controllers\PembelianController::class, 'laporan'])->name('pembelian');
+        Route::get('penjualan', [App\Http\Controllers\PenjualanController::class, 'laporan'])->name('penjualan');
+        Route::get('penilaian', [App\Http\Controllers\SupplierController::class, 'laporanPenilaian'])->name('penilaian');
+    });
+
+    Route::post('stok-opname/{id}/reconcile', [App\Http\Controllers\StokOpnameController::class, 'reconcile'])->name('stok-opname.reconcile');
+
+    Route::get('sesi-perhitungan-ahp', [App\Http\Controllers\SesiPerhitunganAhpController::class, 'index'])->name('sesi-perhitungan-ahp.index');
+    Route::post('sesi-perhitungan-ahp', [App\Http\Controllers\SesiPerhitunganAhpController::class, 'store'])->name('sesi-perhitungan-ahp.store');
+    Route::delete('sesi-perhitungan-ahp/{id}', [App\Http\Controllers\SesiPerhitunganAhpController::class, 'destroy'])->name('sesi-perhitungan-ahp.destroy');
+    Route::get('rekomendasi-supplier', [App\Http\Controllers\RekomendasiSupplierController::class, 'index'])->name('rekomendasi-supplier.index');
+    Route::get('rekomendasi-supplier/{id}', [App\Http\Controllers\RekomendasiSupplierController::class, 'show'])->name('rekomendasi-supplier.show');
+});
+
+Route::middleware(['auth', 'role:admin,kasir'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('customer', App\Http\Controllers\CustomerController::class);
     Route::resource('penjualan', App\Http\Controllers\PenjualanController::class);
 
     Route::get('penjualan/{id}/kirim', [App\Http\Controllers\PengirimanPenjualanController::class, 'create'])->name('penjualan.kirim.create');
@@ -40,24 +56,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('penjualan-pengiriman', [App\Http\Controllers\PengirimanPenjualanController::class, 'index'])->name('penjualan.pengiriman.index');
     Route::get('penjualan-pengiriman/{id}', [App\Http\Controllers\PengirimanPenjualanController::class, 'show'])->name('penjualan.pengiriman.show');
 
-    Route::prefix('laporan')->name('laporan.')->group(function () {
-        Route::get('pembelian', [App\Http\Controllers\PembelianController::class, 'laporan'])->name('pembelian');
-        Route::get('penjualan', [App\Http\Controllers\PenjualanController::class, 'laporan'])->name('penjualan');
-        Route::get('penilaian', [App\Http\Controllers\SupplierController::class, 'laporanPenilaian'])->name('penilaian');
-    });
-
     Route::get('piutang-customer', [App\Http\Controllers\PembayaranPiutangController::class, 'index'])->name('piutang-customer.index');
     Route::post('piutang-customer', [App\Http\Controllers\PembayaranPiutangController::class, 'store'])->name('piutang-customer.store');
+
     Route::resource('stok-opname', App\Http\Controllers\StokOpnameController::class);
-    Route::post('stok-opname/{id}/reconcile', [App\Http\Controllers\StokOpnameController::class, 'reconcile'])->name('stok-opname.reconcile');
-
     Route::resource('konversi-produk', App\Http\Controllers\KonversiProdukController::class);
-
-    Route::get('sesi-perhitungan-ahp', [App\Http\Controllers\SesiPerhitunganAhpController::class, 'index'])->name('sesi-perhitungan-ahp.index');
-    Route::post('sesi-perhitungan-ahp', [App\Http\Controllers\SesiPerhitunganAhpController::class, 'store'])->name('sesi-perhitungan-ahp.store');
-    Route::delete('sesi-perhitungan-ahp/{id}', [App\Http\Controllers\SesiPerhitunganAhpController::class, 'destroy'])->name('sesi-perhitungan-ahp.destroy');
-    Route::get('rekomendasi-supplier', [App\Http\Controllers\RekomendasiSupplierController::class, 'index'])->name('rekomendasi-supplier.index');
-    Route::get('rekomendasi-supplier/{id}', [App\Http\Controllers\RekomendasiSupplierController::class, 'show'])->name('rekomendasi-supplier.show');
 });
 
 Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->name('kasir.')->group(function () {

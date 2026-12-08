@@ -11,16 +11,23 @@ class Penjualan extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
-        'no_nota', 'user_id', 'customer_id', 'tanggal',
-        'ongkos_kirim', 'diskon', 'total',
-        'status', 'status_pengiriman', 'status_pembayaran',
+        'no_nota',
+        'user_id',
+        'customer_id',
+        'tanggal',
+        'ongkos_kirim',
+        'diskon',
+        'total',
+        'status',
+        'status_pengiriman',
+        'status_pembayaran',
     ];
 
     protected $casts = [
-        'tanggal'      => 'datetime',
+        'tanggal' => 'datetime',
         'ongkos_kirim' => 'decimal:2',
-        'diskon'       => 'decimal:2',
-        'total'        => 'decimal:2',
+        'diskon' => 'decimal:2',
+        'total' => 'decimal:2',
     ];
 
     public function getTotalDibayarAttribute()

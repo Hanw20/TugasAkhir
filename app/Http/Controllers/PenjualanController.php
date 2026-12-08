@@ -106,12 +106,12 @@ class PenjualanController extends Controller
                 $produk = Produk::findOrFail($prodId);
 
                 if ($request->status_pengiriman === 'seluruh') {
-                    $stokTersedia = max(0, (float)$produk->stok - (float)$produk->stok_onorder_customer);
+                    $stokTersedia = max(0, (float) $produk->stok - (float) $produk->stok_onorder_customer);
                     if ($stokTersedia < $qty) {
                         throw new \Exception("Stok fisik bebas '{$produk->nama_produk}' tidak mencukupi untuk dibawa langsung! (Tersedia: {$stokTersedia})");
                     }
                 } else {
-                    $kapasitas = ((float)$produk->stok + (float)$produk->stok_onorder_supplier) - (float)$produk->stok_onorder_customer;
+                    $kapasitas = ((float) $produk->stok + (float) $produk->stok_onorder_supplier) - (float) $produk->stok_onorder_customer;
                     if ($kapasitas < $qty) {
                         $kapasitasTampil = max(0, $kapasitas);
                         throw new \Exception("Total stok '{$produk->nama_produk}' tidak mencukupi untuk pesanan pengiriman ini! (Maksimal tersedia dari fisik + pesanan supplier: {$kapasitasTampil})");
@@ -124,7 +124,7 @@ class PenjualanController extends Controller
                     'qty' => $qty,
                     'harga_satuan' => $harga,
                     'diskon' => 0,
-                    'nominal_bayar' => (isset($request->nominal_bayar[$index]) && (float)$request->nominal_bayar[$index] > 0) ? (float)$request->nominal_bayar[$index] : $subtotal,
+                    'nominal_bayar' => (isset($request->nominal_bayar[$index]) && (float) $request->nominal_bayar[$index] > 0) ? (float) $request->nominal_bayar[$index] : $subtotal,
                     'subtotal' => $subtotal,
                 ]);
 
@@ -170,9 +170,11 @@ class PenjualanController extends Controller
     public function edit(string $id)
     {
     }
+
     public function update(Request $request, string $id)
     {
     }
+
     public function destroy(string $id)
     {
         $penjualan = Penjualan::with(['detailPenjualan.produk', 'pengirimanPenjualan', 'pembayaranPiutang'])->findOrFail($id);
@@ -199,7 +201,7 @@ class PenjualanController extends Controller
                     if ($isBawaLangsung) {
                         $dp->produk->increment('stok', $dp->qty);
                     } else {
-                        $sisaOnOrder = max(0, (float)$dp->produk->stok_onorder_customer - (float)$dp->qty);
+                        $sisaOnOrder = max(0, (float) $dp->produk->stok_onorder_customer - (float) $dp->qty);
                         $dp->produk->update(['stok_onorder_customer' => $sisaOnOrder]);
                     }
                 }
@@ -240,8 +242,14 @@ class PenjualanController extends Controller
         $totalPiutang = $penjualan->where('status_pembayaran', '!=', 'lunas')->where('status', '!=', 'batal')->sum('total');
 
         return view('admin.laporan.penjualan', compact(
-            'penjualan', 'totalTransaksi', 'totalNominal', 'totalLunas', 'totalPiutang',
-            'bulan', 'tahun', 'statusBayar'
+            'penjualan',
+            'totalTransaksi',
+            'totalNominal',
+            'totalLunas',
+            'totalPiutang',
+            'bulan',
+            'tahun',
+            'statusBayar'
         ));
     }
 }

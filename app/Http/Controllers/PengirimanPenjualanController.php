@@ -7,7 +7,6 @@ use App\Models\Penjualan;
 use App\Models\PengirimanPenjualan;
 use App\Models\DetailPengirimanPenjualan;
 use App\Models\DetailPenjualan;
-use App\Models\Produk;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 
@@ -95,7 +94,7 @@ class PengirimanPenjualanController extends Controller
                         ]);
 
                         $produk->decrement('stok', $qtyDikirim);
-                        $sisaOnOrderCust = max(0, (float)$produk->stok_onorder_customer - $qtyDikirim);
+                        $sisaOnOrderCust = max(0, (float) $produk->stok_onorder_customer - $qtyDikirim);
                         $produk->update(['stok_onorder_customer' => $sisaOnOrderCust]);
                     }
                 }

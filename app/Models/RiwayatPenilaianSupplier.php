@@ -11,8 +11,12 @@ class RiwayatPenilaianSupplier extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
-        'supplier_id', 'detail_penerimaan_pembelian_id',
-        'kriteria_supplier_id', 'nilai', 'tanggal_penilaian', 'keterangan',
+        'supplier_id',
+        'detail_penerimaan_pembelian_id',
+        'kriteria_supplier_id',
+        'nilai',
+        'tanggal_penilaian',
+        'keterangan',
     ];
 
     protected $casts = ['tanggal_penilaian' => 'date'];

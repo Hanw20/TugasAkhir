@@ -11,8 +11,11 @@ class Supplier extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
-        'kode_supplier', 'nama_supplier', 'alamat',
-        'nomor_telepon', 'email',
+        'kode_supplier',
+        'nama_supplier',
+        'alamat',
+        'nomor_telepon',
+        'email',
     ];
 
     public function produk()

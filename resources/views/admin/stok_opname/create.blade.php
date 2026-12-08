@@ -108,22 +108,22 @@
 
             let tr = document.createElement('tr');
             tr.innerHTML = `
-     <td>
-     <select name="items[${barisIndex}][produk_id]" class="form-select select-produk" required onchange="updateStokSistem(this)">
-     <option value="">-- Pilih Produk --</option>
-     ${optionsProduk}
-     </select>
-     </td>
-     <td class="text-center font-monospace">
-     <span class="stok-sistem-text fw-bold text-muted">-</span>
-     </td>
-     <td>
-     <input type="number" step="any" min="0" name="items[${barisIndex}][stok_fisik]" class="form-control text-center fw-bold" placeholder="Jumlah fisik" required>
-     </td>
-     <td class="text-center">
-     <button type="button" class="btn btn-sm btn-outline-danger" onclick="hapusBaris(this)"><i class="bi bi-trash"></i></button>
-     </td>
-     `;
+         <td>
+         <select name="items[${barisIndex}][produk_id]" class="form-select select-produk" required onchange="updateStokSistem(this)">
+         <option value="">-- Pilih Produk --</option>
+         ${optionsProduk}
+         </select>
+         </td>
+         <td class="text-center font-monospace">
+         <span class="stok-sistem-text fw-bold text-muted">-</span>
+         </td>
+         <td>
+         <input type="number" step="any" min="0" name="items[${barisIndex}][stok_fisik]" class="form-control text-center fw-bold" placeholder="Jumlah fisik" required>
+         </td>
+         <td class="text-center">
+         <button type="button" class="btn btn-sm btn-outline-danger" onclick="hapusBaris(this)"><i class="bi bi-trash"></i></button>
+         </td>
+         `;
             tbody.appendChild(tr);
             barisIndex++;
         });

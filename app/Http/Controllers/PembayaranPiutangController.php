@@ -28,10 +28,10 @@ class PembayaranPiutangController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'penjualan_id'  => 'required|exists:penjualan,id',
+            'penjualan_id' => 'required|exists:penjualan,id',
             'tanggal_bayar' => 'required|date',
-            'jumlah_bayar'  => 'required|numeric|min:1',
-            'catatan'       => 'nullable|string|max:255',
+            'jumlah_bayar' => 'required|numeric|min:1',
+            'catatan' => 'nullable|string|max:255',
         ]);
 
         $penjualan = Penjualan::with('pembayaranPiutang')->findOrFail($request->penjualan_id);
@@ -43,11 +43,11 @@ class PembayaranPiutangController extends Controller
         DB::beginTransaction();
         try {
             PembayaranPiutang::create([
-                'penjualan_id'  => $penjualan->id,
+                'penjualan_id' => $penjualan->id,
                 'tanggal_bayar' => $request->tanggal_bayar,
-                'jumlah_bayar'  => $request->jumlah_bayar,
-                'user_id'       => Auth::id() ?? 1,
-                'catatan'       => $request->catatan,
+                'jumlah_bayar' => $request->jumlah_bayar,
+                'user_id' => Auth::id() ?? 1,
+                'catatan' => $request->catatan,
             ]);
 
             $totalTerbayarBaru = $penjualan->total_dibayar + $request->jumlah_bayar;

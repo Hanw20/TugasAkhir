@@ -7,7 +7,7 @@ use App\Models\MerekProduk;
 
 class MerekProdukController extends Controller
 {
-    
+
     public function index()
     {
         $data = MerekProduk::withCount('produk')->orderBy('id', 'desc')->get();
@@ -16,6 +16,7 @@ class MerekProdukController extends Controller
     public function create()
     {
     }
+
     public function store(Request $request)
     {
         $request->validate(['nama_merek' => 'required|string|max:100']);
@@ -40,7 +41,7 @@ class MerekProdukController extends Controller
 
         if ($merek->produk()->exists()) {
             return response()->json([
-                'status'  => 'error',
+                'status' => 'error',
                 'message' => "Merek '{$merek->nama_merek}' tidak dapat diubah karena sedang digunakan oleh produk aktif!"
             ], 422);
         }
@@ -56,7 +57,7 @@ class MerekProdukController extends Controller
 
         if ($merek->produk()->exists()) {
             return response()->json([
-                'status'  => 'error',
+                'status' => 'error',
                 'message' => "Merek '{$merek->nama_merek}' tidak dapat dihapus karena masih digunakan oleh produk aktif!"
             ], 422);
         }

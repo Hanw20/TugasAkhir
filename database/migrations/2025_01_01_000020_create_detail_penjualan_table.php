@@ -15,7 +15,7 @@ return new class extends Migration
             $table->decimal('qty', 15, 3);
             $table->decimal('harga_satuan', 12, 2);
             $table->decimal('diskon', 12, 2)->default(0);
-            $table->decimal('nominal_bayar', 12, 2)->nullable(); // khusus metode nominal_timbang
+            $table->decimal('nominal_bayar', 12, 2)->nullable();
             $table->decimal('subtotal', 12, 2);
             $table->timestamps();
         });

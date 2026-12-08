@@ -15,7 +15,7 @@ class MasterDataDummySeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Data Satuan
+
         $satuanSak = SatuanProduk::firstOrCreate(['nama_satuan' => 'Sak']);
         $satuanKg  = SatuanProduk::firstOrCreate(['nama_satuan' => 'Kg']);
         $satuanDus = SatuanProduk::firstOrCreate(['nama_satuan' => 'Dus']);
@@ -24,14 +24,12 @@ class MasterDataDummySeeder extends Seeder
         $satuanMtr = SatuanProduk::firstOrCreate(['nama_satuan' => 'Meter']);
         $satuanKlg = SatuanProduk::firstOrCreate(['nama_satuan' => 'Kaleng']);
 
-        // 2. Data Kategori
         $katSemen = KategoriProduk::firstOrCreate(['nama_kategori' => 'Semen & Pasir']);
         $katCat   = KategoriProduk::firstOrCreate(['nama_kategori' => 'Cat & Pelapis']);
         $katBesi  = KategoriProduk::firstOrCreate(['nama_kategori' => 'Besi & Baja']);
         $katPipa  = KategoriProduk::firstOrCreate(['nama_kategori' => 'Pipa & Sanitasi']);
         $katKeramik = KategoriProduk::firstOrCreate(['nama_kategori' => 'Keramik & Granit']);
 
-        // 3. Data Merek
         $merekTigaRoda = MerekProduk::firstOrCreate(['nama_merek' => 'Tiga Roda']);
         $merekHolcim   = MerekProduk::firstOrCreate(['nama_merek' => 'Dynamix / Holcim']);
         $merekDulux    = MerekProduk::firstOrCreate(['nama_merek' => 'Dulux']);
@@ -39,7 +37,6 @@ class MasterDataDummySeeder extends Seeder
         $merekRucika   = MerekProduk::firstOrCreate(['nama_merek' => 'Rucika']);
         $merekRoman    = MerekProduk::firstOrCreate(['nama_merek' => 'Roman']);
 
-        // 4. Data Supplier
         $sup1 = Supplier::firstOrCreate(
             ['kode_supplier' => 'SUP-001'],
             [
@@ -70,7 +67,6 @@ class MasterDataDummySeeder extends Seeder
             ]
         );
 
-        // 5. Data Customer
         Customer::firstOrCreate(
             ['nama_customer' => 'Bpk. Budi Santoso (Kontraktor CV Mandiri)'],
             [
@@ -95,7 +91,6 @@ class MasterDataDummySeeder extends Seeder
             ]
         );
 
-        // 6. Data Produk
         Produk::firstOrCreate(
             ['kode_produk' => 'PRD-SMN-001'],
             [
@@ -120,7 +115,7 @@ class MasterDataDummySeeder extends Seeder
                 'harga_beli'         => 53000,
                 'harga_jual'         => 59000,
                 'stok'               => 15,
-                'stok_minimum'       => 20 // Status: Stok Menipis!
+                'stok_minimum'       => 20
             ]
         );
 
@@ -180,7 +175,6 @@ class MasterDataDummySeeder extends Seeder
             ]
         );
 
-        // 7. Master Rumus Konversi
         MasterKonversi::firstOrCreate(
             [
                 'satuan_asal_id'   => $satuanDus->id,

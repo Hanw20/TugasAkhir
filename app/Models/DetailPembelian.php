@@ -11,13 +11,17 @@ class DetailPembelian extends Model
     protected $primaryKey = 'id';
 
     protected $fillable = [
-        'pembelian_id', 'produk_id', 'qty', 'harga_satuan', 'subtotal',
+        'pembelian_id',
+        'produk_id',
+        'qty',
+        'harga_satuan',
+        'subtotal',
     ];
 
     protected $casts = [
-        'qty'          => 'float',
+        'qty' => 'float',
         'harga_satuan' => 'decimal:2',
-        'subtotal'     => 'decimal:2',
+        'subtotal' => 'decimal:2',
     ];
 
     public function getQtyDiterimaAttribute()

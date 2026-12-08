@@ -42,7 +42,8 @@
             <div class="card">
                 <div class="card-header py-2 text-white d-flex justify-content-between align-items-center"
                     style="background-color: #264653; border-top-left-radius: 10px; border-top-right-radius: 10px;">
-                    <h6 class="card-title fw-bold m-0 text-white"><i class="bi bi-receipt me-2"></i> Riwayat Faktur Pembelian</h6>
+                    <h6 class="card-title fw-bold m-0 text-white"><i class="bi bi-receipt me-2"></i> Riwayat Faktur
+                        Pembelian</h6>
                     <span class="badge bg-light text-dark">Periode:
                         {{ DateTime::createFromFormat('!m', (int) $bulan)->format('F') }} {{ $tahun }}</span>
                 </div>

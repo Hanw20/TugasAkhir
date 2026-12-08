@@ -44,7 +44,9 @@
                                             <button onclick="editData({{ $row->id }})" class="btn btn-sm"
                                                 style="background-color: #FEF3C7; color: #B45309; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">Edit</button>
                                             @if(($row->penjualan_count ?? 0) > 0)
-                                                <button type="button" class="btn btn-sm" disabled style="background-color: #E2E8F0; color: #94A3B8; font-weight: 500; font-size: 0.8rem; padding: 4px 10px; cursor: not-allowed;" title="Terkunci: Sudah memiliki riwayat transaksi penjualan">Hapus</button>
+                                                <button type="button" class="btn btn-sm" disabled
+                                                    style="background-color: #E2E8F0; color: #94A3B8; font-weight: 500; font-size: 0.8rem; padding: 4px 10px; cursor: not-allowed;"
+                                                    title="Terkunci: Sudah memiliki riwayat transaksi penjualan">Hapus</button>
                                             @else
                                                 <button onclick="deleteData({{ $row->id }})" class="btn btn-sm"
                                                     style="background-color: #FEE2E2; color: #B91C1C; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">Hapus</button>
@@ -80,7 +82,9 @@
 
                     <div class="modal-body px-4 pt-1 pb-3">
                         <div id="edit-info-alert" class="alert alert-info py-2 px-3 small mb-3 d-none">
-                            <i class="bi bi-info-circle me-1"></i> Pada mode edit, identitas <strong>Nama Customer</strong> dikunci untuk menjaga integritas data transaksi penjualan. Hanya <strong>Nomor Telepon</strong> dan <strong>Alamat</strong> yang dapat diubah.
+                            <i class="bi bi-info-circle me-1"></i> Pada mode edit, identitas <strong>Nama Customer</strong>
+                            dikunci untuk menjaga integritas data transaksi penjualan. Hanya <strong>Nomor Telepon</strong>
+                            dan <strong>Alamat</strong> yang dapat diubah.
                         </div>
 
                         <div class="mb-3">
@@ -91,13 +95,15 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="no_telepon" class="form-label fw-semibold">Nomor Telepon / WhatsApp <span class="text-danger">*</span></label>
+                            <label for="no_telepon" class="form-label fw-semibold">Nomor Telepon / WhatsApp <span
+                                    class="text-danger">*</span></label>
                             <input type="text" name="no_telepon" id="no_telepon" class="form-control"
                                 placeholder="Contoh: 08123456789" required>
                         </div>
 
                         <div class="mb-0">
-                            <label for="alamat" class="form-label fw-semibold">Alamat Lengkap <span class="text-danger">*</span></label>
+                            <label for="alamat" class="form-label fw-semibold">Alamat Lengkap <span
+                                    class="text-danger">*</span></label>
                             <textarea name="alamat" id="alamat" class="form-control" rows="3"
                                 placeholder="Masukkan alamat pengiriman / proyek..." required></textarea>
                         </div>

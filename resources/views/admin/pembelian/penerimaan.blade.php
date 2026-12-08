@@ -47,7 +47,8 @@
 
                 <div class="card mb-3">
                     <div class="card-header text-white" style="background-color: #264653;">
-                        <h5 class="card-title mb-0 fw-bold"><i class="bi bi-check2-square me-2"></i> Checklist Jumlah & Penilaian Kualitas Per Produk</h5>
+                        <h5 class="card-title mb-0 fw-bold"><i class="bi bi-check2-square me-2"></i> Checklist Jumlah &
+                            Penilaian Kualitas Per Produk</h5>
                     </div>
                     <div class="card-body table-responsive p-0">
                         <table class="table table-bordered mb-0 align-middle">

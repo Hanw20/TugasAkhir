@@ -65,7 +65,7 @@ class CustomerController extends Controller
 
         if ($customer->penjualan()->exists()) {
             return response()->json([
-                'status'  => 'error',
+                'status' => 'error',
                 'message' => "Pelanggan '{$customer->nama_customer}' tidak dapat dihapus karena sudah memiliki riwayat transaksi penjualan!"
             ], 422);
         }
@@ -73,7 +73,7 @@ class CustomerController extends Controller
         $customer->delete();
 
         return response()->json([
-            'status'  => 'success',
+            'status' => 'success',
             'message' => 'Customer berhasil dihapus!'
         ]);
     }

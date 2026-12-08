@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\KategoriProduk; 
+use App\Models\KategoriProduk;
 
 class KategoriProdukController extends Controller
 {
@@ -13,6 +13,7 @@ class KategoriProdukController extends Controller
         return view('admin.kategori.index', compact('data'));
     }
 
+
     public function create()
     {
     }
@@ -21,7 +22,7 @@ class KategoriProdukController extends Controller
     {
         $request->validate(['nama_kategori' => 'required|string|max:100']);
         KategoriProduk::create(['nama_kategori' => $request->nama_kategori]);
-        
+
         return response()->json(['message' => 'Kategori berhasil disimpan!']);
     }
 
@@ -44,14 +45,14 @@ class KategoriProdukController extends Controller
 
         if ($kategori->produk()->exists()) {
             return response()->json([
-                'status'  => 'error',
+                'status' => 'error',
                 'message' => "Kategori '{$kategori->nama_kategori}' tidak dapat diubah karena sedang digunakan oleh produk aktif!"
             ], 422);
         }
 
         $request->validate(['nama_kategori' => 'required|string|max:100']);
         $kategori->update(['nama_kategori' => $request->nama_kategori]);
-        
+
         return response()->json(['message' => 'Kategori berhasil diubah!']);
     }
 
@@ -61,7 +62,7 @@ class KategoriProdukController extends Controller
 
         if ($kategori->produk()->exists()) {
             return response()->json([
-                'status'  => 'error',
+                'status' => 'error',
                 'message' => "Kategori '{$kategori->nama_kategori}' tidak dapat dihapus karena masih digunakan oleh produk aktif!"
             ], 422);
         }

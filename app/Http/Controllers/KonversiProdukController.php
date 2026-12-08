@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\DB;
 
 class KonversiProdukController extends Controller
 {
-    
+
     public function index()
     {
         $data = Konversi::with(['user', 'produkAsal.satuanDasar', 'produkTujuan.satuanDasar', 'masterKonversi'])
@@ -21,7 +21,7 @@ class KonversiProdukController extends Controller
         return view('admin.konversi_produk.index', compact('data'));
     }
 
-    
+
     public function create()
     {
         $produk = Produk::with('satuanDasar')->orderBy('nama_produk', 'asc')->get();
@@ -30,7 +30,7 @@ class KonversiProdukController extends Controller
         return view('admin.konversi_produk.create', compact('produk', 'rumus'));
     }
 
-    
+
     public function store(Request $request)
     {
         $request->validate([
@@ -67,8 +67,8 @@ class KonversiProdukController extends Controller
 
             $prodAsal->decrement('stok', $request->qty_asal_dipakai);
 
-            $hargaAsal = (float) $prodAsal->harga_beli_terakhir > 0 
-                ? (float) $prodAsal->harga_beli_terakhir 
+            $hargaAsal = (float) $prodAsal->harga_beli_terakhir > 0
+                ? (float) $prodAsal->harga_beli_terakhir
                 : (float) $prodAsal->harga_beli;
 
             $qtyAsal = (float) $request->qty_asal_dipakai;
