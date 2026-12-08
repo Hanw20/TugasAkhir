@@ -10,7 +10,7 @@
                 <div class="alert alert-danger">{{ session('error') }}</div>
             @endif
 
-            <form action="{{ route('admin.penjualan.kirim.store', $penjualan->id) }}" method="POST">
+            <form action="{{ route(Auth::user()->role . '.penjualan.kirim.store', $penjualan->id) }}" method="POST">
                 @csrf
 
                 <div class="card mb-3">
@@ -92,7 +92,7 @@
                         </table>
                     </div>
                     <div class="card-footer d-flex justify-content-between bg-white py-3 border-0">
-                        <a href="{{ route('admin.penjualan.show', $penjualan->id) }}" class="btn btn-sm"
+                        <a href="{{ route(Auth::user()->role . '.penjualan.show', $penjualan->id) }}" class="btn btn-sm"
                             style="background-color: #E2E8F0; color: #334155; font-weight: 500; padding: 7px 16px;">
                             <i class="bi bi-arrow-left me-1"></i> Batal
                         </a>

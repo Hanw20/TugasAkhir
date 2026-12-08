@@ -10,7 +10,7 @@
             <div class="card-header d-flex justify-content-between align-items-center text-white"
                 style="background-color: #264653;">
                 <h5 class="card-title fw-bold m-0"><i class="bi bi-info-circle me-2"></i>Informasi Opname</h5>
-                <a href="{{ route('admin.stok-opname.index') }}" class="btn btn-sm text-white"
+                <a href="{{ route(Auth::user()->role . '.stok-opname.index') }}" class="btn btn-sm text-white"
                     style="background-color: rgba(255,255,255,0.2);">
                     <i class="bi bi-arrow-left me-1"></i> Kembali
                 </a>
@@ -87,13 +87,13 @@
                 <div class="card-footer bg-light d-flex justify-content-between align-items-center">
                     <span class="text-muted">
                         <i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>
-                        @if(Auth::user()->role === 'admin')
+                        @can('access-admin')
                             Stok produk di master data belum disesuaikan. Klik tombol di samping untuk menyetujui penyesuaian fisik.
                         @else
                             Menunggu persetujuan pemilik toko (Admin) untuk penyesuaian stok master produk.
-                        @endif
+                        @endcan
                     </span>
-                    @if(Auth::user()->role === 'admin')
+                    @can('access-admin')
                         <form action="{{ route('admin.stok-opname.reconcile', $opname->id) }}" method="POST"
                             onsubmit="return confirm('Apakah Anda yakin ingin menyetujui dan menyesuaikan stok master produk di database sesuai hasil fisik nyata di gudang?')">
                             @csrf
@@ -101,7 +101,7 @@
                                 <i class="bi bi-check2-all me-1"></i> Setujui & Terapkan Penyesuaian Stok
                             </button>
                         </form>
-                    @endif
+                    @endcan
                 </div>
             @endif
         </div>

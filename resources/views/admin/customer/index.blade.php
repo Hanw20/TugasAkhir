@@ -39,18 +39,20 @@
                                     <td>{{ $row->alamat }}</td>
                                     <td>
                                         <div class="d-flex gap-1">
-                                            <a href="/admin/customer/{{ $row->id }}" class="btn btn-sm"
+                                            <a href="{{ route(Auth::user()->role . '.customer.show', $row->id) }}" class="btn btn-sm"
                                                 style="background-color: #E0F2FE; color: #0369A1; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">Detail</a>
                                             <button onclick="editData({{ $row->id }})" class="btn btn-sm"
                                                 style="background-color: #FEF3C7; color: #B45309; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">Edit</button>
-                                            @if(($row->penjualan_count ?? 0) > 0)
-                                                <button type="button" class="btn btn-sm" disabled
-                                                    style="background-color: #E2E8F0; color: #94A3B8; font-weight: 500; font-size: 0.8rem; padding: 4px 10px; cursor: not-allowed;"
-                                                    title="Terkunci: Sudah memiliki riwayat transaksi penjualan">Hapus</button>
-                                            @else
-                                                <button onclick="deleteData({{ $row->id }})" class="btn btn-sm"
-                                                    style="background-color: #FEE2E2; color: #B91C1C; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">Hapus</button>
-                                            @endif
+                                            @can('delete-permission', Auth::user())
+                                                @if(($row->penjualan_count ?? 0) > 0)
+                                                    <button type="button" class="btn btn-sm" disabled
+                                                        style="background-color: #E2E8F0; color: #94A3B8; font-weight: 500; font-size: 0.8rem; padding: 4px 10px; cursor: not-allowed;"
+                                                        title="Terkunci: Sudah memiliki riwayat transaksi penjualan">Hapus</button>
+                                                @else
+                                                    <button onclick="deleteData({{ $row->id }})" class="btn btn-sm"
+                                                        style="background-color: #FEE2E2; color: #B91C1C; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">Hapus</button>
+                                                @endif
+                                            @endcan
                                         </div>
                                     </td>
                                 </tr>
@@ -128,6 +130,8 @@
 
 @push('scripts')
     <script>
+        const customerBaseUrl = "{{ route(Auth::user()->role . '.customer.index') }}";
+
         $.ajaxSetup({
             headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') }
         });
@@ -152,7 +156,7 @@
         }
 
         function editData(id) {
-            $.get('/admin/customer/' + id + '/edit', function (data) {
+            $.get(customerBaseUrl + '/' + id + '/edit', function (data) {
                 $('#modal-title').text('Edit Customer');
                 $('#method').val('PUT');
                 $('#customer_id').val(id);
@@ -169,7 +173,7 @@
         function deleteData(id) {
             if (confirm('Apakah Anda yakin ingin menghapus data ini?')) {
                 $.ajax({
-                    url: '/admin/customer/' + id,
+                    url: customerBaseUrl + '/' + id,
                     type: 'POST',
                     data: { '_method': 'DELETE' },
                     success: function (response) {
@@ -188,7 +192,7 @@
             e.preventDefault();
 
             let id = $('#customer_id').val();
-            let url = $('#method').val() === 'POST' ? '/admin/customer' : '/admin/customer/' + id;
+            let url = $('#method').val() === 'POST' ? customerBaseUrl : customerBaseUrl + '/' + id;
 
             $.ajax({
                 url: url,

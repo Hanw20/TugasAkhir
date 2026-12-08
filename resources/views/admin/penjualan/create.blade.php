@@ -10,7 +10,7 @@
                 <div class="alert alert-danger">{{ session('error') }}</div>
             @endif
 
-            <form action="{{ route('admin.penjualan.store') }}" method="POST">
+            <form action="{{ route(Auth::user()->role . '.penjualan.store') }}" method="POST">
                 @csrf
 
                 <div class="card mb-3">
@@ -162,7 +162,7 @@
                         </table>
                     </div>
                     <div class="card-footer d-flex justify-content-between">
-                        <a href="{{ route('admin.penjualan.index') }}" class="btn btn-secondary">
+                        <a href="{{ route(Auth::user()->role . '.penjualan.index') }}" class="btn btn-secondary">
                             <i class="bi bi-arrow-left"></i> Kembali
                         </a>
                         <button type="submit" class="btn btn-success px-4 fw-bold">

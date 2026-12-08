@@ -30,7 +30,7 @@ class PengirimanPenjualanController extends Controller
         $penjualan = Penjualan::with(['customer', 'detailPenjualan.produk.satuanDasar'])->findOrFail($id);
 
         if ($penjualan->status_pengiriman === 'seluruh') {
-            return redirect()->route('admin.penjualan.show', $id)
+            return redirect()->route(Auth::user()->role . '.penjualan.show', $id)
                 ->with('error', 'Semua barang pada nota ini sudah dikirimkan!');
         }
 
@@ -126,7 +126,7 @@ class PengirimanPenjualanController extends Controller
             }
 
             DB::commit();
-            return redirect()->route('admin.penjualan.pengiriman.show', $pengiriman->id)
+            return redirect()->route(Auth::user()->role . '.penjualan.pengiriman.show', $pengiriman->id)
                 ->with('success', 'Barang berhasil diberangkatkan dan stok gudang telah terpotong!');
 
         } catch (\Exception $e) {

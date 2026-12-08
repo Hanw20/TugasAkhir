@@ -95,7 +95,7 @@ class KonversiProdukController extends Controller
             $prodTujuan->increment('stok', $request->qty_hasil_aktual);
 
             DB::commit();
-            return redirect()->route('admin.konversi-produk.index')->with('success', 'Konversi produk berhasil! Stok produk asal telah dipotong dan stok produk tujuan telah ditambahkan.');
+            return redirect()->route(Auth::user()->role . '.konversi-produk.index')->with('success', 'Konversi produk berhasil! Stok produk asal telah dipotong dan stok produk tujuan telah ditambahkan.');
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->with('error', 'Gagal memproses konversi: ' . $e->getMessage());

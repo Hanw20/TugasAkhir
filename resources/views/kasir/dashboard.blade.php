@@ -112,7 +112,7 @@
                                             @endif
                                         </td>
                                         <td class="text-center pe-3">
-                                            <a href="{{ route('admin.penjualan.kirim.create', $kirim->id) }}" class="btn btn-sm"
+                                            <a href="{{ route('kasir.penjualan.kirim.create', $kirim->id) }}" class="btn btn-sm"
                                                 style="background-color: #E0F2FE; color: #0369A1; font-weight: 500; font-size: 0.75rem; padding: 2px 8px;">
                                                 Kirim
                                             </a>

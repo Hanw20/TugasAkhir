@@ -391,7 +391,7 @@
                 <nav class="mt-2">
                     <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu">
 
-                        @if(Auth::user()->role === 'admin')
+                        @can('access-admin')
 
                             <li class="nav-item">
                                 <a href="{{ route('admin.dashboard') }}"
@@ -605,9 +605,9 @@
                                     <p>Rekomendasi Supplier</p>
                                 </a>
                             </li>
-                        @endif
+                        @endcan
 
-                        @if(Auth::user()->role === 'kasir')
+                        @can('access-kasir')
 
                             <li class="nav-item">
                                 <a href="{{ route('kasir.dashboard') }}"
@@ -620,32 +620,32 @@
                             <li class="nav-header">TRANSAKSI PENJUALAN</li>
 
                             <li class="nav-item">
-                                <a href="{{ route('admin.penjualan.index') }}"
-                                    class="nav-link {{ request()->routeIs('admin.penjualan.index', 'admin.penjualan.create', 'admin.penjualan.show') ? 'active' : '' }}">
+                                <a href="{{ route('kasir.penjualan.index') }}"
+                                    class="nav-link {{ request()->routeIs('kasir.penjualan.index', 'kasir.penjualan.create', 'kasir.penjualan.show') ? 'active' : '' }}">
                                     <i class="nav-icon bi bi-receipt"></i>
                                     <p>Order Penjualan (Nota/SO)</p>
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a href="{{ route('admin.penjualan.pengiriman.index') }}"
-                                    class="nav-link {{ request()->routeIs('admin.penjualan.pengiriman*') ? 'active' : '' }}">
+                                <a href="{{ route('kasir.penjualan.pengiriman.index') }}"
+                                    class="nav-link {{ request()->routeIs('kasir.penjualan.pengiriman*') ? 'active' : '' }}">
                                     <i class="nav-icon bi bi-truck"></i>
                                     <p>Pengiriman Barang</p>
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a href="{{ route('admin.piutang-customer.index') }}"
-                                    class="nav-link {{ request()->routeIs('admin.piutang-customer*') ? 'active' : '' }}">
+                                <a href="{{ route('kasir.piutang-customer.index') }}"
+                                    class="nav-link {{ request()->routeIs('kasir.piutang-customer*') ? 'active' : '' }}">
                                     <i class="nav-icon bi bi-wallet2"></i>
                                     <p>Piutang Pelanggan</p>
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a href="{{ route('admin.customer.index') }}"
-                                    class="nav-link {{ request()->routeIs('admin.customer*') ? 'active' : '' }}">
+                                <a href="{{ route('kasir.customer.index') }}"
+                                    class="nav-link {{ request()->routeIs('kasir.customer*') ? 'active' : '' }}">
                                     <i class="nav-icon bi bi-people"></i>
                                     <p>Data Customer</p>
                                 </a>
@@ -654,22 +654,22 @@
                             <li class="nav-header">INVENTORI & STOK</li>
 
                             <li class="nav-item">
-                                <a href="{{ route('admin.stok-opname.index') }}"
-                                    class="nav-link {{ request()->routeIs('admin.stok-opname*') ? 'active' : '' }}">
+                                <a href="{{ route('kasir.stok-opname.index') }}"
+                                    class="nav-link {{ request()->routeIs('kasir.stok-opname*') ? 'active' : '' }}">
                                     <i class="nav-icon bi bi-clipboard-check"></i>
                                     <p>Stok Opname</p>
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a href="{{ route('admin.konversi-produk.index') }}"
-                                    class="nav-link {{ request()->routeIs('admin.konversi-produk*') ? 'active' : '' }}">
+                                <a href="{{ route('kasir.konversi-produk.index') }}"
+                                    class="nav-link {{ request()->routeIs('kasir.konversi-produk*') ? 'active' : '' }}">
                                     <i class="nav-icon bi bi-arrow-repeat"></i>
                                     <p>Konversi Produk</p>
                                 </a>
                             </li>
 
-                        @endif
+                        @endcan
 
                     </ul>
                 </nav>

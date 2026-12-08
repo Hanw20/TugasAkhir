@@ -5,7 +5,7 @@
 
 @section('content')
     <div class="container-fluid">
-        <form action="{{ route('admin.stok-opname.store') }}" method="POST">
+        <form action="{{ route(Auth::user()->role . '.stok-opname.store') }}" method="POST">
             @csrf
             <div class="card mb-4">
                 <div class="card-header text-white" style="background-color: #264653;">
@@ -80,7 +80,7 @@
                     </div>
                 </div>
                 <div class="card-footer d-flex justify-content-between bg-white py-3">
-                    <a href="{{ route('admin.stok-opname.index') }}" class="btn btn-secondary">Batal</a>
+                    <a href="{{ route(Auth::user()->role . '.stok-opname.index') }}" class="btn btn-secondary">Batal</a>
                     <button type="submit" class="btn text-white fw-bold px-4" style="background-color: #2A9D8F;">
                         <i class="bi bi-check2-circle me-1"></i> Simpan & Perbarui Stok Gudang
                     </button>

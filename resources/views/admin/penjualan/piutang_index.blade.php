@@ -106,7 +106,7 @@
     <div class="modal fade" id="modalBayarPiutang" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content">
-                <form action="{{ route('admin.piutang-customer.store') }}" method="POST">
+                <form action="{{ route(Auth::user()->role . '.piutang-customer.store') }}" method="POST">
                     @csrf
                     <input type="hidden" name="penjualan_id" id="modal_penjualan_id">
 

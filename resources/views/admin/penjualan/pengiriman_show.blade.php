@@ -23,7 +23,7 @@
                             <table class="table table-sm table-borderless">
                                 <tr>
                                     <th width="40%">No Nota Penjualan</th>
-                                    <td>: <a href="{{ route('admin.penjualan.show', $pengiriman->penjualan_id) }}"
+                                    <td>: <a href="{{ route(Auth::user()->role . '.penjualan.show', $pengiriman->penjualan_id) }}"
                                             class="fw-bold"
                                             style="color: #2A9D8F;">{{ $pengiriman->penjualan->no_nota }}</a></td>
                                 </tr>
@@ -94,7 +94,7 @@
                     </div>
                 </div>
                 <div class="card-footer d-flex justify-content-between bg-white py-3 border-0">
-                    <a href="{{ route('admin.penjualan.pengiriman.index') }}" class="btn btn-sm"
+                    <a href="{{ route(Auth::user()->role . '.penjualan.pengiriman.index') }}" class="btn btn-sm"
                         style="background-color: #E2E8F0; color: #334155; font-weight: 500; padding: 7px 16px;">
                         <i class="bi bi-arrow-left me-1"></i> Kembali ke Riwayat Pengiriman
                     </a>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Customer;
+use Illuminate\Support\Facades\Auth;
 
 class CustomerController extends Controller
 {
@@ -61,6 +62,8 @@ class CustomerController extends Controller
 
     public function destroy(string $id)
     {
+        $this->authorize('delete-permission', Auth::user());
+
         $customer = Customer::findOrFail($id);
 
         if ($customer->penjualan()->exists()) {

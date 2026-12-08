@@ -63,7 +63,7 @@ class StokOpnameController extends Controller
             }
 
             DB::commit();
-            return redirect()->route('admin.stok-opname.show', $opname->id)
+            return redirect()->route(Auth::user()->role . '.stok-opname.show', $opname->id)
                 ->with('success', 'Hasil hitung fisik stok opname berhasil dicatat! Menunggu persetujuan pemilik untuk disesuaikan ke stok sistem.');
         } catch (\Exception $e) {
             DB::rollBack();
@@ -81,6 +81,8 @@ class StokOpnameController extends Controller
 
     public function reconcile(string $id)
     {
+        $this->authorize('access-admin', Auth::user());
+
         $opname = StokOpname::with('detailStokOpname')->findOrFail($id);
 
         if ($opname->status === 'disesuaikan') {

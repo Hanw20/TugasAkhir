@@ -153,7 +153,7 @@ class PenjualanController extends Controller
             }
 
             DB::commit();
-            return redirect()->route('admin.penjualan.index')
+            return redirect()->route(Auth::user()->role . '.penjualan.index')
                 ->with('success', 'Transaksi penjualan berhasil disimpan!');
 
         } catch (\Exception $e) {
@@ -177,6 +177,8 @@ class PenjualanController extends Controller
 
     public function destroy(string $id)
     {
+        $this->authorize('delete-permission', Auth::user());
+
         $penjualan = Penjualan::with(['detailPenjualan.produk', 'pengirimanPenjualan', 'pembayaranPiutang'])->findOrFail($id);
 
         if ($penjualan->status === 'batal') {
@@ -212,7 +214,7 @@ class PenjualanController extends Controller
             ]);
 
             DB::commit();
-            return redirect()->route('admin.penjualan.show', $penjualan->id)
+            return redirect()->route(Auth::user()->role . '.penjualan.show', $penjualan->id)
                 ->with('success', 'Nota penjualan #' . $penjualan->no_nota . ' berhasil dibatalkan dan stok produk telah disesuaikan kembali!');
         } catch (\Exception $e) {
             DB::rollBack();

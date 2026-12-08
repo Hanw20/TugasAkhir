@@ -7,12 +7,12 @@
     <div class="row">
         <div class="col-12">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <a href="{{ route('admin.penjualan.create') }}" class="btn text-white"
+                <a href="{{ route(Auth::user()->role . '.penjualan.create') }}" class="btn text-white"
                     style="background-color: #2A9D8F; font-weight: 500; padding: 7px 16px;">
                     <i class="bi bi-plus-circle me-1"></i> Transaksi Penjualan Baru
                 </a>
 
-                <form method="GET" action="{{ route('admin.penjualan.index') }}" class="d-flex align-items-center gap-2">
+                <form method="GET" action="{{ route(Auth::user()->role . '.penjualan.index') }}" class="d-flex align-items-center gap-2">
                     <label class="mb-0 fw-semibold text-muted me-1">Filter:</label>
                     <select name="bulan" class="form-select form-select-sm" style="width: 140px;">
                         @for($m = 1; $m <= 12; $m++)
@@ -88,7 +88,7 @@
                                         @endif
                                     </td>
                                     <td class="text-center">
-                                        <a href="{{ route('admin.penjualan.show', $row->id) }}" class="btn btn-sm"
+                                        <a href="{{ route(Auth::user()->role . '.penjualan.show', $row->id) }}" class="btn btn-sm"
                                             style="background-color: #E0F2FE; color: #0369A1; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">
                                             <i class="bi bi-eye"></i> Nota
                                         </a>

@@ -11,7 +11,7 @@
                     Barang</h5>
             </div>
             <div class="card-body">
-                <form action="{{ route('admin.konversi-produk.store') }}" method="POST">
+                <form action="{{ route(Auth::user()->role . '.konversi-produk.store') }}" method="POST">
                     @csrf
                     <div class="row g-3 mb-4">
                         <div class="col-md-4">
@@ -102,7 +102,7 @@
                     </div>
 
                     <div class="d-flex justify-content-between">
-                        <a href="{{ route('admin.konversi-produk.index') }}" class="btn btn-secondary">Batal</a>
+                        <a href="{{ route(Auth::user()->role . '.konversi-produk.index') }}" class="btn btn-secondary">Batal</a>
                         <button type="submit" class="btn text-white fw-bold px-4" style="background-color: #2A9D8F;">
                             <i class="bi bi-check2-circle me-1"></i> Proses Konversi Produk
                         </button>

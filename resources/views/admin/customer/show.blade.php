@@ -40,7 +40,7 @@
                     </div>
                 </div>
                 <div class="card-footer bg-light py-2">
-                    <a href="{{ route('admin.customer.index') }}" class="btn btn-sm"
+                    <a href="{{ route(Auth::user()->role . '.customer.index') }}" class="btn btn-sm"
                         style="background-color: #E2E8F0; color: #334155; font-weight: 500;">
                         <i class="bi bi-arrow-left me-1"></i> Kembali ke Daftar Customer
                     </a>
@@ -101,7 +101,7 @@
                                             @endif
                                         </td>
                                         <td class="text-center">
-                                            <a href="{{ route('admin.penjualan.show', $pj->id) }}"
+                                            <a href="{{ route(Auth::user()->role . '.penjualan.show', $pj->id) }}"
                                                 class="btn btn-sm text-decoration-none"
                                                 style="background-color: #E0F2FE; color: #0369A1; font-weight: 500;">
                                                 <i class="bi bi-eye"></i> Nota

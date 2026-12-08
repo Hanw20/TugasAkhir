@@ -37,7 +37,7 @@
                                     <td>{{ $row->user->name ?? '-' }}</td>
                                     <td>{{ $row->catatan ?? '-' }}</td>
                                     <td class="text-center">
-                                        <a href="{{ route('admin.penjualan.pengiriman.show', $row->id) }}"
+                                        <a href="{{ route(Auth::user()->role . '.penjualan.pengiriman.show', $row->id) }}"
                                             class="btn btn-sm text-decoration-none"
                                             style="background-color: #E0F2FE; color: #0369A1; font-weight: 500;">
                                             <i class="bi bi-eye"></i> Detail Surat Jalan

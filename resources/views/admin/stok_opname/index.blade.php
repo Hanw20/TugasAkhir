@@ -10,7 +10,7 @@
                 style="background-color: #264653; border-top-left-radius: 10px; border-top-right-radius: 10px;">
                 <h6 class="card-title fw-bold m-0 text-white"><i class="bi bi-clipboard-check me-2"></i>Daftar Riwayat Stok
                     Opname</h6>
-                <a href="{{ route('admin.stok-opname.create') }}" class="btn btn-sm text-white"
+                <a href="{{ route(Auth::user()->role . '.stok-opname.create') }}" class="btn btn-sm text-white"
                     style="background-color: #2A9D8F;">
                     <i class="bi bi-plus-circle me-1"></i> Input Stok Opname Baru
                 </a>
@@ -51,7 +51,7 @@
                                     </td>
                                     <td><small class="text-muted">{{ $row->catatan ?? '-' }}</small></td>
                                     <td class="text-center">
-                                        <a href="{{ route('admin.stok-opname.show', $row->id) }}" class="btn btn-sm"
+                                        <a href="{{ route(Auth::user()->role . '.stok-opname.show', $row->id) }}" class="btn btn-sm"
                                             style="background-color: #E0F2FE; color: #0369A1; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">
                                             <i class="bi bi-eye"></i> Detail
                                         </a>
