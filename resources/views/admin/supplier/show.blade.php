@@ -239,16 +239,11 @@
                                 <i class="bi bi-chat-dots me-1"></i> Kecepatan Respon (K3)
                             </label>
                             <select name="nilai_respon" class="form-select" required>
-                                <option value="5" {{ $valRespon == 5 ? 'selected' : '' }}>★★★★★ 5 - Sangat Cepat (Respon < 15
-                                        menit, sales sangat aktif)</option>
-                                <option value="4" {{ $valRespon == 4 ? 'selected' : '' }}>★★★★☆ 4 - Cepat (Respon dalam
-                                    hitungan jam)</option>
-                                <option value="3" {{ $valRespon == 3 ? 'selected' : '' }}>★★★☆☆ 3 - Cukup (Respon standar jam
-                                    kerja)</option>
-                                <option value="2" {{ $valRespon == 2 ? 'selected' : '' }}>★★☆☆☆ 2 - Lambat (Sering slow
-                                    respon)</option>
-                                <option value="1" {{ $valRespon == 1 ? 'selected' : '' }}>★☆☆☆☆ 1 - Sangat Lambat (Sulit
-                                    dihubungi)</option>
+                                <option value="5" {{ $valRespon == 5 ? 'selected' : '' }}>★★★★★ 5 - Sangat Cepat (Mudah Dihibungi) </option>
+                                <option value="4" {{ $valRespon == 4 ? 'selected' : '' }}>★★★★☆ 4 - Cepat </option>
+                                <option value="3" {{ $valRespon == 3 ? 'selected' : '' }}>★★★☆☆ 3 - Cukup </option>
+                                <option value="2" {{ $valRespon == 2 ? 'selected' : '' }}>★★☆☆☆ 2 - Lambat</option>
+                                <option value="1" {{ $valRespon == 1 ? 'selected' : '' }}>★☆☆☆☆ 1 - Sangat Lambat (Sulit dihubungi)</option>
                             </select>
                         </div>
 
@@ -257,23 +252,18 @@
                                 <i class="bi bi-shield-check me-1"></i> Garansi (K4)
                             </label>
                             <select name="nilai_garansi" class="form-select" required>
-                                <option value="5" {{ $valGaransi == 5 ? 'selected' : '' }}>★★★★★ 5 - Sangat Mudah (Barang
-                                    rusak langsung diganti baru)</option>
-                                <option value="4" {{ $valGaransi == 4 ? 'selected' : '' }}>★★★★☆ 4 - Mudah (Garansi resmi,
-                                    proses klaim wajar)</option>
-                                <option value="3" {{ $valGaransi == 3 ? 'selected' : '' }}>★★★☆☆ 3 - Cukup (Bisa retur tapi
-                                    butuh waktu pemeriksaan lama)</option>
-                                <option value="2" {{ $valGaransi == 2 ? 'selected' : '' }}>★★☆☆☆ 2 - Sulit (Klaim
-                                    berbelit-belit, sering tolak retur)</option>
-                                <option value="1" {{ $valGaransi == 1 ? 'selected' : '' }}>★☆☆☆☆ 1 - Tidak Ada Garansi (Resiko
-                                    ditanggung toko)</option>
+                                <option value="5" {{ $valGaransi == 5 ? 'selected' : '' }}>★★★★★ 5 - Sangat Mudah </option>
+                                <option value="4" {{ $valGaransi == 4 ? 'selected' : '' }}>★★★★☆ 4 - Mudah </option>
+                                <option value="3" {{ $valGaransi == 3 ? 'selected' : '' }}>★★★☆☆ 3 - Cukup </option>
+                                <option value="2" {{ $valGaransi == 2 ? 'selected' : '' }}>★★☆☆☆ 2 - Sulit </option>
+                                <option value="1" {{ $valGaransi == 1 ? 'selected' : '' }}>★☆☆☆☆ 1 - Tidak Ada Garansi</option>
                             </select>
                         </div>
 
                         <div class="mb-2">
-                            <label class="form-label fw-bold small text-dark">Catatan Evaluasi Owner (Opsional)</label>
+                            <label class="form-label fw-bold small text-dark">Catatan</label>
                             <textarea name="keterangan" class="form-control" rows="2"
-                                placeholder="Contoh: Sales responsif, komplain barang langsung ditanggapi"></textarea>
+                                placeholder="Contoh: Sales fast respon, komplain barang langsung ditanggapi"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer border-0 px-4 pb-4">

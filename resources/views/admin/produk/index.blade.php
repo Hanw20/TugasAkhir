@@ -13,29 +13,29 @@
 
             <div class="card">
                 <div class="card-body table-responsive">
-                    <table class="table table-bordered table-striped align-middle" id="tabel-produk">
-                        <thead>
+                    <table class="table table-bordered table-striped table-hover align-middle" id="tabel-produk">
+                        <thead class="table-light">
                             <tr>
-                                <th>No</th>
-                                <th>Kode</th>
+                                <th class="text-center" style="width: 55px;">No</th>
+                                <th style="width: 110px;">Kode</th>
                                 <th>Nama Produk</th>
                                 <th>Kategori</th>
                                 <th>Merek</th>
-                                <th>Harga Jual</th>
-                                <th>Stok</th>
-                                <th>Aksi</th>
+                                <th class="text-end" style="width: 120px;">Harga Jual</th>
+                                <th style="width: 130px;">Stok</th>
+                                <th class="text-center" style="width: 175px;">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach($data as $index => $row)
                                 <tr>
-                                    <td>{{ $index + 1 }}</td>
+                                    <td class="text-center">{{ $index + 1 }}</td>
                                     <td>{{ $row->kode_produk }}</td>
                                     <td>{{ $row->nama_produk }}</td>
                                     <td>{{ $row->kategori->nama_kategori ?? '-' }}</td>
                                     <td>{{ $row->merek->nama_merek ?? '-' }}</td>
 
-                                    <td>Rp {{ number_format($row->harga_jual, 0, ',', '.') }}</td>
+                                    <td class="text-end">Rp {{ number_format($row->harga_jual, 0, ',', '.') }}</td>
                                     <td>
                                         <strong>{{ (float) $row->stok }}</strong> {{ $row->satuanDasar->nama_satuan ?? '' }}
                                         @if($row->stok_onorder_supplier > 0)
@@ -286,12 +286,12 @@
                     type: 'POST',
                     data: { '_method': 'DELETE' },
                     success: function (response) {
-                        alert(response.message);
+                        sessionStorage.setItem('flash_success', response.message);
                         location.reload();
                     },
                     error: function (xhr) {
                         let msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Terjadi kesalahan saat menghapus produk.';
-                        alert(msg);
+                        window.showFlashAlert('error', msg);
                     }
                 });
             }
@@ -308,11 +308,16 @@
                 data: $(this).serialize(),
                 success: function (response) {
                     $('#modal-form').modal('hide');
-                    alert(response.message);
+                    sessionStorage.setItem('flash_success', response.message);
                     location.reload();
                 },
                 error: function (err) {
-                    alert('Gagal menyimpan! Pastikan kode belum dipakai dan semua data wajib diisi.');
+                    let msg = 'Gagal menyimpan! Pastikan kode belum dipakai dan semua data wajib diisi.';
+                    if (err.responseJSON && err.responseJSON.message) {
+                        msg = err.responseJSON.message;
+                    }
+                    $('#modal-form').modal('hide');
+                    window.showFlashAlert('error', msg);
                 }
             });
         });

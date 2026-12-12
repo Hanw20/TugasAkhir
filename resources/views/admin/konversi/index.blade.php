@@ -21,24 +21,24 @@
 
             <div class="card">
                 <div class="card-body table-responsive">
-                    <table class="table table-bordered table-striped align-middle" id="tabel-konversi">
-                        <thead>
+                    <table class="table table-bordered table-striped table-hover align-middle" id="tabel-konversi">
+                        <thead class="table-light">
                             <tr>
-                                <th width="5%">No</th>
+                                <th class="text-center" style="width: 60px;">No</th>
                                 <th>Satuan Asal (1)</th>
                                 <th>Satuan Tujuan</th>
-                                <th>Nilai Konversi</th>
+                                <th class="text-center">Nilai Konversi</th>
                                 <th>Cara Baca Rumus</th>
-                                <th width="150px">Aksi</th>
+                                <th class="text-center" style="width: 150px;">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach($data as $index => $row)
                                 <tr>
-                                    <td>{{ $index + 1 }}</td>
+                                    <td class="text-center">{{ $index + 1 }}</td>
                                     <td>{{ $row->satuanAsal->nama_satuan ?? '-' }}</td>
                                     <td>{{ $row->satuanTujuan->nama_satuan ?? '-' }}</td>
-                                    <td>{{ (float) $row->nilai_konversi }}</td>
+                                    <td class="text-center">{{ (float) $row->nilai_konversi }}</td>
                                     <td>
 
                                         <span class="badge"
@@ -48,7 +48,7 @@
                                         </span>
                                     </td>
                                     <td>
-                                        <div class="d-flex gap-1">
+                                        <div class="d-flex justify-content-center gap-1">
                                             <button onclick="editData({{ $row->id }})" class="btn btn-sm"
                                                 style="background-color: #FEF3C7; color: #B45309; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">Edit</button>
                                             @if(($row->konversi_count ?? 0) > 0)
@@ -192,12 +192,12 @@
                     type: 'POST',
                     data: { '_method': 'DELETE' },
                     success: function (response) {
-                        alert(response.message);
+                        sessionStorage.setItem('flash_success', response.message);
                         location.reload();
                     },
                     error: function (xhr) {
                         let msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Terjadi kesalahan saat menghapus rumus konversi.';
-                        alert(msg);
+                        window.showFlashAlert('error', msg);
                     }
                 });
             }
@@ -214,7 +214,7 @@
                 data: $(this).serialize(),
                 success: function (response) {
                     $('#modal-form').modal('hide');
-                    alert(response.message);
+                    sessionStorage.setItem('flash_success', response.message);
                     location.reload();
                 },
                 error: function (err) {
@@ -224,7 +224,8 @@
                     } else if (err.responseJSON && err.responseJSON.errors && err.responseJSON.errors.satuan_tujuan_id) {
                         errorMsg = err.responseJSON.errors.satuan_tujuan_id[0];
                     }
-                    alert(errorMsg);
+                    $('#modal-form').modal('hide');
+                    window.showFlashAlert('error', errorMsg);
                 }
             });
         });

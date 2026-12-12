@@ -6,10 +6,6 @@
 @section('content')
     <div class="row">
         <div class="col-12">
-            @if(session('error'))
-                <div class="alert alert-danger">{{ session('error') }}</div>
-            @endif
-
             <form action="{{ route('admin.pembelian.terima.store', $pembelian->id) }}" method="POST">
                 @csrf
 
@@ -93,11 +89,11 @@
 
                                         <td>
                                             <select name="nilai_kualitas[]" class="form-select form-select-sm">
-                                                <option value="5" selected>⭐ 5 - Sangat Baik (Mulus)</option>
-                                                <option value="4">⭐ 4 - Baik (Lecet Minor)</option>
-                                                <option value="3">⭐ 3 - Cukup (Ada sedikit cacat)</option>
-                                                <option value="2">⭐ 2 - Kurang (Cacat/Rusak)</option>
-                                                <option value="1">⭐ 1 - Sangat Buruk (Hancur)</option>
+                                                <option value="5" selected> 5 - Sangat Baik </option>
+                                                <option value="4"> 4 - Baik </option>
+                                                <option value="3"> 3 - Cukup </option>
+                                                <option value="2"> 2 - Kurang Baik</option>
+                                                <option value="1"> 1 - Sangat Buruk </option>
                                             </select>
                                         </td>
                                     </tr>

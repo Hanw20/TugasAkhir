@@ -155,7 +155,7 @@ class SupplierController extends Controller
             ]);
         }
 
-        return back()->with('success', 'Evaluasi Kecepatan Respon & Garansi supplier berhasil dicatat!');
+        return back()->with('success', 'Penilaian Kriteria Kecepatan Respon & Garansi supplier berhasil dicatat!');
     }
 
     public function attachProduk(Request $request, string $id)
@@ -168,7 +168,7 @@ class SupplierController extends Controller
 
         $supplier->produk()->syncWithoutDetaching([$request->produk_id]);
 
-        return back()->with('success', 'Produk berhasil ditambahkan ke daftar pasokan supplier ini!');
+        return back()->with('success', 'Produk berhasil dihubungkan ke daftar pasokan supplier ini!');
     }
 
     public function detachProduk(string $id, string $produk_id)

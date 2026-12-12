@@ -42,6 +42,7 @@ class RekomendasiSupplierController extends Controller
         $ranking = [];
         $rankingSawMurni = [];
         $rankingAhpMurni = [];
+        $supplierBelumLengkap = [];
 
         if ($request->has('analisis') && $selectedProdukId) {
             $selectedProduk = Produk::with(['kategori', 'merek', 'satuanDasar'])->find($selectedProdukId);
@@ -58,127 +59,139 @@ class RekomendasiSupplierController extends Controller
                         ->toArray();
 
                     foreach ($supplierList as $sup) {
-                        $k1_harga = $this->getHargaTerakhir($sup->id, $selectedProduk);
-                        $k2_kualitas = $this->getNilaiKualitas($sup->id);
-                        $k3_respon = $this->getNilaiRespon($sup->id);
-                        $k4_garansi = $this->getNilaiGaransi($sup->id);
-                        $k5_pengiriman = $this->getWaktuPengiriman($sup->id);
-                        $k6_tempo = $this->getTempoPembayaran($sup->id);
+                        $nilai = [
+                            'K1' => $this->getHargaTerakhir($sup->id, $selectedProduk),
+                            'K2' => $this->getNilaiKualitas($sup->id),
+                            'K3' => $this->getNilaiRespon($sup->id),
+                            'K4' => $this->getNilaiGaransi($sup->id),
+                            'K5' => $this->getWaktuPengiriman($sup->id),
+                            'K6' => $this->getTempoPembayaran($sup->id),
+                        ];
+
+                        $kosong = [];
+                        foreach ($kriteriaList as $k) {
+                            if (is_null($nilai[$k->kode_kriteria])) {
+                                $kosong[] = $k->kode_kriteria . ' (' . $k->nama_kriteria . ')';
+                            }
+                        }
+
+                        if (count($kosong) > 0) {
+                            $supplierBelumLengkap[] = [
+                                'supplier' => $sup,
+                                'kriteria_kosong' => $kosong,
+                            ];
+                            continue;
+                        }
 
                         $alternatif[$sup->id] = $sup;
-                        $matriksKeputusan[$sup->id] = [
-                            'K1' => (float) $k1_harga,
-                            'K2' => (float) $k2_kualitas,
-                            'K3' => (float) $k3_respon,
-                            'K4' => (float) $k4_garansi,
-                            'K5' => (float) $k5_pengiriman,
-                            'K6' => (float) $k6_tempo,
-                        ];
+                        $matriksKeputusan[$sup->id] = $nilai;
                     }
 
-                    $minMax = [];
-                    foreach ($kriteriaList as $k) {
-                        $kode = $k->kode_kriteria;
-                        $columnValues = array_column($matriksKeputusan, $kode);
-                        $minMax[$kode] = [
-                            'max' => count($columnValues) > 0 ? max($columnValues) : 1,
-                            'min' => count($columnValues) > 0 ? min($columnValues) : 1,
-                        ];
-                    }
-
-                    foreach ($matriksKeputusan as $supId => $nilaiKriteria) {
-                        $matriksNormalisasi[$supId] = [];
-                        $produkSupplierId = $pivotMap[$supId] ?? null;
-
+                    if (count($matriksKeputusan) > 0) {
+                        $minMax = [];
                         foreach ($kriteriaList as $k) {
                             $kode = $k->kode_kriteria;
-                            $tipe = strtolower($k->jenis_kriteria);
-                            $x = $nilaiKriteria[$kode];
-                            $r = 0.0;
+                            $columnValues = array_column($matriksKeputusan, $kode);
+                            $minMax[$kode] = [
+                                'max' => count($columnValues) > 0 ? max($columnValues) : 1,
+                                'min' => count($columnValues) > 0 ? min($columnValues) : 1,
+                            ];
+                        }
 
-                            if ($tipe === 'benefit') {
-                                $maxVal = $minMax[$kode]['max'];
-                                $r = $maxVal > 0 ? ($x / $maxVal) : 0;
-                            } else {
-                                $minVal = $minMax[$kode]['min'];
-                                $r = $x > 0 ? ($minVal / $x) : 0;
-                            }
+                        foreach ($matriksKeputusan as $supId => $nilaiKriteria) {
+                            $matriksNormalisasi[$supId] = [];
+                            $produkSupplierId = $pivotMap[$supId] ?? null;
 
-                            $matriksNormalisasi[$supId][$kode] = (float) $r;
+                            foreach ($kriteriaList as $k) {
+                                $kode = $k->kode_kriteria;
+                                $tipe = strtolower($k->jenis_kriteria);
+                                $x = $nilaiKriteria[$kode];
+                                $r = 0.0;
 
-                            if ($produkSupplierId && $k->id) {
-                                SawNormalisasi::updateOrCreate(
-                                    [
-                                        'produk_supplier_id' => $produkSupplierId,
-                                        'kriteria_supplier_id' => $k->id,
-                                    ],
-                                    [
-                                        'nilai_asli' => (float) $x,
-                                        'nilai_normalisasi' => (float) $r,
-                                    ]
-                                );
+                                if ($tipe === 'benefit') {
+                                    $maxVal = $minMax[$kode]['max'];
+                                    $r = $maxVal > 0 ? ($x / $maxVal) : 0;
+                                } else {
+                                    $minVal = $minMax[$kode]['min'];
+                                    $r = $x > 0 ? ($minVal / $x) : 0;
+                                }
+
+                                $matriksNormalisasi[$supId][$kode] = (float) $r;
+
+                                if ($produkSupplierId && $k->id) {
+                                    SawNormalisasi::updateOrCreate(
+                                        [
+                                            'produk_supplier_id' => $produkSupplierId,
+                                            'kriteria_supplier_id' => $k->id,
+                                        ],
+                                        [
+                                            'nilai_asli' => (float) $x,
+                                            'nilai_normalisasi' => (float) $r,
+                                        ]
+                                    );
+                                }
                             }
                         }
-                    }
 
-                    $bobotRata = 1.0 / count($kriteriaList);
+                        $bobotRata = 1.0 / count($kriteriaList);
 
-                    foreach ($matriksKeputusan as $supId => $nilaiKriteria) {
-                        $skorHybrid = 0.0;
-                        $skorSawMurni = 0.0;
+                        foreach ($matriksKeputusan as $supId => $nilaiKriteria) {
+                            $skorHybrid = 0.0;
+                            $skorSawMurni = 0.0;
 
+                            foreach ($kriteriaList as $k) {
+                                $kode = $k->kode_kriteria;
+                                $r = $matriksNormalisasi[$supId][$kode];
+                                $wAhp = $bobotAHP[$kode] ?? $bobotRata;
+
+                                $skorHybrid += ($r * $wAhp);
+                                $skorSawMurni += ($r * $bobotRata);
+                            }
+
+                            $dataItem = [
+                                'supplier_id' => $supId,
+                                'supplier' => $alternatif[$supId],
+                                'nilai_keputusan' => $nilaiKriteria,
+                                'nilai_normalisasi' => $matriksNormalisasi[$supId],
+                            ];
+
+                            $ranking[] = array_merge($dataItem, ['skor_preferensi' => round($skorHybrid, 4)]);
+                            $rankingSawMurni[] = array_merge($dataItem, ['skor_preferensi' => round($skorSawMurni, 4)]);
+                        }
+
+                        usort($ranking, fn($a, $b) => $b['skor_preferensi'] <=> $a['skor_preferensi']);
+                        usort($rankingSawMurni, fn($a, $b) => $b['skor_preferensi'] <=> $a['skor_preferensi']);
+
+                        $ahpLocalScores = [];
                         foreach ($kriteriaList as $k) {
                             $kode = $k->kode_kriteria;
-                            $r = $matriksNormalisasi[$supId][$kode];
-                            $wAhp = $bobotAHP[$kode] ?? $bobotRata;
-
-                            $skorHybrid += ($r * $wAhp);
-                            $skorSawMurni += ($r * $bobotRata);
+                            $colSum = 0.0;
+                            foreach ($alternatif as $sup) {
+                                $rawVal = (float) $matriksKeputusan[$sup->id][$kode];
+                                $val = ($k->jenis_kriteria === 'cost') ? (1.0 / ($rawVal > 0 ? $rawVal : 1.0)) : $rawVal;
+                                $colSum += $val;
+                            }
+                            foreach ($alternatif as $sup) {
+                                $rawVal = (float) $matriksKeputusan[$sup->id][$kode];
+                                $val = ($k->jenis_kriteria === 'cost') ? (1.0 / ($rawVal > 0 ? $rawVal : 1.0)) : $rawVal;
+                                $ahpLocalScores[$sup->id][$kode] = $colSum > 0 ? ($val / $colSum) : 0;
+                            }
                         }
 
-                        $dataItem = [
-                            'supplier_id' => $supId,
-                            'supplier' => $alternatif[$supId],
-                            'nilai_keputusan' => $nilaiKriteria,
-                            'nilai_normalisasi' => $matriksNormalisasi[$supId],
-                        ];
-
-                        $ranking[] = array_merge($dataItem, ['skor_preferensi' => round($skorHybrid, 4)]);
-                        $rankingSawMurni[] = array_merge($dataItem, ['skor_preferensi' => round($skorSawMurni, 4)]);
+                        foreach ($alternatif as $sup) {
+                            $skorAhp = 0.0;
+                            foreach ($kriteriaList as $k) {
+                                $kode = $k->kode_kriteria;
+                                $wAhp = $bobotAHP[$kode] ?? (1.0 / count($kriteriaList));
+                                $skorAhp += ($ahpLocalScores[$sup->id][$kode] * $wAhp);
+                            }
+                            $rankingAhpMurni[] = [
+                                'supplier' => $sup,
+                                'skor_preferensi' => round($skorAhp, 4),
+                            ];
+                        }
+                        usort($rankingAhpMurni, fn($a, $b) => $b['skor_preferensi'] <=> $a['skor_preferensi']);
                     }
-
-                    usort($ranking, fn($a, $b) => $b['skor_preferensi'] <=> $a['skor_preferensi']);
-                    usort($rankingSawMurni, fn($a, $b) => $b['skor_preferensi'] <=> $a['skor_preferensi']);
-
-                    $ahpLocalScores = [];
-                    foreach ($kriteriaList as $k) {
-                        $kode = $k->kode_kriteria;
-                        $colSum = 0.0;
-                        foreach ($supplierList as $sup) {
-                            $rawVal = (float) $matriksKeputusan[$sup->id][$kode];
-                            $val = ($k->jenis_kriteria === 'cost') ? (1.0 / ($rawVal > 0 ? $rawVal : 1.0)) : $rawVal;
-                            $colSum += $val;
-                        }
-                        foreach ($supplierList as $sup) {
-                            $rawVal = (float) $matriksKeputusan[$sup->id][$kode];
-                            $val = ($k->jenis_kriteria === 'cost') ? (1.0 / ($rawVal > 0 ? $rawVal : 1.0)) : $rawVal;
-                            $ahpLocalScores[$sup->id][$kode] = $colSum > 0 ? ($val / $colSum) : 0;
-                        }
-                    }
-
-                    foreach ($supplierList as $sup) {
-                        $skorAhp = 0.0;
-                        foreach ($kriteriaList as $k) {
-                            $kode = $k->kode_kriteria;
-                            $wAhp = $bobotAHP[$kode] ?? (1.0 / count($kriteriaList));
-                            $skorAhp += ($ahpLocalScores[$sup->id][$kode] * $wAhp);
-                        }
-                        $rankingAhpMurni[] = [
-                            'supplier' => $sup,
-                            'skor_preferensi' => round($skorAhp, 4),
-                        ];
-                    }
-                    usort($rankingAhpMurni, fn($a, $b) => $b['skor_preferensi'] <=> $a['skor_preferensi']);
                 }
             }
         }
@@ -196,7 +209,8 @@ class RekomendasiSupplierController extends Controller
             'rankingSawMurni',
             'rankingAhpMurni',
             'minMax',
-            'alternatif'
+            'alternatif',
+            'supplierBelumLengkap'
         ));
     }
 
@@ -253,7 +267,7 @@ class RekomendasiSupplierController extends Controller
             $q->where('supplier_id', $supplierId);
         })->where('produk_id', $produk->id)->latest()->first();
 
-        return $lastPurchase ? (float) $lastPurchase->harga_satuan : (float) $produk->harga_beli;
+        return $lastPurchase ? (float) $lastPurchase->harga_satuan : null;
     }
 
     private function getNilaiKualitas($supplierId)
@@ -263,7 +277,7 @@ class RekomendasiSupplierController extends Controller
                 $q->where('kode_kriteria', 'K2');
             })->avg('nilai');
 
-        return $avg ? (float) $avg : 3.5;
+        return $avg ? (float) $avg : null;
     }
 
     private function getNilaiRespon($supplierId)
@@ -273,7 +287,7 @@ class RekomendasiSupplierController extends Controller
                 $q->where('kode_kriteria', 'K3');
             })->avg('nilai');
 
-        return $avg ? (float) $avg : 3.0;
+        return $avg ? (float) $avg : null;
     }
 
     private function getNilaiGaransi($supplierId)
@@ -283,7 +297,7 @@ class RekomendasiSupplierController extends Controller
                 $q->where('kode_kriteria', 'K4');
             })->avg('nilai');
 
-        return $avg ? (float) $avg : 3.0;
+        return $avg ? (float) $avg : null;
     }
 
     private function getWaktuPengiriman($supplierId)
@@ -319,7 +333,7 @@ class RekomendasiSupplierController extends Controller
             }
         }
 
-        return 3.0;
+        return null;
     }
 
     private function getTempoPembayaran($supplierId)
@@ -348,7 +362,7 @@ class RekomendasiSupplierController extends Controller
             return (float) ($totalHari / $pembelian->count());
         }
 
-        return 14.0;
+        return null;
     }
 
 
@@ -374,6 +388,10 @@ class RekomendasiSupplierController extends Controller
         $matriksKeputusan = [];
         $matriksNormalisasi = [];
         $minMax = [];
+        $ranking = [];
+        $rankingSawMurni = [];
+        $rankingAhpMurni = [];
+        $supplierBelumLengkap = [];
 
         $supplierList = Supplier::whereHas('produk', function ($q) use ($selectedProdukId) {
             $q->where('produk.id', $selectedProdukId);
@@ -381,107 +399,126 @@ class RekomendasiSupplierController extends Controller
 
         if ($supplierList->count() > 0) {
             foreach ($supplierList as $sup) {
-                $alternatif[$sup->id] = $sup;
-                $matriksKeputusan[$sup->id] = [
-                    'K1' => (float) $this->getHargaTerakhir($sup->id, $selectedProduk),
-                    'K2' => (float) $this->getNilaiKualitas($sup->id),
-                    'K3' => (float) $this->getNilaiRespon($sup->id),
-                    'K4' => (float) $this->getNilaiGaransi($sup->id),
-                    'K5' => (float) $this->getWaktuPengiriman($sup->id),
-                    'K6' => (float) $this->getTempoPembayaran($sup->id),
+                $nilai = [
+                    'K1' => $this->getHargaTerakhir($sup->id, $selectedProduk),
+                    'K2' => $this->getNilaiKualitas($sup->id),
+                    'K3' => $this->getNilaiRespon($sup->id),
+                    'K4' => $this->getNilaiGaransi($sup->id),
+                    'K5' => $this->getWaktuPengiriman($sup->id),
+                    'K6' => $this->getTempoPembayaran($sup->id),
                 ];
-            }
 
-            foreach ($kriteriaList as $k) {
-                $kode = $k->kode_kriteria;
-                $columnValues = array_column($matriksKeputusan, $kode);
-                $minMax[$kode] = [
-                    'max' => count($columnValues) > 0 ? max($columnValues) : 1,
-                    'min' => count($columnValues) > 0 ? min($columnValues) : 1,
-                ];
-            }
-
-            foreach ($supplierList as $sup) {
-                $supId = $sup->id;
-                $matriksNormalisasi[$supId] = [];
+                $kosong = [];
                 foreach ($kriteriaList as $k) {
-                    $kode = $k->kode_kriteria;
-                    $val = $matriksKeputusan[$supId][$kode];
-                    if ($k->jenis_kriteria === 'benefit') {
-                        $max = $minMax[$kode]['max'];
-                        $matriksNormalisasi[$supId][$kode] = ($max > 0) ? ($val / $max) : 0;
-                    } else {
-                        $min = $minMax[$kode]['min'];
-                        $matriksNormalisasi[$supId][$kode] = ($val > 0) ? ($min / $val) : 0;
+                    if (is_null($nilai[$k->kode_kriteria])) {
+                        $kosong[] = $k->kode_kriteria . ' (' . $k->nama_kriteria . ')';
                     }
                 }
+
+                if (count($kosong) > 0) {
+                    $supplierBelumLengkap[] = [
+                        'supplier' => $sup,
+                        'kriteria_kosong' => $kosong,
+                    ];
+                    continue;
+                }
+
+                $alternatif[$sup->id] = $sup;
+                $matriksKeputusan[$sup->id] = $nilai;
             }
 
-            $bobotRata = 1.0 / count($kriteriaList);
-            foreach ($matriksKeputusan as $supId => $nilaiKriteria) {
-                $skorHybrid = 0.0;
-                $skorSawMurni = 0.0;
-                $perkalianDetail = [];
-
+            if (count($matriksKeputusan) > 0) {
                 foreach ($kriteriaList as $k) {
                     $kode = $k->kode_kriteria;
-                    $r = $matriksNormalisasi[$supId][$kode];
-                    $wAhp = $bobotAHP[$kode] ?? $bobotRata;
-
-                    $kali = $r * $wAhp;
-                    $skorHybrid += $kali;
-                    $skorSawMurni += ($r * $bobotRata);
-                    $perkalianDetail[$kode] = [
-                        'r' => $r,
-                        'w' => $wAhp,
-                        'kali' => $kali
+                    $columnValues = array_column($matriksKeputusan, $kode);
+                    $minMax[$kode] = [
+                        'max' => count($columnValues) > 0 ? max($columnValues) : 1,
+                        'min' => count($columnValues) > 0 ? min($columnValues) : 1,
                     ];
                 }
 
-                $dataItem = [
-                    'supplier_id' => $supId,
-                    'supplier' => $alternatif[$supId],
-                    'nilai_keputusan' => $nilaiKriteria,
-                    'nilai_normalisasi' => $matriksNormalisasi[$supId],
-                    'perkalian_detail' => $perkalianDetail,
-                ];
-
-                $ranking[] = array_merge($dataItem, ['skor_preferensi' => round($skorHybrid, 4)]);
-                $rankingSawMurni[] = array_merge($dataItem, ['skor_preferensi' => round($skorSawMurni, 4)]);
-            }
-
-            usort($ranking, fn($a, $b) => $b['skor_preferensi'] <=> $a['skor_preferensi']);
-            usort($rankingSawMurni, fn($a, $b) => $b['skor_preferensi'] <=> $a['skor_preferensi']);
-
-            $ahpLocalScores = [];
-            foreach ($kriteriaList as $k) {
-                $kode = $k->kode_kriteria;
-                $colSum = 0.0;
-                foreach ($supplierList as $sup) {
-                    $rawVal = (float) $matriksKeputusan[$sup->id][$kode];
-                    $val = ($k->jenis_kriteria === 'cost') ? (1.0 / ($rawVal > 0 ? $rawVal : 1.0)) : $rawVal;
-                    $colSum += $val;
+                foreach ($alternatif as $sup) {
+                    $supId = $sup->id;
+                    $matriksNormalisasi[$supId] = [];
+                    foreach ($kriteriaList as $k) {
+                        $kode = $k->kode_kriteria;
+                        $val = $matriksKeputusan[$supId][$kode];
+                        if ($k->jenis_kriteria === 'benefit') {
+                            $max = $minMax[$kode]['max'];
+                            $matriksNormalisasi[$supId][$kode] = ($max > 0) ? ($val / $max) : 0;
+                        } else {
+                            $min = $minMax[$kode]['min'];
+                            $matriksNormalisasi[$supId][$kode] = ($val > 0) ? ($min / $val) : 0;
+                        }
+                    }
                 }
-                foreach ($supplierList as $sup) {
-                    $rawVal = (float) $matriksKeputusan[$sup->id][$kode];
-                    $val = ($k->jenis_kriteria === 'cost') ? (1.0 / ($rawVal > 0 ? $rawVal : 1.0)) : $rawVal;
-                    $ahpLocalScores[$sup->id][$kode] = $colSum > 0 ? ($val / $colSum) : 0;
-                }
-            }
 
-            foreach ($supplierList as $sup) {
-                $skorAhp = 0.0;
+                $bobotRata = 1.0 / count($kriteriaList);
+                foreach ($matriksKeputusan as $supId => $nilaiKriteria) {
+                    $skorHybrid = 0.0;
+                    $skorSawMurni = 0.0;
+                    $perkalianDetail = [];
+
+                    foreach ($kriteriaList as $k) {
+                        $kode = $k->kode_kriteria;
+                        $r = $matriksNormalisasi[$supId][$kode];
+                        $wAhp = $bobotAHP[$kode] ?? $bobotRata;
+
+                        $kali = $r * $wAhp;
+                        $skorHybrid += $kali;
+                        $skorSawMurni += ($r * $bobotRata);
+                        $perkalianDetail[$kode] = [
+                            'r' => $r,
+                            'w' => $wAhp,
+                            'kali' => $kali
+                        ];
+                    }
+
+                    $dataItem = [
+                        'supplier_id' => $supId,
+                        'supplier' => $alternatif[$supId],
+                        'nilai_keputusan' => $nilaiKriteria,
+                        'nilai_normalisasi' => $matriksNormalisasi[$supId],
+                        'perkalian_detail' => $perkalianDetail,
+                    ];
+
+                    $ranking[] = array_merge($dataItem, ['skor_preferensi' => round($skorHybrid, 4)]);
+                    $rankingSawMurni[] = array_merge($dataItem, ['skor_preferensi' => round($skorSawMurni, 4)]);
+                }
+
+                usort($ranking, fn($a, $b) => $b['skor_preferensi'] <=> $a['skor_preferensi']);
+                usort($rankingSawMurni, fn($a, $b) => $b['skor_preferensi'] <=> $a['skor_preferensi']);
+
+                $ahpLocalScores = [];
                 foreach ($kriteriaList as $k) {
                     $kode = $k->kode_kriteria;
-                    $wAhp = $bobotAHP[$kode] ?? (1.0 / count($kriteriaList));
-                    $skorAhp += ($ahpLocalScores[$sup->id][$kode] * $wAhp);
+                    $colSum = 0.0;
+                    foreach ($alternatif as $sup) {
+                        $rawVal = (float) $matriksKeputusan[$sup->id][$kode];
+                        $val = ($k->jenis_kriteria === 'cost') ? (1.0 / ($rawVal > 0 ? $rawVal : 1.0)) : $rawVal;
+                        $colSum += $val;
+                    }
+                    foreach ($alternatif as $sup) {
+                        $rawVal = (float) $matriksKeputusan[$sup->id][$kode];
+                        $val = ($k->jenis_kriteria === 'cost') ? (1.0 / ($rawVal > 0 ? $rawVal : 1.0)) : $rawVal;
+                        $ahpLocalScores[$sup->id][$kode] = $colSum > 0 ? ($val / $colSum) : 0;
+                    }
                 }
-                $rankingAhpMurni[] = [
-                    'supplier' => $sup,
-                    'skor_preferensi' => round($skorAhp, 4),
-                ];
+
+                foreach ($alternatif as $sup) {
+                    $skorAhp = 0.0;
+                    foreach ($kriteriaList as $k) {
+                        $kode = $k->kode_kriteria;
+                        $wAhp = $bobotAHP[$kode] ?? (1.0 / count($kriteriaList));
+                        $skorAhp += ($ahpLocalScores[$sup->id][$kode] * $wAhp);
+                    }
+                    $rankingAhpMurni[] = [
+                        'supplier' => $sup,
+                        'skor_preferensi' => round($skorAhp, 4),
+                    ];
+                }
+                usort($rankingAhpMurni, fn($a, $b) => $b['skor_preferensi'] <=> $a['skor_preferensi']);
             }
-            usort($rankingAhpMurni, fn($a, $b) => $b['skor_preferensi'] <=> $a['skor_preferensi']);
         }
 
         $ahpDetail = null;
@@ -557,7 +594,8 @@ class RekomendasiSupplierController extends Controller
             'ahpDetail',
             'ranking',
             'rankingSawMurni',
-            'rankingAhpMurni'
+            'rankingAhpMurni',
+            'supplierBelumLengkap'
         ));
     }
 }

@@ -6,10 +6,6 @@
 @section('content')
     <div class="row">
         <div class="col-12">
-            @if(session('error'))
-                <div class="alert alert-danger">{{ session('error') }}</div>
-            @endif
-
             <form action="{{ route(Auth::user()->role . '.penjualan.store') }}" method="POST">
                 @csrf
 
@@ -321,11 +317,18 @@
             const row = inputEl.closest('tr');
             const harga = parseFloat(row.querySelector('.input-harga').value) || 0;
             const qty = parseFloat(row.querySelector('.input-qty').value) || 0;
-            const subtotal = harga * qty;
+            const wrapNominal = row.querySelector('.wrap-nominal');
+            const inputNominal = row.querySelector('.input-nominal');
+            const isNominalAktif = wrapNominal && !wrapNominal.classList.contains('d-none');
+            const nominalVal = (isNominalAktif && inputNominal) ? (parseFloat(inputNominal.value) || 0) : 0;
 
-            if (syncNominal) {
-                const inputNominal = row.querySelector('.input-nominal');
-                if (inputNominal && qty > 0 && harga > 0) {
+            let subtotal = harga * qty;
+            if (isNominalAktif && nominalVal > 0 && !syncNominal) {
+                subtotal = nominalVal;
+            } else if (syncNominal && isNominalAktif && inputNominal && qty > 0 && harga > 0) {
+                if (nominalVal > 0) {
+                    subtotal = nominalVal;
+                } else {
                     inputNominal.value = Math.round(subtotal);
                 }
             }
@@ -339,7 +342,12 @@
             document.querySelectorAll('.item-row').forEach(row => {
                 const harga = parseFloat(row.querySelector('.input-harga').value) || 0;
                 const qty = parseFloat(row.querySelector('.input-qty').value) || 0;
-                subtotalBarang += (harga * qty);
+                const wrapNominal = row.querySelector('.wrap-nominal');
+                const inputNominal = row.querySelector('.input-nominal');
+                const isNominalAktif = wrapNominal && !wrapNominal.classList.contains('d-none');
+                const nominalVal = (isNominalAktif && inputNominal) ? (parseFloat(inputNominal.value) || 0) : 0;
+
+                subtotalBarang += (nominalVal > 0) ? nominalVal : (harga * qty);
             });
 
             const diskon = parseFloat(document.getElementById('input-diskon').value) || 0;

@@ -12,13 +12,13 @@
             </button>
 
             <div class="card">
-                <div class="card-body">
-                    <table class="table table-bordered table-striped align-middle" id="tabel-satuan">
-                        <thead>
+                <div class="card-body table-responsive">
+                    <table class="table table-bordered table-striped table-hover align-middle" id="tabel-satuan">
+                        <thead class="table-light">
                             <tr>
-                                <th>No</th>
+                                <th class="text-center" style="width: 60px;">No</th>
                                 <th>Nama Satuan</th>
-                                <th>Aksi</th>
+                                <th class="text-center" style="width: 150px;">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -27,7 +27,7 @@
                                     <td class="text-center">{{ $index + 1 }}</td>
                                     <td>{{ $row->nama_satuan }}</td>
                                     <td>
-                                        <div class="d-flex gap-1">
+                                        <div class="d-flex justify-content-center gap-1">
                                             @php
                                                 $totalPakai = ($row->produk_count ?? 0) + ($row->master_konversi_asal_count ?? 0) + ($row->master_konversi_tujuan_count ?? 0);
                                             @endphp
@@ -133,12 +133,12 @@
                     type: 'POST',
                     data: { '_method': 'DELETE' },
                     success: function (response) {
-                        alert(response.message);
+                        sessionStorage.setItem('flash_success', response.message);
                         location.reload();
                     },
                     error: function (xhr) {
                         let msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Terjadi kesalahan saat menghapus data.';
-                        alert(msg);
+                        window.showFlashAlert('error', msg);
                     }
                 });
             }
@@ -156,12 +156,13 @@
                 data: $(this).serialize(),
                 success: function (response) {
                     $('#modal-form').modal('hide');
-                    alert(response.message);
+                    sessionStorage.setItem('flash_success', response.message);
                     location.reload();
                 },
                 error: function (xhr) {
                     let msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Gagal menyimpan! Cek kembali isian Anda.';
-                    alert(msg);
+                    $('#modal-form').modal('hide');
+                    window.showFlashAlert('error', msg);
                 }
             });
         });

@@ -78,7 +78,10 @@ class PenjualanController extends Controller
         try {
             $subtotalBarang = 0;
             foreach ($request->produk_id as $index => $prodId) {
-                $subtotalBarang += ((float) $request->qty[$index]) * ((float) $request->harga_satuan[$index]);
+                $nominalBayar = (isset($request->nominal_bayar[$index]) && (float) $request->nominal_bayar[$index] > 0)
+                    ? (float) $request->nominal_bayar[$index]
+                    : null;
+                $subtotalBarang += $nominalBayar ?? (((float) $request->qty[$index]) * ((float) $request->harga_satuan[$index]));
             }
 
             $diskon = (float) ($request->diskon ?? 0);
@@ -101,7 +104,10 @@ class PenjualanController extends Controller
             foreach ($request->produk_id as $index => $prodId) {
                 $qty = (float) $request->qty[$index];
                 $harga = (float) $request->harga_satuan[$index];
-                $subtotal = $qty * $harga;
+                $nominalBayar = (isset($request->nominal_bayar[$index]) && (float) $request->nominal_bayar[$index] > 0)
+                    ? (float) $request->nominal_bayar[$index]
+                    : null;
+                $subtotal = $nominalBayar ?? ($qty * $harga);
 
                 $produk = Produk::findOrFail($prodId);
 
@@ -124,7 +130,7 @@ class PenjualanController extends Controller
                     'qty' => $qty,
                     'harga_satuan' => $harga,
                     'diskon' => 0,
-                    'nominal_bayar' => (isset($request->nominal_bayar[$index]) && (float) $request->nominal_bayar[$index] > 0) ? (float) $request->nominal_bayar[$index] : $subtotal,
+                    'nominal_bayar' => $nominalBayar ?? $subtotal,
                     'subtotal' => $subtotal,
                 ]);
 

@@ -20,14 +20,14 @@
 
             <div class="card">
                 <div class="card-body table-responsive">
-                    <table class="table table-bordered table-striped align-middle" id="tabel-customer">
-                        <thead>
+                    <table class="table table-bordered table-striped table-hover align-middle" id="tabel-customer">
+                        <thead class="table-light">
                             <tr>
-                                <th>No</th>
+                                <th class="text-center" style="width: 60px;">No</th>
                                 <th>Nama Customer</th>
-                                <th>No. Telepon</th>
+                                <th style="width: 140px;">No. Telepon</th>
                                 <th>Alamat</th>
-                                <th>Aksi</th>
+                                <th class="text-center" style="width: 180px;">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -38,7 +38,7 @@
                                     <td>{{ $row->no_telepon }}</td>
                                     <td>{{ $row->alamat }}</td>
                                     <td>
-                                        <div class="d-flex gap-1">
+                                        <div class="d-flex justify-content-center gap-1">
                                             <a href="{{ route(Auth::user()->role . '.customer.show', $row->id) }}" class="btn btn-sm"
                                                 style="background-color: #E0F2FE; color: #0369A1; font-weight: 500; font-size: 0.8rem; padding: 4px 10px;">Detail</a>
                                             <button onclick="editData({{ $row->id }})" class="btn btn-sm"
@@ -177,12 +177,12 @@
                     type: 'POST',
                     data: { '_method': 'DELETE' },
                     success: function (response) {
-                        alert(response.message);
+                        sessionStorage.setItem('flash_success', response.message);
                         location.reload();
                     },
                     error: function (xhr) {
                         let msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Terjadi kesalahan saat menghapus data.';
-                        alert(msg);
+                        window.showFlashAlert('error', msg);
                     }
                 });
             }
@@ -200,7 +200,7 @@
                 data: $(this).serialize(),
                 success: function (response) {
                     $('#modal-form').modal('hide');
-                    alert(response.message);
+                    sessionStorage.setItem('flash_success', response.message);
                     location.reload();
                 },
                 error: function (xhr) {
@@ -208,12 +208,13 @@
                     if (xhr.responseJSON) {
                         if (xhr.responseJSON.errors) {
                             let errors = Object.values(xhr.responseJSON.errors).flat();
-                            msg = errors.join('\n');
+                            msg = errors.join(' | ');
                         } else if (xhr.responseJSON.message) {
                             msg = xhr.responseJSON.message;
                         }
                     }
-                    alert(msg);
+                    $('#modal-form').modal('hide');
+                    window.showFlashAlert('error', msg);
                 }
             });
         });

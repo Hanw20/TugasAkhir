@@ -6,13 +6,6 @@
 @section('content')
     <div class="row">
         <div class="col-12">
-            @if(session('success'))
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    <i class="bi bi-check-circle-fill me-2"></i> {{ session('success') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            @endif
-
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <a href="{{ route('admin.pembelian.create') }}" class="btn text-white"
                     style="background-color: #2A9D8F; font-weight: 500; padding: 7px 16px;">

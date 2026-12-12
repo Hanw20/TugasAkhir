@@ -65,6 +65,21 @@
         </div>
 
         @if ($selectedProduk)
+            @if (isset($supplierBelumLengkap) && count($supplierBelumLengkap) > 0)
+                <div class="alert alert-warning mb-3">
+                    <strong><i class="bi bi-exclamation-triangle me-1"></i> Peringatan Data Kriteria Belum Lengkap:</strong>
+                    Supplier berikut belum diikutsertakan dalam perhitungan karena belum memiliki nilai lengkap untuk semua kriteria:
+                    <ul class="mb-0 mt-1">
+                        @foreach ($supplierBelumLengkap as $item)
+                            <li>
+                                <strong>{{ $item['supplier']->nama_supplier }}</strong> — Belum ada:
+                                {{ implode(', ', $item['kriteria_kosong']) }}
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             @if (count($ranking) > 0)
 
                 <div class="row g-3 mb-4">

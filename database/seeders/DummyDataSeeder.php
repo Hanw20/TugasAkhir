@@ -78,6 +78,14 @@ class DummyDataSeeder extends Seeder
             ['id' => 3, 'kode_supplier' => 'SUP-003', 'nama_supplier' => 'Distributor Mega Bangunan Jaya', 'alamat' => 'Jl. Kenjeran No. 204, Surabaya', 'nomor_telepon' => '08123456703', 'email' => 'megabangunan@yahoo.com', 'created_at' => $now, 'updated_at' => $now],
             ['id' => 4, 'kode_supplier' => 'SUP-004', 'nama_supplier' => 'UD Sumber Abadi Cat & Pipa', 'alamat' => 'Jl. Kalianak Barat No. 55, Surabaya', 'nomor_telepon' => '08123456704', 'email' => 'sumberabadi@gmail.com', 'created_at' => $now, 'updated_at' => $now],
             ['id' => 5, 'kode_supplier' => 'SUP-005', 'nama_supplier' => 'CV Harapan Mitra Mandiri', 'alamat' => 'Jl. Margomulyo Indah Blok C-5, Surabaya', 'nomor_telepon' => '08123456705', 'email' => 'harapanmitra@outlook.com', 'created_at' => $now, 'updated_at' => $now],
+            ['id' => 6, 'kode_supplier' => 'SUP-006', 'nama_supplier' => 'Maju Jaya', 'alamat' => 'Jl. Raya Dupak No. 18, Surabaya', 'nomor_telepon' => '08123456706', 'email' => 'sales@majujaya.co.id', 'created_at' => $now, 'updated_at' => $now],
+            ['id' => 7, 'kode_supplier' => 'SUP-007', 'nama_supplier' => 'Baja Mitra', 'alamat' => 'Jl. Margomulyo Permai Blok B-11, Surabaya', 'nomor_telepon' => '08123456707', 'email' => 'order@bajamitra.co.id', 'created_at' => $now, 'updated_at' => $now],
+            ['id' => 8, 'kode_supplier' => 'SUP-008', 'nama_supplier' => 'Central Baja', 'alamat' => 'Jl. Demak No. 92, Surabaya', 'nomor_telepon' => '08123456708', 'email' => 'info@centralbaja.co.id', 'created_at' => $now, 'updated_at' => $now],
+            ['id' => 9, 'kode_supplier' => 'SUP-009', 'nama_supplier' => 'Harrison Baja Makmur', 'alamat' => 'Kawasan Industri SIER Blok E-4, Surabaya', 'nomor_telepon' => '08123456709', 'email' => 'sales@harrisonbaja.co.id', 'created_at' => $now, 'updated_at' => $now],
+            ['id' => 10, 'kode_supplier' => 'SUP-010', 'nama_supplier' => 'Gunawan Steel', 'alamat' => 'Jl. Raya Kalianak Timur No. 40, Surabaya', 'nomor_telepon' => '08123456710', 'email' => 'cs@gunawansteel.co.id', 'created_at' => $now, 'updated_at' => $now],
+            ['id' => 11, 'kode_supplier' => 'SUP-011', 'nama_supplier' => 'AGP', 'alamat' => 'Jl. Raya Tanjungsari No. 67, Surabaya', 'nomor_telepon' => '08123456711', 'email' => 'distribusi@agpsteel.co.id', 'created_at' => $now, 'updated_at' => $now],
+            ['id' => 12, 'kode_supplier' => 'SUP-012', 'nama_supplier' => 'Sinar Kencana', 'alamat' => 'Jl. Gundih No. 33, Surabaya', 'nomor_telepon' => '08123456712', 'email' => 'sinarkencana.baja@gmail.com', 'created_at' => $now, 'updated_at' => $now],
+            ['id' => 13, 'kode_supplier' => 'SUP-013', 'nama_supplier' => 'Jaya Makmur', 'alamat' => 'Jl. Raya Greges Barat No. 25, Surabaya', 'nomor_telepon' => '08123456713', 'email' => 'jayamakmur.steel@gmail.com', 'created_at' => $now, 'updated_at' => $now],
         ];
         DB::table('suppliers')->insert($suppliers);
 
@@ -171,6 +179,14 @@ class DummyDataSeeder extends Seeder
                 'stok' => 45.000, 'stok_minimum' => 15.000, 'stok_onorder_supplier' => 0.000, 'stok_onorder_customer' => 0.000,
                 'created_at' => $now, 'updated_at' => $now
             ],
+
+            [
+                'id' => 9, 'kode_produk' => 'PRD-BSI-10', 'nama_produk' => 'Besi 10 SNI',
+                'kategori_produk_id' => 2, 'merek_id' => 3, 'satuan_dasar_id' => 3, 'metode_jual' => 'satuan',
+                'harga_beli' => 79800, 'harga_beli_terakhir' => 79200, 'harga_jual' => 88000,
+                'stok' => 160.000, 'stok_minimum' => 30.000, 'stok_onorder_supplier' => 0.000, 'stok_onorder_customer' => 0.000,
+                'created_at' => $now, 'updated_at' => $now
+            ],
         ];
         DB::table('produk')->insert($produk);
 
@@ -185,16 +201,35 @@ class DummyDataSeeder extends Seeder
 
             ['id' => 6, 'produk_id' => 5, 'supplier_id' => 4, 'created_at' => $now, 'updated_at' => $now],
             ['id' => 7, 'produk_id' => 5, 'supplier_id' => 3, 'created_at' => $now, 'updated_at' => $now],
+
+            ['id' => 8, 'produk_id' => 9, 'supplier_id' => 6, 'created_at' => $now, 'updated_at' => $now],
+            ['id' => 9, 'produk_id' => 9, 'supplier_id' => 7, 'created_at' => $now, 'updated_at' => $now],
+            ['id' => 10, 'produk_id' => 9, 'supplier_id' => 8, 'created_at' => $now, 'updated_at' => $now],
+            ['id' => 11, 'produk_id' => 9, 'supplier_id' => 9, 'created_at' => $now, 'updated_at' => $now],
+            ['id' => 12, 'produk_id' => 9, 'supplier_id' => 10, 'created_at' => $now, 'updated_at' => $now],
+            ['id' => 13, 'produk_id' => 9, 'supplier_id' => 11, 'created_at' => $now, 'updated_at' => $now],
+            ['id' => 14, 'produk_id' => 9, 'supplier_id' => 12, 'created_at' => $now, 'updated_at' => $now],
+            ['id' => 15, 'produk_id' => 9, 'supplier_id' => 13, 'created_at' => $now, 'updated_at' => $now],
         ];
         DB::table('produk_supplier')->insert($produkSupplier);
 
         $sesiAhp = [
-            'id' => 1,
-            'nama_sesi' => 'Sesi Default Pemilik Toko (Fokus Harga Utama)',
-            'tanggal_hitung' => Carbon::now()->subDays(5),
-            'user_id' => 1,
-            'created_at' => Carbon::now()->subDays(5),
-            'updated_at' => Carbon::now()->subDays(5),
+            [
+                'id' => 1,
+                'nama_sesi' => 'Sesi Default Pemilik Toko (Fokus Harga Utama)',
+                'tanggal_hitung' => Carbon::now()->subDays(5),
+                'user_id' => 1,
+                'created_at' => Carbon::now()->subDays(5),
+                'updated_at' => Carbon::now()->subDays(5),
+            ],
+            [
+                'id' => 2,
+                'nama_sesi' => 'Default (Harga Utama)',
+                'tanggal_hitung' => Carbon::now()->subDays(1),
+                'user_id' => 1,
+                'created_at' => Carbon::now()->subDays(1),
+                'updated_at' => Carbon::now()->subDays(1),
+            ],
         ];
         DB::table('sesi_perhitungan_ahp')->insert($sesiAhp);
 
@@ -217,6 +252,33 @@ class DummyDataSeeder extends Seeder
                 'created_at' => Carbon::now()->subDays(5),
                 'updated_at' => Carbon::now()->subDays(5),
             ];
+        }
+
+        $upperSesi2 = [
+            1 => [2 => 3.0, 3 => 7.0, 4 => 9.0, 5 => 3.0, 6 => 5.0],
+            2 => [3 => 5.0, 4 => 7.0, 5 => 3.0, 6 => 3.0],
+            3 => [4 => 3.0, 5 => 0.3333, 6 => 0.3333],
+            4 => [5 => 0.2, 6 => 0.3333],
+            5 => [6 => 3.0],
+        ];
+        for ($i = 1; $i <= 6; $i++) {
+            for ($j = 1; $j <= 6; $j++) {
+                if ($i === $j) {
+                    $val = 1.0;
+                } elseif ($i < $j) {
+                    $val = $upperSesi2[$i][$j];
+                } else {
+                    $val = 1.0 / $upperSesi2[$j][$i];
+                }
+                $perbandinganData[] = [
+                    'sesi_perhitungan_ahp_id' => 2,
+                    'kriteria_a_id' => $i,
+                    'kriteria_b_id' => $j,
+                    'nilai_perbandingan' => $val,
+                    'created_at' => Carbon::now()->subDays(1),
+                    'updated_at' => Carbon::now()->subDays(1),
+                ];
+            }
         }
         DB::table('perbandingan_kriteria_ahp')->insert($perbandinganData);
 
@@ -444,5 +506,163 @@ class DummyDataSeeder extends Seeder
             ['id' => 18, 'produk_supplier_id' => 3, 'kriteria_supplier_id' => 6, 'nilai_asli' => 7.0,  'nilai_normalisasi' => 0.2333, 'created_at' => $now, 'updated_at' => $now],
         ];
         DB::table('saw_normalisasi')->insert($sawNorm);
+
+        $besiSuppliers = [
+            ['supplier_id' => 6, 'nama' => 'Maju Jaya', 'harga' => 79200, 'kualitas' => 5, 'respon' => 3, 'garansi' => 3, 'kirim' => 1, 'tempo' => 14],
+            ['supplier_id' => 7, 'nama' => 'Baja Mitra', 'harga' => 79000, 'kualitas' => 5, 'respon' => 4, 'garansi' => 3, 'kirim' => 2, 'tempo' => 21],
+            ['supplier_id' => 8, 'nama' => 'Central Baja', 'harga' => 79800, 'kualitas' => 4, 'respon' => 3, 'garansi' => 3, 'kirim' => 1, 'tempo' => 14],
+            ['supplier_id' => 9, 'nama' => 'Harrison Baja Makmur', 'harga' => 80500, 'kualitas' => 4, 'respon' => 5, 'garansi' => 5, 'kirim' => 2, 'tempo' => 21],
+            ['supplier_id' => 10, 'nama' => 'Gunawan Steel', 'harga' => 79500, 'kualitas' => 4, 'respon' => 3, 'garansi' => 3, 'kirim' => 2, 'tempo' => 21],
+            ['supplier_id' => 11, 'nama' => 'AGP', 'harga' => 81000, 'kualitas' => 3, 'respon' => 5, 'garansi' => 4, 'kirim' => 3, 'tempo' => 30],
+            ['supplier_id' => 12, 'nama' => 'Sinar Kencana', 'harga' => 80800, 'kualitas' => 3, 'respon' => 4, 'garansi' => 4, 'kirim' => 3, 'tempo' => 14],
+            ['supplier_id' => 13, 'nama' => 'Jaya Makmur', 'harga' => 81500, 'kualitas' => 3, 'respon' => 3, 'garansi' => 3, 'kirim' => 4, 'tempo' => 7],
+        ];
+
+        $pembelianId = 5;
+        $detailPembelianId = 7;
+        $penerimaanId = 4;
+        $detailPenerimaanId = 5;
+        $bayarHutangId = 3;
+        $penilaianId = 12;
+
+        foreach ($besiSuppliers as $idx => $bs) {
+            $tglPo = Carbon::now()->subDays(12 - $idx);
+            $tglTerima = $tglPo->copy()->addDays($bs['kirim']);
+            $tglTempo = $tglPo->copy()->addDays($bs['tempo']);
+            $noFaktur = 'PO-202611-' . str_pad($pembelianId, 3, '0', STR_PAD_LEFT);
+            $qty = 20.000;
+            $subtotal = $qty * $bs['harga'];
+
+            DB::table('pembelian')->insert([
+                'id' => $pembelianId,
+                'no_faktur' => $noFaktur,
+                'supplier_id' => $bs['supplier_id'],
+                'user_id' => 1,
+                'tanggal' => $tglPo->toDateString(),
+                'total' => $subtotal,
+                'tanggal_jatuh_tempo' => $tglTempo->toDateString(),
+                'status' => 'selesai',
+                'status_penerimaan' => 'terima_penuh',
+                'status_pembayaran' => 'lunas',
+                'created_at' => $tglPo,
+                'updated_at' => $tglTerima,
+            ]);
+
+            DB::table('detail_pembelian')->insert([
+                'id' => $detailPembelianId,
+                'pembelian_id' => $pembelianId,
+                'produk_id' => 9,
+                'qty' => $qty,
+                'harga_satuan' => $bs['harga'],
+                'subtotal' => $subtotal,
+                'created_at' => $tglPo,
+                'updated_at' => $tglPo,
+            ]);
+
+            DB::table('penerimaan_pembelian')->insert([
+                'id' => $penerimaanId,
+                'pembelian_id' => $pembelianId,
+                'tanggal_terima' => $tglTerima,
+                'user_id' => 1,
+                'catatan' => 'Penerimaan Besi 10 SNI dari ' . $bs['nama'],
+                'created_at' => $tglTerima,
+                'updated_at' => $tglTerima,
+            ]);
+
+            DB::table('detail_penerimaan_pembelian')->insert([
+                'id' => $detailPenerimaanId,
+                'penerimaan_pembelian_id' => $penerimaanId,
+                'detail_pembelian_id' => $detailPembelianId,
+                'qty_diterima' => $qty,
+                'created_at' => $tglTerima,
+                'updated_at' => $tglTerima,
+            ]);
+
+            DB::table('pembayaran_hutang')->insert([
+                'id' => $bayarHutangId,
+                'pembelian_id' => $pembelianId,
+                'tanggal_bayar' => $tglTerima,
+                'jumlah_bayar' => $subtotal,
+                'user_id' => 1,
+                'catatan' => 'Pelunasan faktur ' . $noFaktur . ' - ' . $bs['nama'],
+                'created_at' => $tglTerima,
+                'updated_at' => $tglTerima,
+            ]);
+
+            DB::table('riwayat_penilaian_supplier')->insert([
+                [
+                    'id' => $penilaianId++,
+                    'supplier_id' => $bs['supplier_id'],
+                    'detail_penerimaan_pembelian_id' => null,
+                    'kriteria_supplier_id' => 1,
+                    'nilai' => $bs['harga'],
+                    'tanggal_penilaian' => $tglPo->toDateString(),
+                    'keterangan' => 'Harga beli Besi 10 SNI pada faktur #' . $noFaktur . ' (Qty: 20)',
+                    'created_at' => $tglPo,
+                    'updated_at' => $tglPo,
+                ],
+                [
+                    'id' => $penilaianId++,
+                    'supplier_id' => $bs['supplier_id'],
+                    'detail_penerimaan_pembelian_id' => $detailPenerimaanId,
+                    'kriteria_supplier_id' => 2,
+                    'nilai' => $bs['kualitas'],
+                    'tanggal_penilaian' => $tglTerima->toDateString(),
+                    'keterangan' => 'Penilaian fisik Besi 10 SNI pada faktur #' . $noFaktur,
+                    'created_at' => $tglTerima,
+                    'updated_at' => $tglTerima,
+                ],
+                [
+                    'id' => $penilaianId++,
+                    'supplier_id' => $bs['supplier_id'],
+                    'detail_penerimaan_pembelian_id' => null,
+                    'kriteria_supplier_id' => 3,
+                    'nilai' => $bs['respon'],
+                    'tanggal_penilaian' => $tglTerima->toDateString(),
+                    'keterangan' => 'Evaluasi Kecepatan Respon: ' . $bs['nama'],
+                    'created_at' => $tglTerima,
+                    'updated_at' => $tglTerima,
+                ],
+                [
+                    'id' => $penilaianId++,
+                    'supplier_id' => $bs['supplier_id'],
+                    'detail_penerimaan_pembelian_id' => null,
+                    'kriteria_supplier_id' => 4,
+                    'nilai' => $bs['garansi'],
+                    'tanggal_penilaian' => $tglTerima->toDateString(),
+                    'keterangan' => 'Evaluasi Garansi: ' . $bs['nama'],
+                    'created_at' => $tglTerima,
+                    'updated_at' => $tglTerima,
+                ],
+                [
+                    'id' => $penilaianId++,
+                    'supplier_id' => $bs['supplier_id'],
+                    'detail_penerimaan_pembelian_id' => null,
+                    'kriteria_supplier_id' => 5,
+                    'nilai' => $bs['kirim'],
+                    'tanggal_penilaian' => $tglTerima->toDateString(),
+                    'keterangan' => 'Waktu pengiriman pesanan faktur #' . $noFaktur . ' (' . $bs['kirim'] . ' hari)',
+                    'created_at' => $tglTerima,
+                    'updated_at' => $tglTerima,
+                ],
+                [
+                    'id' => $penilaianId++,
+                    'supplier_id' => $bs['supplier_id'],
+                    'detail_penerimaan_pembelian_id' => null,
+                    'kriteria_supplier_id' => 6,
+                    'nilai' => $bs['tempo'],
+                    'tanggal_penilaian' => $tglPo->toDateString(),
+                    'keterangan' => 'Tempo pembayaran faktur #' . $noFaktur . ' (' . $bs['tempo'] . ' hari)',
+                    'created_at' => $tglPo,
+                    'updated_at' => $tglPo,
+                ],
+            ]);
+
+            $pembelianId++;
+            $detailPembelianId++;
+            $penerimaanId++;
+            $detailPenerimaanId++;
+            $bayarHutangId++;
+        }
     }
 }

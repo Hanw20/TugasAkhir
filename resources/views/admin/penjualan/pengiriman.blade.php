@@ -6,10 +6,6 @@
 @section('content')
     <div class="row">
         <div class="col-12">
-            @if(session('error'))
-                <div class="alert alert-danger">{{ session('error') }}</div>
-            @endif
-
             <form action="{{ route(Auth::user()->role . '.penjualan.kirim.store', $penjualan->id) }}" method="POST">
                 @csrf
 

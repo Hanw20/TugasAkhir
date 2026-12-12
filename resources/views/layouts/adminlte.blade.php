@@ -706,6 +706,7 @@
                             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                         </div>
                     @endif
+                    <div id="ajax-flash-container"></div>
 
                     @yield('content')
                 </div>
@@ -764,6 +765,31 @@
             };
             frame.src = url;
         };
+    </script>
+
+    <script>
+        window.showFlashAlert = function (type, message) {
+            const isError = type === 'error';
+            const cls = isError ? 'alert-danger' : 'alert-success';
+            const icon = isError ? 'bi-exclamation-triangle' : 'bi-check-circle';
+            const container = document.getElementById('ajax-flash-container');
+            if (container) {
+                container.innerHTML = `<div class="alert ${cls} alert-dismissible fade show" role="alert"><i class="bi ${icon} me-2"></i> ${message}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>`;
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const successMsg = sessionStorage.getItem('flash_success');
+            if (successMsg) {
+                window.showFlashAlert('success', successMsg);
+                sessionStorage.removeItem('flash_success');
+            }
+            const errorMsg = sessionStorage.getItem('flash_error');
+            if (errorMsg) {
+                window.showFlashAlert('error', errorMsg);
+                sessionStorage.removeItem('flash_error');
+            }
+        });
     </script>
 
     @stack('scripts')
