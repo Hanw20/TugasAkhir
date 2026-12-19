@@ -18,9 +18,20 @@ class RekomendasiSupplierController extends Controller
 
     public function index(Request $request)
     {
-        $daftarProduk = Produk::with('satuanDasar')->orderBy('nama_produk', 'asc')->get();
+        $daftarProduk = Produk::with(['satuanDasar', 'supplier'])->orderBy('nama_produk', 'asc')->get();
+        $produkSuppliers = [];
+        foreach ($daftarProduk as $p) {
+            $produkSuppliers[$p->id] = $p->supplier->map(function ($s) {
+                return ['id' => $s->id, 'nama' => $s->nama_supplier, 'kode' => $s->kode_supplier];
+            })->values()->toArray();
+        }
         $selectedProdukId = $request->input('produk_id');
         $selectedProduk = null;
+        $tanggalMulai = $request->input('tanggal_mulai');
+        $tanggalSelesai = $request->input('tanggal_selesai');
+        $filterSupplier = $request->boolean('filter_supplier');
+        $includedIds = array_map('intval', (array) $request->input('include_suppliers', []));
+        $supplierDikecualikan = [];
 
         $daftarSesiAhp = SesiPerhitunganAhp::orderBy('tanggal_hitung', 'desc')->get();
         $selectedSesiId = $request->input('sesi_id');
@@ -59,13 +70,18 @@ class RekomendasiSupplierController extends Controller
                         ->toArray();
 
                     foreach ($supplierList as $sup) {
+                        if ($filterSupplier && !in_array($sup->id, $includedIds)) {
+                            $supplierDikecualikan[] = $sup;
+                            continue;
+                        }
+
                         $nilai = [
-                            'K1' => $this->getHargaTerakhir($sup->id, $selectedProduk),
-                            'K2' => $this->getNilaiKualitas($sup->id),
-                            'K3' => $this->getNilaiRespon($sup->id),
-                            'K4' => $this->getNilaiGaransi($sup->id),
-                            'K5' => $this->getWaktuPengiriman($sup->id),
-                            'K6' => $this->getTempoPembayaran($sup->id),
+                            'K1' => $this->getHargaTerakhir($sup->id, $selectedProduk, $tanggalMulai, $tanggalSelesai),
+                            'K2' => $this->getNilaiKualitas($sup->id, $tanggalMulai, $tanggalSelesai),
+                            'K3' => $this->getNilaiRespon($sup->id, $tanggalMulai, $tanggalSelesai),
+                            'K4' => $this->getNilaiGaransi($sup->id, $tanggalMulai, $tanggalSelesai),
+                            'K5' => $this->getWaktuPengiriman($sup->id, $tanggalMulai, $tanggalSelesai),
+                            'K6' => $this->getTempoPembayaran($sup->id, $tanggalMulai, $tanggalSelesai),
                         ];
 
                         $kosong = [];
@@ -210,7 +226,13 @@ class RekomendasiSupplierController extends Controller
             'rankingAhpMurni',
             'minMax',
             'alternatif',
-            'supplierBelumLengkap'
+            'supplierBelumLengkap',
+            'tanggalMulai',
+            'tanggalSelesai',
+            'filterSupplier',
+            'includedIds',
+            'supplierDikecualikan',
+            'produkSuppliers'
         ));
     }
 
@@ -219,12 +241,7 @@ class RekomendasiSupplierController extends Controller
     {
         $n = count($kriteriaList);
         if (!$sesi || $n == 0) {
-            $defaultWeight = $n > 0 ? (1 / $n) : 0.1667;
-            $bobot = [];
-            foreach ($kriteriaList as $k) {
-                $bobot[$k->kode_kriteria] = $defaultWeight;
-            }
-            return $bobot;
+            return [];
         }
 
         $matrixValues = [];
@@ -261,18 +278,22 @@ class RekomendasiSupplierController extends Controller
         return $bobot;
     }
 
-    private function getHargaTerakhir($supplierId, $produk)
+    private function getHargaTerakhir($supplierId, $produk, $tanggalMulai = null, $tanggalSelesai = null)
     {
-        $lastPurchase = DetailPembelian::whereHas('pembelian', function ($q) use ($supplierId) {
-            $q->where('supplier_id', $supplierId);
+        $lastPurchase = DetailPembelian::whereHas('pembelian', function ($q) use ($supplierId, $tanggalMulai, $tanggalSelesai) {
+            $q->where('supplier_id', $supplierId)
+                ->when($tanggalMulai, fn($query) => $query->whereDate('tanggal', '>=', $tanggalMulai))
+                ->when($tanggalSelesai, fn($query) => $query->whereDate('tanggal', '<=', $tanggalSelesai));
         })->where('produk_id', $produk->id)->latest()->first();
 
         return $lastPurchase ? (float) $lastPurchase->harga_satuan : null;
     }
 
-    private function getNilaiKualitas($supplierId)
+    private function getNilaiKualitas($supplierId, $tanggalMulai = null, $tanggalSelesai = null)
     {
         $avg = RiwayatPenilaianSupplier::where('supplier_id', $supplierId)
+            ->when($tanggalMulai, fn($q) => $q->whereDate('tanggal_penilaian', '>=', $tanggalMulai))
+            ->when($tanggalSelesai, fn($q) => $q->whereDate('tanggal_penilaian', '<=', $tanggalSelesai))
             ->whereHas('kriteria', function ($q) {
                 $q->where('kode_kriteria', 'K2');
             })->avg('nilai');
@@ -280,9 +301,11 @@ class RekomendasiSupplierController extends Controller
         return $avg ? (float) $avg : null;
     }
 
-    private function getNilaiRespon($supplierId)
+    private function getNilaiRespon($supplierId, $tanggalMulai = null, $tanggalSelesai = null)
     {
         $avg = RiwayatPenilaianSupplier::where('supplier_id', $supplierId)
+            ->when($tanggalMulai, fn($q) => $q->whereDate('tanggal_penilaian', '>=', $tanggalMulai))
+            ->when($tanggalSelesai, fn($q) => $q->whereDate('tanggal_penilaian', '<=', $tanggalSelesai))
             ->whereHas('kriteria', function ($q) {
                 $q->where('kode_kriteria', 'K3');
             })->avg('nilai');
@@ -290,9 +313,11 @@ class RekomendasiSupplierController extends Controller
         return $avg ? (float) $avg : null;
     }
 
-    private function getNilaiGaransi($supplierId)
+    private function getNilaiGaransi($supplierId, $tanggalMulai = null, $tanggalSelesai = null)
     {
         $avg = RiwayatPenilaianSupplier::where('supplier_id', $supplierId)
+            ->when($tanggalMulai, fn($q) => $q->whereDate('tanggal_penilaian', '>=', $tanggalMulai))
+            ->when($tanggalSelesai, fn($q) => $q->whereDate('tanggal_penilaian', '<=', $tanggalSelesai))
             ->whereHas('kriteria', function ($q) {
                 $q->where('kode_kriteria', 'K4');
             })->avg('nilai');
@@ -300,69 +325,28 @@ class RekomendasiSupplierController extends Controller
         return $avg ? (float) $avg : null;
     }
 
-    private function getWaktuPengiriman($supplierId)
+    private function getWaktuPengiriman($supplierId, $tanggalMulai = null, $tanggalSelesai = null)
     {
         $avg = RiwayatPenilaianSupplier::where('supplier_id', $supplierId)
+            ->when($tanggalMulai, fn($q) => $q->whereDate('tanggal_penilaian', '>=', $tanggalMulai))
+            ->when($tanggalSelesai, fn($q) => $q->whereDate('tanggal_penilaian', '<=', $tanggalSelesai))
             ->whereHas('kriteria', function ($q) {
                 $q->where('kode_kriteria', 'K5');
             })->avg('nilai');
 
-        if ($avg) {
-            return (float) $avg;
-        }
-
-        $pembelian = \App\Models\Pembelian::where('supplier_id', $supplierId)
-            ->whereHas('penerimaanPembelian')
-            ->with('penerimaanPembelian')
-            ->get();
-
-        if ($pembelian->count() > 0) {
-            $totalHari = 0;
-            $count = 0;
-            foreach ($pembelian as $p) {
-                foreach ($p->penerimaanPembelian as $terima) {
-                    $tglPo = Carbon::parse($p->tanggal);
-                    $tglTerima = Carbon::parse($terima->tanggal_terima);
-                    $diff = $tglPo->diffInDays($tglTerima);
-                    $totalHari += $diff > 0 ? $diff : 1;
-                    $count++;
-                }
-            }
-            if ($count > 0) {
-                return (float) ($totalHari / $count);
-            }
-        }
-
-        return null;
+        return $avg ? (float) $avg : null;
     }
 
-    private function getTempoPembayaran($supplierId)
+    private function getTempoPembayaran($supplierId, $tanggalMulai = null, $tanggalSelesai = null)
     {
         $avg = RiwayatPenilaianSupplier::where('supplier_id', $supplierId)
+            ->when($tanggalMulai, fn($q) => $q->whereDate('tanggal_penilaian', '>=', $tanggalMulai))
+            ->when($tanggalSelesai, fn($q) => $q->whereDate('tanggal_penilaian', '<=', $tanggalSelesai))
             ->whereHas('kriteria', function ($q) {
                 $q->where('kode_kriteria', 'K6');
             })->avg('nilai');
 
-        if ($avg) {
-            return (float) $avg;
-        }
-
-        $pembelian = \App\Models\Pembelian::where('supplier_id', $supplierId)
-            ->whereNotNull('tanggal_jatuh_tempo')
-            ->get();
-
-        if ($pembelian->count() > 0) {
-            $totalHari = 0;
-            foreach ($pembelian as $p) {
-                $tglPo = Carbon::parse($p->tanggal);
-                $tglTempo = Carbon::parse($p->tanggal_jatuh_tempo);
-                $diff = $tglPo->diffInDays($tglTempo);
-                $totalHari += $diff;
-            }
-            return (float) ($totalHari / $pembelian->count());
-        }
-
-        return null;
+        return $avg ? (float) $avg : null;
     }
 
 
@@ -371,6 +355,11 @@ class RekomendasiSupplierController extends Controller
     {
         $selectedProdukId = $id;
         $selectedProduk = Produk::with(['kategori', 'merek', 'satuanDasar'])->findOrFail($selectedProdukId);
+        $tanggalMulai = $request->input('tanggal_mulai');
+        $tanggalSelesai = $request->input('tanggal_selesai');
+        $filterSupplier = $request->boolean('filter_supplier');
+        $includedIds = array_map('intval', (array) $request->input('include_suppliers', []));
+        $supplierDikecualikan = [];
 
         $daftarSesiAhp = SesiPerhitunganAhp::orderBy('tanggal_hitung', 'desc')->get();
         $selectedSesiId = $request->input('sesi_id');
@@ -399,13 +388,18 @@ class RekomendasiSupplierController extends Controller
 
         if ($supplierList->count() > 0) {
             foreach ($supplierList as $sup) {
+                if ($filterSupplier && !in_array($sup->id, $includedIds)) {
+                    $supplierDikecualikan[] = $sup;
+                    continue;
+                }
+
                 $nilai = [
-                    'K1' => $this->getHargaTerakhir($sup->id, $selectedProduk),
-                    'K2' => $this->getNilaiKualitas($sup->id),
-                    'K3' => $this->getNilaiRespon($sup->id),
-                    'K4' => $this->getNilaiGaransi($sup->id),
-                    'K5' => $this->getWaktuPengiriman($sup->id),
-                    'K6' => $this->getTempoPembayaran($sup->id),
+                    'K1' => $this->getHargaTerakhir($sup->id, $selectedProduk, $tanggalMulai, $tanggalSelesai),
+                    'K2' => $this->getNilaiKualitas($sup->id, $tanggalMulai, $tanggalSelesai),
+                    'K3' => $this->getNilaiRespon($sup->id, $tanggalMulai, $tanggalSelesai),
+                    'K4' => $this->getNilaiGaransi($sup->id, $tanggalMulai, $tanggalSelesai),
+                    'K5' => $this->getWaktuPengiriman($sup->id, $tanggalMulai, $tanggalSelesai),
+                    'K6' => $this->getTempoPembayaran($sup->id, $tanggalMulai, $tanggalSelesai),
                 ];
 
                 $kosong = [];
@@ -595,7 +589,12 @@ class RekomendasiSupplierController extends Controller
             'ranking',
             'rankingSawMurni',
             'rankingAhpMurni',
-            'supplierBelumLengkap'
+            'supplierBelumLengkap',
+            'tanggalMulai',
+            'tanggalSelesai',
+            'filterSupplier',
+            'includedIds',
+            'supplierDikecualikan'
         ));
     }
 }

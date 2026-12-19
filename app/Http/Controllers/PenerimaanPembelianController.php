@@ -155,7 +155,7 @@ class PenerimaanPembelianController extends Controller
                         'kriteria_supplier_id' => $kriteriaPengiriman->id,
                         'nilai' => $hariKirim,
                         'tanggal_penilaian' => $request->tanggal_terima,
-                        'keterangan' => 'Waktu pengiriman pesanan faktur #' . $pembelian->no_faktur . ' (' . $hariKirim . ' hari)',
+                        'keterangan' => 'Kecepatan pengiriman pesanan faktur #' . $pembelian->no_faktur . ' (' . $hariKirim . ' hari)',
                     ]);
                 }
             } elseif ($adaYangDiterima) {

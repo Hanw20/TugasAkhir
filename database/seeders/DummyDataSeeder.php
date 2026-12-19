@@ -102,7 +102,7 @@ class DummyDataSeeder extends Seeder
             ['id' => 2, 'kode_kriteria' => 'K2', 'nama_kriteria' => 'Kualitas Produk',     'jenis_kriteria' => 'benefit', 'created_at' => $now, 'updated_at' => $now],
             ['id' => 3, 'kode_kriteria' => 'K3', 'nama_kriteria' => 'Kecepatan Respon',   'jenis_kriteria' => 'benefit', 'created_at' => $now, 'updated_at' => $now],
             ['id' => 4, 'kode_kriteria' => 'K4', 'nama_kriteria' => 'Garansi',     'jenis_kriteria' => 'benefit', 'created_at' => $now, 'updated_at' => $now],
-            ['id' => 5, 'kode_kriteria' => 'K5', 'nama_kriteria' => 'Waktu Pengiriman',   'jenis_kriteria' => 'cost',    'created_at' => $now, 'updated_at' => $now],
+            ['id' => 5, 'kode_kriteria' => 'K5', 'nama_kriteria' => 'Kecepatan Pengiriman', 'jenis_kriteria' => 'cost',    'created_at' => $now, 'updated_at' => $now],
             ['id' => 6, 'kode_kriteria' => 'K6', 'nama_kriteria' => 'Tempo Pembayaran',   'jenis_kriteria' => 'benefit', 'created_at' => $now, 'updated_at' => $now],
         ];
         DB::table('kriteria_supplier')->insert($kriteria);
@@ -255,11 +255,11 @@ class DummyDataSeeder extends Seeder
         }
 
         $upperSesi2 = [
-            1 => [2 => 3.0, 3 => 7.0, 4 => 9.0, 5 => 3.0, 6 => 5.0],
-            2 => [3 => 5.0, 4 => 7.0, 5 => 3.0, 6 => 3.0],
-            3 => [4 => 3.0, 5 => 0.3333, 6 => 0.3333],
-            4 => [5 => 0.2, 6 => 0.3333],
-            5 => [6 => 3.0],
+            1 => [2 => 2.0, 3 => 4.0, 4 => 5.0, 5 => 2.0, 6 => 3.0],
+            2 => [3 => 3.0, 4 => 4.0, 5 => 2.0, 6 => 2.0],
+            3 => [4 => 2.0, 5 => 0.5, 6 => 0.5],
+            4 => [5 => 0.3333, 6 => 0.5],
+            5 => [6 => 2.0],
         ];
         for ($i = 1; $i <= 6; $i++) {
             for ($j = 1; $j <= 6; $j++) {
@@ -508,14 +508,14 @@ class DummyDataSeeder extends Seeder
         DB::table('saw_normalisasi')->insert($sawNorm);
 
         $besiSuppliers = [
-            ['supplier_id' => 6, 'nama' => 'Maju Jaya', 'harga' => 79200, 'kualitas' => 5, 'respon' => 3, 'garansi' => 3, 'kirim' => 1, 'tempo' => 14],
-            ['supplier_id' => 7, 'nama' => 'Baja Mitra', 'harga' => 79000, 'kualitas' => 5, 'respon' => 4, 'garansi' => 3, 'kirim' => 2, 'tempo' => 21],
-            ['supplier_id' => 8, 'nama' => 'Central Baja', 'harga' => 79800, 'kualitas' => 4, 'respon' => 3, 'garansi' => 3, 'kirim' => 1, 'tempo' => 14],
-            ['supplier_id' => 9, 'nama' => 'Harrison Baja Makmur', 'harga' => 80500, 'kualitas' => 4, 'respon' => 5, 'garansi' => 5, 'kirim' => 2, 'tempo' => 21],
-            ['supplier_id' => 10, 'nama' => 'Gunawan Steel', 'harga' => 79500, 'kualitas' => 4, 'respon' => 3, 'garansi' => 3, 'kirim' => 2, 'tempo' => 21],
-            ['supplier_id' => 11, 'nama' => 'AGP', 'harga' => 81000, 'kualitas' => 3, 'respon' => 5, 'garansi' => 4, 'kirim' => 3, 'tempo' => 30],
-            ['supplier_id' => 12, 'nama' => 'Sinar Kencana', 'harga' => 80800, 'kualitas' => 3, 'respon' => 4, 'garansi' => 4, 'kirim' => 3, 'tempo' => 14],
-            ['supplier_id' => 13, 'nama' => 'Jaya Makmur', 'harga' => 81500, 'kualitas' => 3, 'respon' => 3, 'garansi' => 3, 'kirim' => 4, 'tempo' => 7],
+            ['supplier_id' => 6, 'nama' => 'Maju Jaya', 'harga' => 79200, 'kualitas' => 5, 'respon' => 3, 'garansi' => 3, 'kirim' => 1, 'tempo' => 28],
+            ['supplier_id' => 7, 'nama' => 'Baja Mitra', 'harga' => 79000, 'kualitas' => 5, 'respon' => 4, 'garansi' => 3, 'kirim' => 2, 'tempo' => 35],
+            ['supplier_id' => 8, 'nama' => 'Central Baja', 'harga' => 79800, 'kualitas' => 4, 'respon' => 3, 'garansi' => 3, 'kirim' => 1, 'tempo' => 28],
+            ['supplier_id' => 9, 'nama' => 'Harrison Baja Makmur', 'harga' => 80500, 'kualitas' => 4, 'respon' => 5, 'garansi' => 5, 'kirim' => 2, 'tempo' => 30],
+            ['supplier_id' => 10, 'nama' => 'Gunawan Steel', 'harga' => 79500, 'kualitas' => 4, 'respon' => 4, 'garansi' => 3, 'kirim' => 2, 'tempo' => 30],
+            ['supplier_id' => 11, 'nama' => 'AGP', 'harga' => 81000, 'kualitas' => 3, 'respon' => 5, 'garansi' => 4, 'kirim' => 2, 'tempo' => 35],
+            ['supplier_id' => 12, 'nama' => 'Sinar Kencana', 'harga' => 80800, 'kualitas' => 3, 'respon' => 4, 'garansi' => 4, 'kirim' => 2, 'tempo' => 25],
+            ['supplier_id' => 13, 'nama' => 'Jaya Makmur', 'harga' => 81500, 'kualitas' => 3, 'respon' => 3, 'garansi' => 3, 'kirim' => 2, 'tempo' => 21],
         ];
 
         $pembelianId = 5;
@@ -641,7 +641,7 @@ class DummyDataSeeder extends Seeder
                     'kriteria_supplier_id' => 5,
                     'nilai' => $bs['kirim'],
                     'tanggal_penilaian' => $tglTerima->toDateString(),
-                    'keterangan' => 'Waktu pengiriman pesanan faktur #' . $noFaktur . ' (' . $bs['kirim'] . ' hari)',
+                    'keterangan' => 'Kecepatan pengiriman pesanan faktur #' . $noFaktur . ' (' . $bs['kirim'] . ' hari)',
                     'created_at' => $tglTerima,
                     'updated_at' => $tglTerima,
                 ],

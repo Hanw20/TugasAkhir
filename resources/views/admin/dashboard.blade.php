@@ -78,7 +78,7 @@
                     </div>
                     <h5 class="fw-bold mb-1 text-dark">Rp {{ number_format($totalHutangBelumLunas, 0, ',', '.') }}</h5>
                     <span class="badge px-2 py-1"
-                        style="background-color: #FEE2E2; color: #991B1B; font-size: 0.75rem;">{{ $hutangJatuhTempo->count() }}
+                        style="background-color: #FEE2E2; color: #991B1B; font-size: 0.75rem;">{{ $jumlahHutangBelumLunas }}
                         Tagihan</span>
                 </div>
             </div>
@@ -108,11 +108,11 @@
             <div class="card h-100">
                 <div class="card-header bg-white py-3 border-0 d-flex align-items-center justify-content-between">
                     <h5 class="card-title fw-bold text-dark mb-0 fs-6">
-                        <i class="bi bi-file-invoice-dollar me-1" style="color: #E63946;"></i> Tagihan Hutang Pembelian
-                        Supplier
+                        <i class="bi bi-file-invoice-dollar me-1" style="color: #E63946;"></i> Tagihan Hutang Jatuh Tempo
+                        (&le; 7 Hari)
                     </h5>
-                    <span class="badge" style="background-color: #FEE2E2; color: #B91C1C; font-size: 0.75rem;">Hutang
-                        Usaha</span>
+                    <span class="badge" style="background-color: #FEE2E2; color: #B91C1C; font-size: 0.75rem;">{{ $hutangJatuhTempo->count() }}
+                        Tagihan</span>
                 </div>
                 <div class="card-body p-0">
                     <div class="table-responsive">
@@ -132,7 +132,23 @@
                                         <td class="ps-3 fw-bold text-dark">{{ $beli->no_faktur }}</td>
                                         <td class="text-dark">{{ $beli->supplier->nama_supplier ?? '-' }}</td>
                                         <td class="text-secondary">
-                                            {{ $beli->tanggal_jatuh_tempo ? \Carbon\Carbon::parse($beli->tanggal_jatuh_tempo)->format('d/m/Y') : '-' }}
+                                            @if($beli->tanggal_jatuh_tempo)
+                                                @php
+                                                    $tglTempo = \Carbon\Carbon::parse($beli->tanggal_jatuh_tempo)->startOfDay();
+                                                    $hariIni = \Carbon\Carbon::now()->startOfDay();
+                                                    $selisihHari = $hariIni->diffInDays($tglTempo, false);
+                                                @endphp
+                                                {{ $tglTempo->format('d/m/Y') }}
+                                                @if($selisihHari < 0)
+                                                    <br><small class="text-danger fw-semibold">Lewat {{ abs($selisihHari) }} hari</small>
+                                                @elseif($selisihHari === 0)
+                                                    <br><small class="text-danger fw-semibold">Hari ini</small>
+                                                @else
+                                                    <br><small class="text-warning fw-semibold">{{ $selisihHari }} hari lagi</small>
+                                                @endif
+                                            @else
+                                                -
+                                            @endif
                                         </td>
                                         <td class="text-end fw-bold text-danger">
                                             Rp {{ number_format($beli->sisa_hutang, 0, ',', '.') }}
@@ -152,7 +168,7 @@
                                     <tr>
                                         <td colspan="5" class="text-center py-3 text-muted">
                                             <i class="bi bi-check-circle me-1" style="color: #2A9D8F;"></i> Tidak ada tagihan
-                                            hutang yang belum lunas.
+                                            hutang yang jatuh tempo dalam 7 hari ke depan.
                                         </td>
                                     </tr>
                                 @endforelse
@@ -190,7 +206,16 @@
                                         <td class="ps-3 fw-bold text-dark">{{ $jual->no_nota }}</td>
                                         <td class="text-dark">{{ $jual->customer->nama_customer ?? 'Pelanggan Umum' }}</td>
                                         <td class="text-secondary">
-                                            {{ $jual->tanggal ? \Carbon\Carbon::parse($jual->tanggal)->format('d/m/Y') : '-' }}
+                                            @if($jual->tanggal)
+                                                @php
+                                                    $tglJual = \Carbon\Carbon::parse($jual->tanggal)->startOfDay();
+                                                    $umurHari = $tglJual->diffInDays(\Carbon\Carbon::now()->startOfDay());
+                                                @endphp
+                                                {{ $tglJual->format('d/m/Y') }}
+                                                <br><small class="text-muted fw-semibold">{{ $umurHari > 0 ? 'Sudah ' . $umurHari . ' hari' : 'Hari ini' }}</small>
+                                            @else
+                                                -
+                                            @endif
                                         </td>
                                         <td class="text-end fw-bold" style="color: #2A9D8F;">
                                             Rp {{ number_format($jual->sisa_piutang, 0, ',', '.') }}

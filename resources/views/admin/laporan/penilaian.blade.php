@@ -94,7 +94,7 @@
                                 <th>Supplier</th>
                                 <th class="text-center">Kriteria</th>
                                 <th>Produk / Transaksi</th>
-                                <th class="text-end">Nilai Asli</th>
+                                <th class="text-end">Nilai</th>
                                 <th>Keterangan</th>
                             </tr>
                         </thead>
@@ -120,7 +120,7 @@
                                             <span class="badge px-2 py-1" style="background-color: #6f42c1; color: white;">K4 -
                                                 Garansi</span>
                                         @elseif($kode == 'K5')
-                                            <span class="badge bg-warning text-dark px-2 py-1">K5 - Waktu Pengiriman</span>
+                                            <span class="badge bg-warning text-dark px-2 py-1">K5 - Kecepatan Pengiriman</span>
                                         @elseif($kode == 'K6')
                                             <span class="badge bg-secondary px-2 py-1">K6 - Tempo Pembayaran</span>
                                         @else

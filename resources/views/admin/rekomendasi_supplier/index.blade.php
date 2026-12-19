@@ -12,7 +12,17 @@
                     perankingan SAW</p>
             </div>
             @if ($selectedProduk)
-                <a href="{{ route('admin.rekomendasi-supplier.show', ['id' => $selectedProduk->id, 'sesi_id' => $sesiDipilih->id ?? '']) }}"
+                @php
+                    $filterParams = [
+                        'id' => $selectedProduk->id,
+                        'sesi_id' => $sesiDipilih->id ?? '',
+                        'tanggal_mulai' => $tanggalMulai ?? '',
+                        'tanggal_selesai' => $tanggalSelesai ?? '',
+                        'filter_supplier' => ($filterSupplier ?? false) ? 1 : 0,
+                        'include_suppliers' => $includedIds ?? [],
+                    ];
+                @endphp
+                <a href="{{ route('admin.rekomendasi-supplier.show', $filterParams) }}"
                     class="btn btn-sm btn-outline-secondary">
                     <i class="bi bi-calculator me-1 text-primary"></i> Lihat Rincian Perhitungan Matematis &rarr;
                 </a>
@@ -27,10 +37,10 @@
             <div class="card-body p-3">
                 <form method="GET" action="{{ route('admin.rekomendasi-supplier.index') }}">
                     <div class="row g-3 align-items-end">
-                        <div class="col-md-5">
+                        <div class="col-md-4">
                             <label class="form-label small fw-semibold text-muted mb-1">Pilih Produk yang Ingin
                                 Direstock</label>
-                            <select name="produk_id" class="form-select form-select-sm" required>
+                            <select name="produk_id" id="produk_id" class="form-select form-select-sm" required>
                                 <option value="">-- Pilih Produk untuk Dianalisis --</option>
                                 @foreach ($daftarProduk as $p)
                                     <option value="{{ $p->id }}" {{ request('produk_id') == $p->id ? 'selected' : '' }}>
@@ -39,7 +49,7 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <label class="form-label small fw-semibold text-muted mb-1">Pilih Sesi Pembobotan Kriteria
                                 AHP</label>
                             <select name="sesi_id" class="form-select form-select-sm">
@@ -50,21 +60,55 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="col-md-3 d-flex gap-2">
-                            <a href="{{ route('admin.sesi-perhitungan-ahp.index') }}"
-                                class="btn btn-sm btn-outline-success w-50">
-                                <i class="bi bi-plus-circle me-1"></i> Sesi Baru
-                            </a>
-                            <button type="submit" name="analisis" value="1" class="btn btn-sm text-white w-50" style="background-color: #2A9D8F;">
-                                <i class="bi bi-funnel me-1"></i> Analisis
+                        <div class="col-md-2">
+                            <label class="form-label small fw-semibold text-muted mb-1">Tanggal Mulai</label>
+                            <input type="date" name="tanggal_mulai" value="{{ $tanggalMulai ?? '' }}"
+                                class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small fw-semibold text-muted mb-1">Tanggal Selesai</label>
+                            <input type="date" name="tanggal_selesai" value="{{ $tanggalSelesai ?? '' }}"
+                                class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-1 d-grid">
+                            <button type="submit" name="analisis" value="1" class="btn btn-sm text-white"
+                                style="background-color: #2A9D8F;">
+                                <i class="bi bi-funnel"></i> Analisis
                             </button>
                         </div>
+                    </div>
+
+                    <div id="include-supplier-wrapper" class="mt-3 pt-2 border-top d-none">
+                        <input type="hidden" name="filter_supplier" value="1">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="form-label small fw-semibold text-muted mb-0">
+                                <i class="bi bi-check2-square me-1"></i> Pilih Supplier yang Diikutsertakan dalam Perhitungan:
+                            </label>
+                            <div class="d-flex gap-2">
+                                <a href="{{ route('admin.sesi-perhitungan-ahp.index') }}"
+                                    class="btn btn-sm btn-outline-success py-0 px-2" style="font-size: 0.75rem;">
+                                    <i class="bi bi-plus-circle me-1"></i> Sesi AHP Baru
+                                </a>
+                                <a href="{{ route('admin.rekomendasi-supplier.index') }}"
+                                    class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size: 0.75rem;">
+                                    Reset Filter
+                                </a>
+                            </div>
+                        </div>
+                        <div id="include-supplier-list" class="d-flex flex-wrap gap-3 pt-1"></div>
                     </div>
                 </form>
             </div>
         </div>
 
         @if ($selectedProduk)
+            @if (isset($supplierDikecualikan) && count($supplierDikecualikan) > 0)
+                <div class="alert alert-info py-2 mb-3 small">
+                    <i class="bi bi-person-x me-1"></i>
+                    <strong>Supplier Dikecualikan:</strong>
+                    {{ collect($supplierDikecualikan)->pluck('nama_supplier')->implode(', ') }}
+                </div>
+            @endif
             @if (isset($supplierBelumLengkap) && count($supplierBelumLengkap) > 0)
                 <div class="alert alert-warning mb-3">
                     <strong><i class="bi bi-exclamation-triangle me-1"></i> Peringatan Data Kriteria Belum Lengkap:</strong>
@@ -97,8 +141,18 @@
                                     <div class="text-muted small mb-1">
                                         <strong>Kode:</strong> {{ $selectedProduk->kode_produk }}
                                     </div>
-                                    <div class="text-muted small mb-3">
+                                    <div class="text-muted small mb-2">
                                         <strong>Kategori:</strong> {{ $selectedProduk->kategori->nama_kategori ?? '-' }}
+                                    </div>
+                                    <div class="text-muted small mb-3">
+                                        <strong>Periode Data:</strong>
+                                        @if ($tanggalMulai || $tanggalSelesai)
+                                            {{ $tanggalMulai ? \Carbon\Carbon::parse($tanggalMulai)->format('d/m/Y') : 'Awal' }}
+                                            s/d
+                                            {{ $tanggalSelesai ? \Carbon\Carbon::parse($tanggalSelesai)->format('d/m/Y') : 'Sekarang' }}
+                                        @else
+                                            Semua Periode
+                                        @endif
                                     </div>
                                 </div>
                                 <div class="pt-3 border-top d-flex justify-content-between align-items-center">
@@ -144,7 +198,7 @@
                                                 </td>
                                                 <td>
                                                     <i class="bi bi-telephone text-muted me-1"></i>
-                                                    {{ $item['supplier']->telepon ?? '-' }}
+                                                    {{ $item['supplier']->nomor_telepon ?? '-' }}
                                                 </td>
                                                 <td class="text-center">
                                                     <a href="{{ route('admin.pembelian.create', ['supplier_id' => $item['supplier']->id, 'produk_id' => $selectedProduk->id]) }}"
@@ -180,7 +234,7 @@
                                         SAW 
                                     </th>
                                     <th style="background-color: #FFF3E0; color: #E65100;">
-                                        AHP (
+                                        AHP 
                                     </th>
                                 </tr>
                             </thead>
@@ -253,4 +307,43 @@
             </div>
         @endif
     </div>
+
+    <script>
+        (function () {
+            const produkSuppliers = @json($produkSuppliers ?? []);
+            const hasFilterSupplier = @json($filterSupplier ?? false);
+            const selectedIncluded = @json($includedIds ?? []);
+            const selectProduk = document.getElementById('produk_id');
+            const wrapper = document.getElementById('include-supplier-wrapper');
+            const listEl = document.getElementById('include-supplier-list');
+
+            function renderIncludeSuppliers(produkId, usePreviousSelection) {
+                const suppliers = produkSuppliers[produkId] || [];
+                listEl.innerHTML = '';
+                if (!produkId || suppliers.length === 0) {
+                    wrapper.classList.add('d-none');
+                    return;
+                }
+                wrapper.classList.remove('d-none');
+                suppliers.forEach(function (sup) {
+                    const isChecked = (usePreviousSelection && hasFilterSupplier)
+                        ? selectedIncluded.includes(Number(sup.id))
+                        : true;
+                    const div = document.createElement('div');
+                    div.className = 'form-check form-check-inline m-0';
+                    div.innerHTML =
+                        '<input class="form-check-input" type="checkbox" name="include_suppliers[]" value="' + sup.id + '" id="inc_sup_' + sup.id + '"' + (isChecked ? ' checked' : '') + '>' +
+                        '<label class="form-check-label small" for="inc_sup_' + sup.id + '">' + sup.nama + '</label>';
+                    listEl.appendChild(div);
+                });
+            }
+
+            if (selectProduk) {
+                renderIncludeSuppliers(selectProduk.value, true);
+                selectProduk.addEventListener('change', function () {
+                    renderIncludeSuppliers(this.value, false);
+                });
+            }
+        })();
+    </script>
 @endsection

@@ -10,11 +10,30 @@
             <div>
                 <p class="text-muted small mb-0">Transparansi dan audit perhitungan matematis: integrasi pembobotan AHP dan perankingan SAW</p>
             </div>
-            <a href="{{ route('admin.rekomendasi-supplier.index', ['produk_id' => $selectedProduk->id ?? '', 'sesi_id' => $sesiDipilih->id ?? '', 'analisis' => 1]) }}"
+            @php
+                $backParams = [
+                    'produk_id' => $selectedProduk->id ?? '',
+                    'sesi_id' => $sesiDipilih->id ?? '',
+                    'tanggal_mulai' => $tanggalMulai ?? '',
+                    'tanggal_selesai' => $tanggalSelesai ?? '',
+                    'filter_supplier' => ($filterSupplier ?? false) ? 1 : 0,
+                    'include_suppliers' => $includedIds ?? [],
+                    'analisis' => 1,
+                ];
+            @endphp
+            <a href="{{ route('admin.rekomendasi-supplier.index', $backParams) }}"
                 class="btn btn-sm btn-outline-secondary">
                 <i class="bi bi-arrow-left me-1"></i> Kembali ke Rekomendasi
             </a>
         </div>
+
+        @if (isset($supplierDikecualikan) && count($supplierDikecualikan) > 0)
+            <div class="alert alert-info py-2 mb-3 small">
+                <i class="bi bi-person-x me-1"></i>
+                <strong>Supplier Dikecualikan:</strong>
+                {{ collect($supplierDikecualikan)->pluck('nama_supplier')->implode(', ') }}
+            </div>
+        @endif
 
         @if (isset($supplierBelumLengkap) && count($supplierBelumLengkap) > 0)
             <div class="alert alert-warning mb-3">
@@ -47,7 +66,16 @@
                         <div class="col-md-4">
                             <span class="text-muted small">Sesi Pembobotan Kriteria AHP:</span>
                             <div class="fw-semibold text-dark">{{ $sesiDipilih->nama_sesi ?? 'Sesi AHP' }}</div>
-                            <small class="text-muted">Tanggal Hitung: {{ \Carbon\Carbon::parse($sesiDipilih->tanggal_hitung)->format('d/m/Y H:i') }}</small>
+                            <small class="text-muted d-block">Tanggal Hitung: {{ \Carbon\Carbon::parse($sesiDipilih->tanggal_hitung)->format('d/m/Y H:i') }}</small>
+                            <small class="text-muted">Periode Data:
+                                @if ($tanggalMulai || $tanggalSelesai)
+                                    {{ $tanggalMulai ? \Carbon\Carbon::parse($tanggalMulai)->format('d/m/Y') : 'Awal' }}
+                                    s/d
+                                    {{ $tanggalSelesai ? \Carbon\Carbon::parse($tanggalSelesai)->format('d/m/Y') : 'Sekarang' }}
+                                @else
+                                    Semua Periode
+                                @endif
+                            </small>
                         </div>
                         <div class="col-md-3 text-md-end">
                             <span class="badge px-3 py-2 {{ ($ahpDetail['isConsistent'] ?? true) ? 'bg-success' : 'bg-danger' }}">

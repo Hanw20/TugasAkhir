@@ -52,18 +52,22 @@ class DashboardController extends Controller
             $totalHutangBelumLunas = $daftarHutang->sum(function ($p) {
                 return $p->sisa_hutang;
             });
-            $hutangJatuhTempo = $daftarHutang->take(5);
+            $jumlahHutangBelumLunas = $daftarHutang->count();
+            $batasJatuhTempo = Carbon::now()->addDays(7)->endOfDay();
+            $hutangJatuhTempo = $daftarHutang->filter(function ($p) use ($batasJatuhTempo) {
+                return $p->tanggal_jatuh_tempo && Carbon::parse($p->tanggal_jatuh_tempo)->lte($batasJatuhTempo);
+            })->values();
 
             $daftarPiutang = Penjualan::with(['customer', 'pembayaranPiutang'])
                 ->where('status', '!=', 'batal')
                 ->where('status_pembayaran', '!=', 'lunas')
-                ->orderBy('tanggal', 'desc')
+                ->orderBy('tanggal', 'asc')
                 ->get();
 
             $totalPiutangBelumLunas = $daftarPiutang->sum(function ($p) {
                 return $p->sisa_piutang;
             });
-            $piutangBelumLunas = $daftarPiutang->take(5);
+            $piutangBelumLunas = $daftarPiutang;
 
             return view('admin.dashboard', compact(
                 'totalPenjualanBulanIni',
@@ -72,6 +76,7 @@ class DashboardController extends Controller
                 'jumlahPembelianBulanIni',
                 'produkStokMenipis',
                 'totalHutangBelumLunas',
+                'jumlahHutangBelumLunas',
                 'hutangJatuhTempo',
                 'totalPiutangBelumLunas',
                 'piutangBelumLunas'
@@ -93,13 +98,13 @@ class DashboardController extends Controller
         $daftarPiutang = Penjualan::with(['customer', 'pembayaranPiutang'])
             ->where('status', '!=', 'batal')
             ->where('status_pembayaran', '!=', 'lunas')
-            ->orderBy('tanggal', 'desc')
+            ->orderBy('tanggal', 'asc')
             ->get();
 
         $totalPiutangBelumLunas = $daftarPiutang->sum(function ($p) {
             return $p->sisa_piutang;
         });
-        $piutangBelumLunas = $daftarPiutang->take(5);
+        $piutangBelumLunas = $daftarPiutang;
 
         $daftarPengiriman = Penjualan::with('customer')
             ->where('status', '!=', 'batal')

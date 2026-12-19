@@ -160,7 +160,16 @@
                                         <td class="ps-3 fw-bold text-dark">{{ $jual->no_nota }}</td>
                                         <td class="text-dark">{{ $jual->customer->nama_customer ?? 'Pelanggan Umum' }}</td>
                                         <td class="text-secondary">
-                                            {{ $jual->tanggal ? \Carbon\Carbon::parse($jual->tanggal)->format('d/m/Y') : '-' }}
+                                            @if($jual->tanggal)
+                                                @php
+                                                    $tglJual = \Carbon\Carbon::parse($jual->tanggal)->startOfDay();
+                                                    $umurHari = $tglJual->diffInDays(\Carbon\Carbon::now()->startOfDay());
+                                                @endphp
+                                                {{ $tglJual->format('d/m/Y') }}
+                                                <br><small class="text-muted fw-semibold">{{ $umurHari > 0 ? 'Sudah ' . $umurHari . ' hari' : 'Hari ini' }}</small>
+                                            @else
+                                                -
+                                            @endif
                                         </td>
                                         <td class="text-end fw-bold" style="color: #2A9D8F;">
                                             Rp {{ number_format($jual->sisa_piutang, 0, ',', '.') }}
